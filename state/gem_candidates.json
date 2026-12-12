@@ -1,93 +1,111 @@
 [
  {
+  "appid": 431730,
+  "name": "Aseprite",
+  "review_percent": 99,
+  "review_count": 21838
+ },
+ {
   "appid": 1055540,
   "name": "A Short Hike",
   "review_percent": 99,
-  "review_count": 19622
+  "review_count": 19623
  },
  {
   "appid": 1170880,
   "name": "Grimm's Hollow",
   "review_percent": 99,
-  "review_count": 14709
+  "review_count": 14711
  },
  {
   "appid": 1129190,
   "name": "Our Life: Beginnings & Always",
   "review_percent": 99,
-  "review_count": 13976
+  "review_count": 13984
  },
  {
   "appid": 2795000,
   "name": "The WereCleaner",
   "review_percent": 99,
-  "review_count": 13534
+  "review_count": 13542
  },
  {
   "appid": 2291760,
   "name": "Papa's Freezeria Deluxe",
   "review_percent": 99,
-  "review_count": 12504
+  "review_count": 12508
+ },
+ {
+  "appid": 531510,
+  "name": "Just Shapes & Beats",
+  "review_percent": 98,
+  "review_count": 24423
  },
  {
   "appid": 1240210,
   "name": "There Is No Game: Wrong Dimension",
   "review_percent": 98,
-  "review_count": 24418
+  "review_count": 24419
  },
  {
   "appid": 1082430,
   "name": "Before Your Eyes",
   "review_percent": 98,
-  "review_count": 21839
+  "review_count": 21882
  },
  {
   "appid": 736260,
   "name": "Baba Is You",
   "review_percent": 98,
-  "review_count": 21265
+  "review_count": 21269
+ },
+ {
+  "appid": 425580,
+  "name": "The Room Two",
+  "review_percent": 98,
+  "review_count": 21214
  },
  {
   "appid": 667970,
   "name": "VTOL VR",
   "review_percent": 98,
-  "review_count": 20123
- },
- {
-  "appid": 337340,
-  "name": "Finding Paradise",
-  "review_percent": 98,
-  "review_count": 18328
+  "review_count": 20126
  },
  {
   "appid": 990630,
   "name": "The Last Campfire",
   "review_percent": 98,
-  "review_count": 18134
+  "review_count": 18137
  },
  {
   "appid": 1361320,
   "name": "The Room 4: Old Sins",
   "review_percent": 98,
-  "review_count": 18006
+  "review_count": 18007
  },
  {
   "appid": 1533420,
   "name": "Neon White",
   "review_percent": 98,
-  "review_count": 17542
+  "review_count": 17541
+ },
+ {
+  "appid": 424280,
+  "name": "Iron Snout",
+  "review_percent": 98,
+  "review_count": 17483
  },
  {
   "appid": 1424330,
   "name": "Wobbledogs",
   "review_percent": 98,
-  "review_count": 14044
+  "review_count": 14057
  },
  {
   "appid": 1390350,
   "name": "Webbed",
   "review_percent": 98,
-  "review_count": 13948
+  "review_count": 13950
  },
  {
   "appid": 1353230,
@@ -105,31 +123,31 @@
   "appid": 926990,
   "name": "WolfQuest: Anniversary Edition",
   "review_percent": 98,
-  "review_count": 11867
+  "review_count": 11870
  },
  {
   "appid": 1043810,
   "name": "Tactical Breach Wizards",
   "review_percent": 98,
-  "review_count": 11742
+  "review_count": 11745
  },
  {
   "appid": 1275890,
   "name": "Baldi's Basics Plus",
   "review_percent": 98,
-  "review_count": 11429
+  "review_count": 11438
  },
  {
   "appid": 1369320,
   "name": "Virtual Cottage",
   "review_percent": 98,
-  "review_count": 11152
+  "review_count": 11150
  },
  {
   "appid": 1059990,
   "name": "Trombone Champ",
   "review_percent": 98,
-  "review_count": 10396
+  "review_count": 10397
  },
  {
   "appid": 206190,
@@ -138,52 +156,82 @@
   "review_count": 10292
  },
  {
-  "appid": 1292940,
-  "name": "Cube Escape Collection",
+  "appid": 1328840,
+  "name": "Lost in Play",
   "review_percent": 98,
-  "review_count": 7798
+  "review_count": 8723
  },
  {
-  "appid": 1282200,
-  "name": "The Test: Hypothesis Rising",
+  "appid": 1337010,
+  "name": "Alba: A Wildlife Adventure",
   "review_percent": 98,
-  "review_count": 5829
+  "review_count": 6957
+ },
+ {
+  "appid": 1333910,
+  "name": "Sizeable",
+  "review_percent": 98,
+  "review_count": 3261
+ },
+ {
+  "appid": 1349060,
+  "name": "It Steals",
+  "review_percent": 98,
+  "review_count": 2179
+ },
+ {
+  "appid": 4493130,
+  "name": "Ski-E-O! Ski Resort Tycoon",
+  "review_percent": 98,
+  "review_count": 1141
+ },
+ {
+  "appid": 450540,
+  "name": "Hot Dogs, Horseshoes & Hand Grenades",
+  "review_percent": 97,
+  "review_count": 23470
  },
  {
   "appid": 2198150,
   "name": "Tiny Glade",
   "review_percent": 97,
-  "review_count": 23343
+  "review_count": 23347
  },
  {
-  "appid": 362680,
-  "name": "Fran Bow",
+  "appid": 519860,
+  "name": "DUSK",
   "review_percent": 97,
-  "review_count": 21144
+  "review_count": 22259
  },
  {
   "appid": 1604000,
   "name": "Milk outside a bag of milk outside a bag of milk",
   "review_percent": 97,
-  "review_count": 21083
+  "review_count": 21087
+ },
+ {
+  "appid": 557600,
+  "name": "Gorogoa",
+  "review_percent": 97,
+  "review_count": 19600
  },
  {
   "appid": 1241510,
   "name": "The Test",
   "review_percent": 97,
-  "review_count": 19593
+  "review_count": 19594
  },
  {
   "appid": 1275670,
   "name": "Outcore: Desktop Adventure",
   "review_percent": 97,
-  "review_count": 18655
+  "review_count": 18662
  },
  {
   "appid": 221640,
   "name": "Super Hexagon",
   "review_percent": 97,
-  "review_count": 18470
+  "review_count": 18471
  },
  {
   "appid": 312990,
@@ -195,19 +243,25 @@
   "appid": 246420,
   "name": "Kingdom Rush  - Tower Defense",
   "review_percent": 97,
-  "review_count": 17653
+  "review_count": 17665
  },
  {
   "appid": 2365810,
   "name": "Pseudoregalia",
   "review_percent": 97,
-  "review_count": 17396
+  "review_count": 17403
+ },
+ {
+  "appid": 488860,
+  "name": "MADNESS: Project Nexus",
+  "review_percent": 97,
+  "review_count": 16165
  },
  {
   "appid": 1746030,
   "name": "Murders on the Yangtze River",
   "review_percent": 97,
-  "review_count": 16053
+  "review_count": 16054
  },
  {
   "appid": 617670,
@@ -219,31 +273,25 @@
   "appid": 2162800,
   "name": "shapez 2 - Factory",
   "review_percent": 97,
-  "review_count": 15108
+  "review_count": 15115
  },
  {
   "appid": 1093910,
   "name": "Tales of the Black Forest",
   "review_percent": 97,
-  "review_count": 14989
- },
- {
-  "appid": 341800,
-  "name": "Keep Talking and Nobody Explodes",
-  "review_percent": 97,
-  "review_count": 14428
+  "review_count": 14991
  },
  {
   "appid": 3107330,
   "name": "Nodebuster",
   "review_percent": 97,
-  "review_count": 14015
+  "review_count": 14016
  },
  {
   "appid": 2666510,
   "name": "Rusty's Retirement",
   "review_percent": 97,
-  "review_count": 14014
+  "review_count": 14013
  },
  {
   "appid": 851100,
@@ -255,13 +303,7 @@
   "appid": 909080,
   "name": "Cube Escape: Paradox",
   "review_percent": 97,
-  "review_count": 12465
- },
- {
-  "appid": 351640,
-  "name": "Eternal Senia",
-  "review_percent": 97,
-  "review_count": 12065
+  "review_count": 12469
  },
  {
   "appid": 610370,
@@ -276,16 +318,22 @@
   "review_count": 11211
  },
  {
-  "appid": 420110,
-  "name": "NEKOPARA Vol. 2",
-  "review_percent": 97,
-  "review_count": 11116
- },
- {
   "appid": 1177980,
   "name": "Little Kitty, Big City",
   "review_percent": 97,
-  "review_count": 10741
+  "review_count": 10743
+ },
+ {
+  "appid": 458710,
+  "name": "Kingdom Rush Frontiers - Tower Defense",
+  "review_percent": 97,
+  "review_count": 10597
+ },
+ {
+  "appid": 589590,
+  "name": "Kindergarten",
+  "review_percent": 97,
+  "review_count": 10467
  },
  {
   "appid": 1281800,
@@ -294,160 +342,124 @@
   "review_count": 10385
  },
  {
-  "appid": 1304680,
-  "name": "Voidigo",
+  "appid": 1349230,
+  "name": "5D Chess With Multiverse Time Travel",
   "review_percent": 97,
-  "review_count": 3834
- },
- {
-  "appid": 1293180,
-  "name": "SuchArt: Genius Artist Simulator",
-  "review_percent": 97,
-  "review_count": 3776
- },
- {
-  "appid": 1286710,
-  "name": "Hylics 2",
-  "review_percent": 97,
-  "review_count": 3221
+  "review_count": 8188
  },
  {
   "appid": 3687090,
   "name": "Dice Hoarder",
   "review_percent": 97,
-  "review_count": 3058
+  "review_count": 3088
  },
  {
-  "appid": 1297160,
-  "name": "a new life.",
-  "review_percent": 97,
-  "review_count": 2234
- },
- {
-  "appid": 1283130,
-  "name": "Micro Platformer",
-  "review_percent": 97,
-  "review_count": 1778
- },
- {
-  "appid": 1296540,
-  "name": "Flatworld",
-  "review_percent": 97,
-  "review_count": 874
+  "appid": 557340,
+  "name": "My Friend Pedro",
+  "review_percent": 96,
+  "review_count": 24692
  },
  {
   "appid": 1127500,
   "name": "Mini Motorways",
   "review_percent": 96,
-  "review_count": 23926
+  "review_count": 23929
  },
  {
   "appid": 2239150,
   "name": "Thronefall",
   "review_percent": 96,
-  "review_count": 23542
- },
- {
-  "appid": 333600,
-  "name": "NEKOPARA Vol. 1",
-  "review_percent": 96,
-  "review_count": 23511
+  "review_count": 23546
  },
  {
   "appid": 813230,
   "name": "ANIMAL WELL",
   "review_percent": 96,
-  "review_count": 23215
+  "review_count": 23217
  },
  {
   "appid": 837470,
   "name": "Untitled Goose Game",
   "review_percent": 96,
-  "review_count": 23191
+  "review_count": 23201
  },
  {
   "appid": 1291340,
   "name": "Townscaper",
   "review_percent": 96,
-  "review_count": 20152
+  "review_count": 20156
+ },
+ {
+  "appid": 512900,
+  "name": "Streets of Rogue",
+  "review_percent": 96,
+  "review_count": 17327
  },
  {
   "appid": 314650,
   "name": "SpaceEngine",
   "review_percent": 96,
-  "review_count": 16490
- },
- {
-  "appid": 406150,
-  "name": "Refunct",
-  "review_percent": 96,
-  "review_count": 16031
+  "review_count": 16495
  },
  {
   "appid": 812810,
   "name": "missed messages.",
   "review_percent": 96,
-  "review_count": 15605
+  "review_count": 15607
  },
  {
   "appid": 242680,
   "name": "Nuclear Throne",
   "review_percent": 96,
-  "review_count": 15209
+  "review_count": 15211
  },
  {
   "appid": 1318690,
   "name": "shapez",
   "review_percent": 96,
-  "review_count": 14475
+  "review_count": 14478
  },
  {
   "appid": 1239690,
   "name": "Retrowave",
   "review_percent": 96,
-  "review_count": 13723
- },
- {
-  "appid": 335670,
-  "name": "LISA: The Painful",
-  "review_percent": 96,
-  "review_count": 13228
+  "review_count": 13726
  },
  {
   "appid": 1147690,
   "name": "NGU IDLE",
   "review_percent": 96,
-  "review_count": 13118
+  "review_count": 13119
  },
  {
   "appid": 858210,
   "name": "Nova Drift",
   "review_percent": 96,
-  "review_count": 13080
+  "review_count": 13082
  },
  {
   "appid": 287980,
   "name": "Mini Metro",
   "review_percent": 96,
-  "review_count": 12925
+  "review_count": 12928
  },
  {
   "appid": 813630,
   "name": "Supraland",
   "review_percent": 96,
-  "review_count": 12639
+  "review_count": 12648
  },
  {
   "appid": 1239080,
   "name": "Door Kickers 2: Task Force North",
   "review_percent": 96,
-  "review_count": 12623
+  "review_count": 12628
  },
  {
   "appid": 3830,
   "name": "Psychonauts",
   "review_percent": 96,
-  "review_count": 12520
+  "review_count": 12518
  },
  {
   "appid": 732690,
@@ -459,55 +471,55 @@
   "appid": 1182620,
   "name": "Impostor Factory",
   "review_percent": 96,
-  "review_count": 12146
+  "review_count": 12148
  },
  {
   "appid": 1229380,
   "name": "Everhood",
   "review_percent": 96,
-  "review_count": 11481
+  "review_count": 11480
  },
  {
   "appid": 874260,
   "name": "The Forgotten City",
   "review_percent": 96,
-  "review_count": 11413
+  "review_count": 11416
  },
  {
   "appid": 648100,
   "name": "Raging Loop",
   "review_percent": 96,
-  "review_count": 11114
+  "review_count": 11117
  },
  {
   "appid": 732430,
   "name": "Superflight",
   "review_percent": 96,
-  "review_count": 11071
+  "review_count": 11072
+ },
+ {
+  "appid": 555220,
+  "name": "Detention",
+  "review_percent": 96,
+  "review_count": 10490
  },
  {
   "appid": 2660460,
   "name": "Aviassembly",
   "review_percent": 96,
-  "review_count": 10244
+  "review_count": 10247
  },
  {
-  "appid": 1310990,
-  "name": "Bishojo Mangekyo Kotowari to Meikyu no Shojo",
+  "appid": 1320140,
+  "name": "Small Saga",
   "review_percent": 96,
-  "review_count": 2727
+  "review_count": 1873
  },
  {
-  "appid": 1281270,
-  "name": "Fatum Betula",
+  "appid": 1338580,
+  "name": "McPixel 3",
   "review_percent": 96,
-  "review_count": 1127
- },
- {
-  "appid": 1288170,
-  "name": "Red Planet Farming",
-  "review_percent": 96,
-  "review_count": 894
+  "review_count": 1224
  },
  {
   "appid": 609320,
@@ -519,49 +531,55 @@
   "appid": 247080,
   "name": "Crypt of the NecroDancer",
   "review_percent": 95,
-  "review_count": 23717
+  "review_count": 23719
  },
  {
   "appid": 207140,
   "name": "SpeedRunners",
   "review_percent": 95,
-  "review_count": 22873
+  "review_count": 22874
  },
  {
   "appid": 274520,
   "name": "Darkwood",
   "review_percent": 95,
-  "review_count": 22822
+  "review_count": 22826
  },
  {
   "appid": 57300,
   "name": "Amnesia: The Dark Descent",
   "review_percent": 95,
-  "review_count": 20669
+  "review_count": 20673
  },
  {
   "appid": 692890,
   "name": "Roboquest",
   "review_percent": 95,
-  "review_count": 19396
+  "review_count": 19399
  },
  {
   "appid": 40700,
   "name": "Machinarium",
   "review_percent": 95,
-  "review_count": 18760
+  "review_count": 18770
  },
  {
   "appid": 1012880,
   "name": "60 Seconds! Reatomized",
   "review_percent": 95,
-  "review_count": 18657
+  "review_count": 18658
+ },
+ {
+  "appid": 481510,
+  "name": "Night in the Woods",
+  "review_percent": 95,
+  "review_count": 18050
  },
  {
   "appid": 2725260,
   "name": "ENDER MAGNOLIA: Bloom in the Mist",
   "review_percent": 95,
-  "review_count": 17607
+  "review_count": 17613
  },
  {
   "appid": 763890,
@@ -573,43 +591,25 @@
   "appid": 35720,
   "name": "Trine 2: Complete Story",
   "review_percent": 95,
-  "review_count": 15309
- },
- {
-  "appid": 405640,
-  "name": "Pony Island",
-  "review_percent": 95,
-  "review_count": 14930
+  "review_count": 15311
  },
  {
   "appid": 1515210,
   "name": "The Past Within",
   "review_percent": 95,
-  "review_count": 14860
- },
- {
-  "appid": 385800,
-  "name": "NEKOPARA Vol. 0",
-  "review_percent": 95,
-  "review_count": 14784
- },
- {
-  "appid": 236090,
-  "name": "Dust: An Elysian Tail",
-  "review_percent": 95,
-  "review_count": 14308
+  "review_count": 14863
  },
  {
   "appid": 250760,
   "name": "Shovel Knight: Treasure Trove",
   "review_percent": 95,
-  "review_count": 14298
+  "review_count": 14310
  },
  {
-  "appid": 410340,
-  "name": "Liftoff: FPV Drone Racing",
+  "appid": 236090,
+  "name": "Dust: An Elysian Tail",
   "review_percent": 95,
-  "review_count": 14138
+  "review_count": 14309
  },
  {
   "appid": 219890,
@@ -618,172 +618,178 @@
   "review_count": 13706
  },
  {
+  "appid": 456750,
+  "name": "The Room Three",
+  "review_percent": 95,
+  "review_count": 13128
+ },
+ {
   "appid": 1488200,
   "name": "Symphony of War: The Nephilim Saga",
   "review_percent": 95,
-  "review_count": 13111
+  "review_count": 13113
  },
  {
   "appid": 1361510,
   "name": "Teenage Mutant Ninja Turtles: Shredder's Revenge",
   "review_percent": 95,
-  "review_count": 13104
+  "review_count": 13103
  },
  {
   "appid": 35700,
   "name": "Trine Enchanted Edition",
   "review_percent": 95,
-  "review_count": 12896
+  "review_count": 12897
  },
  {
-  "appid": 333640,
-  "name": "Caves of Qud",
+  "appid": 589870,
+  "name": "Learn to Fly 3",
   "review_percent": 95,
-  "review_count": 12239
+  "review_count": 11456
  },
  {
   "appid": 914800,
   "name": "Coffee Talk",
   "review_percent": 95,
-  "review_count": 11424
+  "review_count": 11426
  },
  {
   "appid": 306020,
   "name": "Bloons TD 5",
   "review_percent": 95,
-  "review_count": 10856
+  "review_count": 10857
  },
  {
-  "appid": 400910,
-  "name": "Rabi-Ribi",
+  "appid": 495890,
+  "name": "Montaro",
   "review_percent": 95,
-  "review_count": 10792
+  "review_count": 10607
  },
  {
-  "appid": 1293860,
-  "name": "The Riftbreaker: Prologue",
+  "appid": 1345820,
+  "name": "Ragnarock",
   "review_percent": 95,
-  "review_count": 4134
+  "review_count": 2779
  },
  {
-  "appid": 1311660,
-  "name": "Friendly Fire",
+  "appid": 1335560,
+  "name": "UNREAL LIFE",
   "review_percent": 95,
-  "review_count": 1041
+  "review_count": 1880
  },
  {
-  "appid": 1301620,
-  "name": "Cross Princess",
+  "appid": 1335230,
+  "name": "Sumire",
   "review_percent": 95,
-  "review_count": 889
+  "review_count": 894
  },
  {
-  "appid": 332800,
-  "name": "Five Nights at Freddy's 2",
+  "appid": 1325260,
+  "name": "Kitsune Tails",
+  "review_percent": 95,
+  "review_count": 843
+ },
+ {
+  "appid": 590380,
+  "name": "Into the Breach",
   "review_percent": 94,
-  "review_count": 24213
+  "review_count": 19260
  },
  {
   "appid": 895870,
   "name": "Project Wingman",
   "review_percent": 94,
-  "review_count": 19067
+  "review_count": 19073
+ },
+ {
+  "appid": 463530,
+  "name": "Empires of the Undergrowth",
+  "review_percent": 94,
+  "review_count": 18295
  },
  {
   "appid": 673950,
   "name": "Farm Together",
   "review_percent": 94,
-  "review_count": 17660
+  "review_count": 17658
  },
  {
   "appid": 293760,
   "name": "Automation - The Car Company Tycoon Game",
   "review_percent": 94,
-  "review_count": 17208
- },
- {
-  "appid": 365450,
-  "name": "Hacknet",
-  "review_percent": 94,
-  "review_count": 17015
+  "review_count": 17210
  },
  {
   "appid": 1435790,
   "name": "Escape Simulator",
   "review_percent": 94,
-  "review_count": 16714
+  "review_count": 16715
  },
  {
   "appid": 1046030,
   "name": "ISLANDERS",
   "review_percent": 94,
-  "review_count": 16138
- },
- {
-  "appid": 343780,
-  "name": "Cat Goes Fishing",
-  "review_percent": 94,
-  "review_count": 15622
- },
- {
-  "appid": 397950,
-  "name": "Clustertruck",
-  "review_percent": 94,
-  "review_count": 14912
+  "review_count": 16137
  },
  {
   "appid": 1016920,
   "name": "Unrailed!",
   "review_percent": 94,
-  "review_count": 13884
+  "review_count": 13885
  },
  {
   "appid": 688420,
   "name": "Bad North: Jotunn Edition",
   "review_percent": 94,
-  "review_count": 12647
+  "review_count": 12651
  },
  {
   "appid": 799600,
   "name": "Cosmoteer: Starship Architect & Commander",
   "review_percent": 94,
-  "review_count": 12242
+  "review_count": 12243
  },
  {
   "appid": 962400,
   "name": "Granny",
   "review_percent": 94,
-  "review_count": 11553
- },
- {
-  "appid": 332570,
-  "name": "Amazing Frog?",
-  "review_percent": 94,
-  "review_count": 11316
+  "review_count": 11561
  },
  {
   "appid": 650700,
   "name": "Yume Nikki",
   "review_percent": 94,
-  "review_count": 10879
+  "review_count": 10885
  },
  {
-  "appid": 1280930,
-  "name": "Astral Ascent",
+  "appid": 1328350,
+  "name": "Turbo Overkill",
   "review_percent": 94,
-  "review_count": 5566
+  "review_count": 6531
  },
  {
-  "appid": 1647220,
-  "name": "Once,in Times of Chaos",
+  "appid": 1333200,
+  "name": "Song of Nunu: A League of Legends Story",
   "review_percent": 94,
-  "review_count": 1831
+  "review_count": 2768
  },
  {
-  "appid": 1293170,
-  "name": "BZZZT",
+  "appid": 1357870,
+  "name": "Metel - Horror Escape",
   "review_percent": 94,
-  "review_count": 976
+  "review_count": 2348
+ },
+ {
+  "appid": 1347970,
+  "name": "Patch Quest",
+  "review_percent": 94,
+  "review_count": 2061
+ },
+ {
+  "appid": 4521650,
+  "name": "Farm & Feast",
+  "review_percent": 94,
+  "review_count": 1103
  },
  {
   "appid": 1227890,
@@ -795,31 +801,19 @@
   "appid": 1280770,
   "name": "Redmatch 2",
   "review_percent": 93,
-  "review_count": 23206
- },
- {
-  "appid": 384190,
-  "name": "ABZU",
-  "review_percent": 93,
-  "review_count": 22132
+  "review_count": 23209
  },
  {
   "appid": 24240,
   "name": "PAYDAY The Heist",
   "review_percent": 93,
-  "review_count": 21992
- },
- {
-  "appid": 410900,
-  "name": "Forts",
-  "review_percent": 93,
-  "review_count": 21498
+  "review_count": 21993
  },
  {
   "appid": 894020,
   "name": "Death's Door",
   "review_percent": 93,
-  "review_count": 21037
+  "review_count": 21045
  },
  {
   "appid": 248820,
@@ -831,73 +825,55 @@
   "appid": 285920,
   "name": "TerraTech",
   "review_percent": 93,
-  "review_count": 20764
- },
- {
-  "appid": 418530,
-  "name": "Spelunky 2",
-  "review_percent": 93,
-  "review_count": 19896
+  "review_count": 20765
  },
  {
   "appid": 246900,
   "name": "Viscera Cleanup Detail",
   "review_percent": 93,
-  "review_count": 18137
+  "review_count": 18138
  },
  {
   "appid": 985890,
   "name": "Streets of Rage 4",
   "review_percent": 93,
-  "review_count": 17495
+  "review_count": 17498
  },
  {
   "appid": 1164940,
   "name": "Trepang2",
   "review_percent": 93,
-  "review_count": 16523
+  "review_count": 16532
  },
  {
   "appid": 257850,
   "name": "Hyper Light Drifter",
   "review_percent": 93,
-  "review_count": 15765
- },
- {
-  "appid": 388090,
-  "name": "Five Nights at Freddy's 4",
-  "review_percent": 93,
-  "review_count": 15713
- },
- {
-  "appid": 356670,
-  "name": "Spooky's Jump Scare Mansion",
-  "review_percent": 93,
-  "review_count": 15662
+  "review_count": 15768
  },
  {
   "appid": 2634950,
   "name": "Tokyo Xtreme Racer",
   "review_percent": 93,
-  "review_count": 15550
+  "review_count": 15554
  },
  {
   "appid": 2103140,
   "name": "Magicraft",
   "review_percent": 93,
-  "review_count": 15346
+  "review_count": 15360
  },
  {
   "appid": 845070,
   "name": "The Awesome Adventures of Captain Spirit",
   "review_percent": 93,
-  "review_count": 15249
+  "review_count": 15250
  },
  {
   "appid": 1102130,
   "name": "Florence",
   "review_percent": 93,
-  "review_count": 15083
+  "review_count": 15082
  },
  {
   "appid": 282800,
@@ -909,19 +885,19 @@
   "appid": 2075070,
   "name": "KinitoPET",
   "review_percent": 93,
-  "review_count": 13724
+  "review_count": 13726
  },
  {
-  "appid": 361280,
-  "name": "Turmoil",
+  "appid": 589780,
+  "name": "The Red Strings Club",
   "review_percent": 93,
-  "review_count": 13258
+  "review_count": 12913
  },
  {
   "appid": 743450,
   "name": "Monster Prom",
   "review_percent": 93,
-  "review_count": 12306
+  "review_count": 12305
  },
  {
   "appid": 65800,
@@ -951,61 +927,55 @@
   "appid": 764790,
   "name": "The Messenger",
   "review_percent": 93,
-  "review_count": 10869
+  "review_count": 10875
  },
  {
-  "appid": 1283970,
-  "name": "YoloMouse - Cursor Changer",
+  "appid": 1325860,
+  "name": "VTube Studio",
   "review_percent": 93,
-  "review_count": 3058
+  "review_count": 7551
  },
  {
-  "appid": 1289810,
-  "name": "Siralim Ultimate",
+  "appid": 1340480,
+  "name": "The Cosmic Wheel Sisterhood",
   "review_percent": 93,
-  "review_count": 2192
+  "review_count": 5744
  },
  {
-  "appid": 1309950,
-  "name": "Children of the Sun",
+  "appid": 1647220,
+  "name": "Once,in Times of Chaos",
   "review_percent": 93,
-  "review_count": 2085
+  "review_count": 1847
  },
  {
-  "appid": 1318090,
-  "name": "Vertigo Remastered",
+  "appid": 1332470,
+  "name": "Gladiator Guild Manager: Prologue",
   "review_percent": 93,
-  "review_count": 1349
- },
- {
-  "appid": 1314460,
-  "name": "Flicker of Hope",
-  "review_percent": 93,
-  "review_count": 1071
+  "review_count": 1561
  },
  {
   "appid": 1062520,
   "name": "Dinkum",
   "review_percent": 92,
-  "review_count": 24803
+  "review_count": 24806
  },
  {
   "appid": 250600,
   "name": "The Plan",
   "review_percent": 92,
-  "review_count": 23738
+  "review_count": 23742
  },
  {
   "appid": 241600,
   "name": "Rogue Legacy",
   "review_percent": 92,
-  "review_count": 15947
+  "review_count": 15946
  },
  {
   "appid": 1063660,
   "name": "Bendy and the Dark Revival",
   "review_percent": 92,
-  "review_count": 15010
+  "review_count": 15014
  },
  {
   "appid": 239350,
@@ -1023,7 +993,7 @@
   "appid": 1525700,
   "name": "Tavern Master",
   "review_percent": 92,
-  "review_count": 13098
+  "review_count": 13103
  },
  {
   "appid": 201790,
@@ -1035,24 +1005,18 @@
   "appid": 714120,
   "name": "Little Misfortune",
   "review_percent": 92,
-  "review_count": 12063
+  "review_count": 12065
  },
  {
   "appid": 702670,
   "name": "Donut County",
   "review_percent": 92,
-  "review_count": 11266
+  "review_count": 11268
  },
  {
-  "appid": 1295920,
-  "name": "The Mortuary Assistant",
+  "appid": 1354910,
+  "name": "Tiny Lands",
   "review_percent": 92,
-  "review_count": 7390
- },
- {
-  "appid": 1299460,
-  "name": "Wanderstop",
-  "review_percent": 92,
-  "review_count": 3049
+  "review_count": 875
  }
 ]
