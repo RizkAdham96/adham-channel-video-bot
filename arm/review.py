@@ -186,17 +186,29 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
     return "published"
 
 
-def main() -> int:
+def make_publisher(user_id: str, token: str, api_version: str):
+    """Instagram-Login tokens (they start with "IG") live on graph.instagram.com;
+    Facebook-Login tokens on graph.facebook.com. With an Instagram token the
+    account ID is optional: "me" is the account that owns the token."""
     from social.instagram_publish import InstagramPublisher
 
+    token = token.strip()
+    if token.upper().startswith("IG"):
+        class InstagramLoginPublisher(InstagramPublisher):
+            GRAPH_BASE = "https://graph.instagram.com"
+        return InstagramLoginPublisher(ig_user_id=user_id.strip() or "me", access_token=token, api_version=api_version)
+    return InstagramPublisher(ig_user_id=user_id, access_token=token, api_version=api_version)
+
+
+def main() -> int:
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
 
     def factory():
-        return InstagramPublisher(
-            ig_user_id=os.environ.get("ARM_INSTAGRAM_USER_ID", ""),
-            access_token=os.environ.get("ARM_INSTAGRAM_ACCESS_TOKEN", ""),
-            api_version=os.environ.get("ARM_META_API_VERSION", "v26.0"),
+        return make_publisher(
+            os.environ.get("ARM_INSTAGRAM_USER_ID", ""),
+            os.environ.get("ARM_INSTAGRAM_ACCESS_TOKEN", ""),
+            os.environ.get("ARM_META_API_VERSION", "v26.0"),
         )
 
     try:

@@ -189,3 +189,12 @@ def test_refuse_and_ignore_strangers(tmp_path):
 
 def test_payload_roundtrip():
     assert decode_payload(f"<!-- ARM_PAYLOAD {encode_payload({'a': 'é'})} -->") == {"a": "é"}
+
+
+def test_instagram_login_token_uses_instagram_host():
+    from arm.review import make_publisher
+    ig = make_publisher("", "IGAAtoken", "v26.0")
+    assert ig._url("me/media").startswith("https://graph.instagram.com/")
+    assert ig.ig_user_id == "me"
+    fb = make_publisher("123", "EAAtoken", "v26.0")
+    assert fb._url("x").startswith("https://graph.facebook.com/")
