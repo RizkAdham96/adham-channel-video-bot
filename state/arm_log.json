@@ -1,0 +1,23 @@
+[
+  {
+    "topic_id": "0e8885751dd57490",
+    "status": "skipped",
+    "at": "2026-12-14T10:48:56+00:00",
+    "reason": "article unreadable",
+    "title": "Meta adds new partners to Muse for Small Business feature"
+  },
+  {
+    "topic_id": "5bb4845bf5e58cc3",
+    "status": "skipped",
+    "at": "2026-12-14T10:49:41+00:00",
+    "reason": "script rejected after rewrite: Affirmation \"Muse se branche sur le CRM\" n'est pas explicitement étayée dans l'article : aucune intégration CRM précise n'est mentionnée, seulement Airtable (annoncé) qui n'est pas identifié comme CRM.; Affirmation dans le script que Muse permet de \"suivre les performa",
+    "title": "Meta branche son agent IA Muse sur HubSpot, Adobe et Zendesk"
+  },
+  {
+    "topic_id": "0f51cf14252cdf6b",
+    "status": "skipped",
+    "at": "2026-12-14T10:50:00+00:00",
+    "reason": "article unreadable",
+    "title": "YouTube launches dynamic thumbnails"
+  }
+]
