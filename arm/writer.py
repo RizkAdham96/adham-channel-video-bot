@@ -120,7 +120,8 @@ def _writer_messages(ep: Episode, problems: list[str], feedback: str) -> list[di
             "- Chaque terme technique est expliqué en mots simples la première fois qu'il apparaît.\n"
             "- Vouvoiement strict, y compris dans l'accroche (« Imaginez », jamais « Imagine »). "
             "Jamais « abonnez-vous » ni « lien en bio ».\n"
-            "- Le texte parlé s'écrit comme on parle : phrases courtes, nombres en chiffres, euros écrits « euros ».\n"
+            "- Le texte parlé s'écrit comme on parle : phrases courtes, nombres en chiffres, euros écrits « euros », "
+            "aucun emoji ni symbole (écris « divisé par », « égal »). Les listes vont à l'écran, pas en « 1, 2, 3 » lus.\n"
             "- Texte à l'écran très court : title ≤ 7 mots, chaque item ≤ 6 mots. Dans title, entoure 1 ou 2 "
             "mots importants avec des astérisques pour les mettre en couleur.\n"
             "- Pour \"stat\" : value = le chiffre tel qu'il est écrit dans le contenu (ex. « 84 € »), label ≤ 6 mots.\n"
@@ -214,6 +215,8 @@ def validate(script: VideoScript, reference: str) -> list[str]:
             for d in digits:
                 if d not in reference and d.replace(",", ".") not in reference and d.replace(".", ",") not in reference:
                     problems.append(f"scène {i} : le chiffre {d} n'est pas dans le contenu de l'épisode")
+        if re.search(r"[\u2190-\u2BFF\U0001F000-\U0001FAFF\uFE0F\u20E3=÷×]", scene.spoken):
+            problems.append(f"scène {i} : pas d'emoji ni de symbole (=, ÷, ×) dans le texte lu, écris-les en mots")
         if FORBIDDEN.search(scene.spoken) or FORBIDDEN.search(scene.title):
             problems.append(f"scène {i} : tutoiement ou appel à s'abonner interdit")
     unknown = {a for a in ACRONYM.findall(script.spoken_text) if a not in ALLOWED_ACRONYMS and a not in reference}

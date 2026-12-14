@@ -229,3 +229,9 @@ def test_instagram_login_token_uses_instagram_host():
     assert fb._url("x").startswith("https://graph.facebook.com/")
 
 
+
+
+def test_validate_refuses_emoji_in_spoken_text():
+    scenes = good_scenes()
+    scenes[1] = Scene("concept", scenes[1].spoken + " 1️⃣ Calculez = marge.", "Ce qui change")
+    assert any("emoji" in p for p in validate(VideoScript("t", "x", scenes, "ok", "S", "u"), REF))
