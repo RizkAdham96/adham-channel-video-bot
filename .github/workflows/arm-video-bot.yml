@@ -9,9 +9,9 @@ on:
         default: false
         type: boolean
   schedule:
-    # Monday, Wednesday, Friday around 08:43 Paris time. GitHub can start
+    # Every day around 08:43 Paris time. GitHub can start
     # scheduled runs late; the video waits for approval anyway.
-    - cron: "43 7 * * 1,3,5"
+    - cron: "43 7 * * *"
 
 permissions:
   contents: write
