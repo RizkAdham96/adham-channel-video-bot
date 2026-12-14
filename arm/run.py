@@ -20,7 +20,8 @@ from arm.voice import join_scenes, probe_duration, synthesize_scenes
 from arm.writer import choose_story, write_script
 from content.gem_script import ScriptRejected
 
-MAX_STORIES_PER_RUN = 3
+MAX_STORIES_PER_RUN = 8
+MAX_SCRIPTS_PER_RUN = 3  # each costs a few model calls; unreadable articles don't count
 MIN_SECONDS, MAX_SECONDS = 30.0, 80.0
 
 
@@ -31,8 +32,9 @@ def log(message: str) -> None:
 def make_script(state: ArmLog):
     stories = find_stories(state.used_topic_ids(), log=log)
     log(f"{len(stories)} candidate stories")
+    scripts_tried = 0
     for _ in range(MAX_STORIES_PER_RUN):
-        if not stories:
+        if not stories or scripts_tried >= MAX_SCRIPTS_PER_RUN:
             break
         story = choose_story(stories)
         stories = [s for s in stories if s.topic_id != story.topic_id]
@@ -42,6 +44,7 @@ def make_script(state: ArmLog):
             log("article too thin to fact-check; next story")
             state.add(story.topic_id, "skipped", reason="article unreadable", title=story.title)
             continue
+        scripts_tried += 1
         try:
             return story, write_script(story, article)
         except ScriptRejected as exc:

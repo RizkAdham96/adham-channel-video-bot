@@ -119,6 +119,9 @@ def _writer_messages(story: Story, article: str, problems: list[str]) -> list[di
             "- Dernière scène (kind \"question\") : une question qui invite à répondre en commentaire. "
             "Jamais « abonnez-vous » ni « lien en bio ».\n"
             "- N'utilise QUE des faits présents dans l'article. Aucun chiffre, date, pays ou nom inventé. "
+            "Ne généralise pas et n'ajoute aucune capacité ou bénéfice que l'article ne cite pas mot pour mot "
+            "(ex. ne dis pas « CRM » si l'article cite seulement un outil précis, ni « en temps réel » s'il ne le dit pas). "
+            "Quand tu donnes un conseil pratique, présente-le clairement comme un conseil (« testez », « vérifiez »), pas comme un fait. "
             "Si l'article ne dit pas que c'est disponible en France, ne le dis pas.\n"
             "- Le texte parlé s'écrit comme on parle : phrases courtes, pas d'abréviations, nombres en chiffres.\n"
             "- Texte à l'écran très court : title ≤ 7 mots, chaque item ≤ 6 mots, chip ≤ 2 mots "
@@ -217,7 +220,7 @@ def validate(script: VideoScript, article: str) -> list[str]:
     return problems
 
 
-def write_script(story: Story, article: str, chat=groq_chat, attempts: int = 2) -> VideoScript:
+def write_script(story: Story, article: str, chat=groq_chat, attempts: int = 3) -> VideoScript:
     problems: list[str] = []
     for _ in range(attempts):
         data = _json(chat(_writer_messages(story, article, problems), max_tokens=6000, reasoning="medium"))

@@ -7,6 +7,7 @@ skipped, so one broken source never stops the run.
 from __future__ import annotations
 
 import hashlib
+import json
 import html
 import re
 import sys
@@ -17,7 +18,10 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-USER_AGENT = "Mozilla/5.0 (compatible; adhamrizkmarketing-bot/1.0)"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+)
 
 FEEDS: tuple[tuple[str, str], ...] = (
     ("PPC Land", "https://ppc.land/rss/"),
@@ -62,7 +66,11 @@ class Story:
 
 
 def _fetch(url: str, timeout: int = 25) -> bytes:
-    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    request = Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/rss+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+    })
     with urlopen(request, timeout=timeout) as response:
         return response.read()
 
@@ -172,6 +180,16 @@ def fetch_article_text(url: str, fallback: str = "", fetch=_fetch, limit: int = 
         raw = fetch(url).decode("utf-8", errors="replace")
     except Exception:
         return fallback
+    # Many news sites put the full text in their structured data.
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', raw, flags=re.S | re.I):
+        body_match = re.search(r'"articleBody"\s*:\s*"((?:[^"\\]|\\.)*)"', block, flags=re.S)
+        if body_match:
+            try:
+                text = clean_text(json.loads(f'"{body_match.group(1)}"'))
+            except ValueError:
+                text = ""
+            if len(text) >= 400:
+                return text[:limit]
     match = re.search(r"<article[^>]*>(.*?)</article>", raw, flags=re.S | re.I)
     body = match.group(1) if match else raw
     body = re.sub(r"<(nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", body, flags=re.S | re.I)
