@@ -1,0 +1,128 @@
+{
+  "slug": "google-ads",
+  "name": "Google Ads de A à Z",
+  "chip": "GOOGLE ADS",
+  "hashtags": ["#GoogleAds", "#SEA", "#RéférencementLocal", "#MarketingPME", "#AdhamRizkMarketing"],
+  "episodes": [
+    {
+      "title": "Google ou Meta : capter la demande ou la créer",
+      "goal": "Comprendre quand Google est le bon canal, et pourquoi il complète Meta.",
+      "points": [
+        "Sur Meta, vous créez l'envie chez des gens qui ne cherchaient rien. Sur Google, vous répondez à quelqu'un qui cherche déjà : c'est de la demande existante.",
+        "Rénovation : quelqu'un qui tape « rénovation salle de bain » suivi du nom de sa ville a un projet. C'est le contact le plus chaud que vous pouvez acheter.",
+        "Restaurant : la recherche se fait surtout sur Google Maps. La priorité est la fiche d'établissement Google, souvent avant même la publicité.",
+        "Le volume de recherche est limité par la demande réelle : si personne ne cherche votre service dans votre ville, Google ne pourra pas vous en inventer.",
+        "La bonne combinaison pour une PME locale : Google pour capter ceux qui cherchent, Meta pour créer l'envie et être déjà connu le jour où ils cherchent."
+      ],
+      "example": "L'artisan qui dépense tout sur Meta alors que des gens cherchent chaque jour son service sur Google dans sa ville."
+    },
+    {
+      "title": "La fiche Google : votre pub gratuite",
+      "goal": "Optimiser sa fiche d'établissement Google avant de payer le moindre clic.",
+      "points": [
+        "La catégorie principale de la fiche est le réglage qui compte le plus : elle décide sur quelles recherches vous apparaissez. Choisissez la plus précise, par exemple « restaurant libanais » plutôt que « restaurant ».",
+        "Le nombre d'avis, leur note et surtout leur fraîcheur pèsent dans le classement local. Dix avis ce mois-ci valent mieux que cent avis vieux de trois ans.",
+        "Demandez les avis au bon moment : à la fin du repas avec un QR code sur l'addition, ou à la réception du chantier avec un lien envoyé par SMS.",
+        "Répondez à tous les avis, y compris les mauvais, avec calme et des faits. Les futurs clients lisent vos réponses autant que les avis.",
+        "Ajoutez des photos réelles régulièrement, gardez des horaires exacts, y compris les jours fériés, et utilisez les mêmes nom, adresse et téléphone partout sur internet."
+      ],
+      "example": "Le restaurant qui passe de la deuxième page de Maps au top 3 du quartier en récoltant des avis récents chaque semaine."
+    },
+    {
+      "title": "Trouver les mots-clés qui rapportent",
+      "goal": "Choisir des mots-clés selon l'intention d'achat, pas selon le volume.",
+      "points": [
+        "Un mot-clé se juge à l'intention de la personne. « Idées salle de bain » : elle rêve. « Devis rénovation salle de bain » suivi d'une ville : elle achète.",
+        "Les meilleurs mots-clés pour une PME locale combinent un service et un lieu, ou un service et un signe d'urgence : « plombier urgence », « fuite d'eau », « devis », « prix ».",
+        "L'outil de planification des mots-clés de Google donne les volumes et une estimation du prix du clic : servez-vous-en pour éliminer, pas pour viser les plus gros volumes.",
+        "Restaurant : visez des recherches comme « brunch » suivi du quartier, « privatisation restaurant » ou « restaurant groupe », qui ont une vraie valeur.",
+        "Les recherches longues et précises ont peu de volume, mais un clic moins cher et des contacts bien plus qualifiés."
+      ],
+      "example": "Le mot-clé « rénovation cuisine » sans ville qui coûte cher et attire des curieux de toute la France."
+    },
+    {
+      "title": "Types de correspondance et mots-clés négatifs",
+      "goal": "Contrôler sur quelles recherches vos annonces s'affichent vraiment.",
+      "points": [
+        "Le mot-clé que vous choisissez n'est pas la recherche que la personne tape. Selon le type de correspondance, Google élargit plus ou moins.",
+        "La correspondance large laisse Google interpréter largement : elle marche avec des enchères automatiques et beaucoup de données de conversion. Avec un petit budget, commencez en expression exacte ou en correspondance exacte.",
+        "Le rapport des termes de recherche montre ce que les gens ont réellement tapé avant de cliquer. C'est le rapport le plus rentable de tout Google Ads : ouvrez-le chaque semaine.",
+        "Ajoutez en mots-clés négatifs tout ce qui n'achète pas : « gratuit », « formation », « emploi », « salaire », « tuto », « soi-même ». Créez une liste partagée pour toutes vos campagnes.",
+        "Rénovation : excluez aussi les métiers que vous ne faites pas et les villes hors de votre zone qui apparaissent dans les recherches."
+      ],
+      "example": "Le plombier qui découvre qu'un tiers de son budget partait sur des recherches « formation plombier » et « salaire plombier »."
+    },
+    {
+      "title": "Structurer ses campagnes et sa zone",
+      "goal": "Organiser campagnes et ciblage géographique pour ne payer que des clics utiles.",
+      "points": [
+        "Une campagne par service ou par marge : salle de bain, cuisine et toiture n'ont ni le même prix de clic ni la même valeur. Séparées, vous pouvez leur donner des budgets différents.",
+        "Dans chaque campagne, des groupes d'annonces serrés : des mots-clés très proches et une annonce qui reprend exactement ces mots.",
+        "Réglage caché à vérifier absolument : par défaut, Google peut montrer vos annonces aux personnes qui s'intéressent à votre zone, même si elles n'y sont pas. Choisissez l'option qui cible les personnes présentes ou habituellement présentes dans la zone.",
+        "Programmez vos annonces sur vos heures utiles : un artisan qui ne répond pas au téléphone le dimanche peut baisser ou couper ses annonces d'appel ce jour-là.",
+        "Restaurant : concentrez le budget avant les services, en fin de matinée et en fin d'après-midi, quand les gens cherchent où manger."
+      ],
+      "example": "L'artisan de Villejuif qui recevait des appels de Lyon à cause du réglage de zone par défaut."
+    },
+    {
+      "title": "Écrire des annonces qui se font cliquer",
+      "goal": "Rédiger des annonces et des éléments complémentaires qui sortent du lot.",
+      "points": [
+        "Les annonces responsives demandent jusqu'à 15 titres et 4 descriptions. Google teste les combinaisons : donnez-lui des titres vraiment différents, pas 15 reformulations.",
+        "Mettez des preuves concrètes dans les titres : votre note Google, le nombre de chantiers réalisés, les années d'expérience, la ville, le délai d'intervention.",
+        "Ajoutez tous les éléments complémentaires utiles : le bouton d'appel, l'adresse, des liens vers vos pages de services, des accroches comme « devis gratuit sous 48 heures ».",
+        "L'indicateur d'efficacité de l'annonce mesure le respect des bonnes pratiques de Google, pas votre rentabilité. Jugez une annonce sur ses conversions.",
+        "Le texte de l'annonce et la page d'arrivée doivent dire la même chose : si l'annonce parle de salle de bain, la page doit parler de salle de bain, pas de l'entreprise en général."
+      ],
+      "example": "L'annonce « Rénovation salle de bain à Villejuif, 4,9 sur 5 sur 120 avis » face à des concurrents qui n'affichent que leur nom."
+    },
+    {
+      "title": "Mesurer les appels et les devis",
+      "goal": "Suivre les vraies conversions, y compris les appels téléphoniques.",
+      "points": [
+        "Pour un artisan, une grande partie des contacts arrive par téléphone. Sans suivi des appels, Google Ads paraît bien moins rentable qu'il ne l'est.",
+        "Suivez trois choses : les appels depuis l'annonce, les appels depuis le site grâce à un numéro de suivi Google, et les formulaires envoyés. Ajoutez les clics WhatsApp si vous en recevez.",
+        "Ne mettez en conversion principale que les actions qui ont une vraie valeur. Si vous comptez les visites de page, Google optimisera pour des visites.",
+        "Fixez une durée minimale pour qu'un appel compte, par exemple 60 secondes, pour ne pas compter les erreurs et les démarcheurs.",
+        "Activez les conversions améliorées : elles utilisent les données saisies dans le formulaire, de façon sécurisée, pour retrouver des conversions que les cookies ne voient plus."
+      ],
+      "example": "La campagne jugée non rentable qui, une fois les appels suivis, générait en réalité 3 fois plus de contacts."
+    },
+    {
+      "title": "Enchères et budget : quand passer en automatique",
+      "goal": "Choisir la bonne stratégie d'enchères selon la quantité de données.",
+      "points": [
+        "Les enchères automatiques de Google ont besoin de données de conversion pour fonctionner. Sans conversions suivies, elles optimisent dans le vide.",
+        "Au démarrage, avec peu de données, utilisez une stratégie qui maximise les clics avec un plafond de prix par clic, ou qui maximise les conversions avec un budget maîtrisé.",
+        "Une fois que la campagne génère régulièrement des conversions, une trentaine par mois est un repère souvent cité, passez à un objectif de coût par conversion.",
+        "Votre budget doit permettre au moins une dizaine de clics par jour : sinon, les données arrivent trop lentement pour décider quoi que ce soit.",
+        "Regardez la part d'impressions perdue à cause du budget : si elle est forte sur une campagne rentable, vous laissez des clients à vos concurrents."
+      ],
+      "example": "Le restaurant qui active un objectif de coût par réservation dès le premier jour, sans historique, et voit sa diffusion s'arrêter."
+    },
+    {
+      "title": "Performance Max : utile ou piège ?",
+      "goal": "Savoir quand utiliser les campagnes Performance Max et comment les encadrer.",
+      "points": [
+        "Performance Max diffuse partout : recherche, YouTube, Gmail, Maps, Display. Google choisit l'emplacement. C'est puissant avec de bonnes données, risqué sans.",
+        "Le piège principal : Performance Max peut récupérer les recherches sur votre propre nom et s'attribuer des clients qui vous auraient trouvé de toute façon. Excluez votre marque.",
+        "Elle a besoin d'éléments de qualité : vraies photos, vraies vidéos, textes précis. Avec des images génériques, elle produit des annonces génériques.",
+        "Pour une PME de services, commencez par des campagnes sur le Réseau de Recherche, plus contrôlables. Ajoutez Performance Max quand la recherche est rentable et que vous voulez plus de volume.",
+        "Ne jugez pas Performance Max sur ses propres chiffres uniquement : regardez si vos contacts totaux augmentent vraiment."
+      ],
+      "example": "L'entreprise dont Performance Max affiche d'excellents résultats, alors que la moitié venait de gens qui cherchaient déjà son nom."
+    },
+    {
+      "title": "La routine de 20 minutes par semaine",
+      "goal": "Garder un compte Google Ads rentable avec une routine hebdomadaire simple.",
+      "points": [
+        "Première étape : le rapport des termes de recherche. Ajoutez en négatifs tout ce qui ne correspond pas à votre activité.",
+        "Deuxième étape : les mots-clés qui ont dépensé plus de 2 fois votre coût cible par contact sans conversion. Mettez-les en pause ou baissez leur enchère.",
+        "Troisième étape : vérifiez la qualité des contacts avec votre équipe. Si les appels sont mauvais, le problème est dans les mots-clés, pas dans le budget.",
+        "Quatrième étape : regardez les jours, les heures et les communes qui convertissent le mieux et ajustez la diffusion.",
+        "Fin de la série : demande existante, fiche Google, mots-clés, négatifs, structure, annonces, mesure, enchères et Performance Max. Appliquez-les dans cet ordre."
+      ],
+      "example": "L'artisan qui divise son coût par devis en deux en 2 mois, juste en appliquant cette routine chaque lundi matin."
+    }
+  ]
+}

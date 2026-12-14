@@ -35,6 +35,7 @@
   .title .w { display: inline-block; margin-right: 0.22em; }
   .title .hl { color: var(--turquoise); }
   .hook .title { font-size: 100px; }
+  .example .title { font-size: 70px; }
   .list .title, .steps .title { font-size: 66px; margin-bottom: 44px; }
 
   .card { background: var(--glace); border-radius: 40px; padding: 60px 56px; }
@@ -96,9 +97,9 @@ function titleHTML(title) {
 }
 
 function chipHTML(s) {
-  const text = s.chip || {tip: 'CONSEIL', steps: 'À FAIRE', list: "L'ESSENTIEL"}[s.kind] || '';
+  const text = s.chip || {tip: 'ASTUCE DE PRO', steps: 'MÉTHODE', list: "L'ESSENTIEL", example: 'EXEMPLE'}[s.kind] || '';
   if (!text) return '';
-  const icon = s.kind === 'tip' ? ICONS.bulb : (s.kind === 'news' || s.kind === 'hook') ? ICONS.bolt : '';
+  const icon = s.kind === 'tip' ? ICONS.bulb : s.kind === 'hook' ? ICONS.bolt : '';
   return `<div class="chip">${icon}${esc(text)}</div>`;
 }
 
@@ -114,6 +115,8 @@ function build(scene, i) {
     const items = (scene.items || []).map((it, n) =>
       `<div class="item"><div class="badge">${scene.kind === 'steps' ? n + 1 : ICONS.check}</div><div>${esc(it)}</div></div>`).join('');
     inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div>${items}`;
+  } else if (scene.kind === 'example') {
+    inner = `${chipHTML(scene)}<div class="card"><div class="title ex">${titleHTML(scene.title)}</div></div>`;
   } else if (scene.kind === 'question') {
     inner = `<div class="qmark">?</div><div class="title">${titleHTML(scene.title)}</div>
              <div class="comment">${ICONS.chat}Répondez en commentaire</div>`;
@@ -145,6 +148,7 @@ function chunkWords(words) {
 
 let STATE = null;
 window.setup = function (tl) {
+  if (tl.series) document.querySelector('.brand span').textContent = tl.series;
   const els = tl.scenes.map(build);
   STATE = {tl, els, chunks: chunkWords(tl.words), lastChunk: -1};
 };

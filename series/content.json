@@ -1,0 +1,128 @@
+{
+  "slug": "content",
+  "name": "Création de contenu de A à Z",
+  "chip": "CONTENU",
+  "hashtags": ["#CréationDeContenu", "#Reels", "#InstagramPME", "#MarketingPME", "#AdhamRizkMarketing"],
+  "episodes": [
+    {
+      "title": "Une stratégie de contenu en 4 piliers",
+      "goal": "Savoir quoi publier sans jamais tomber en panne d'idées.",
+      "points": [
+        "Publier sans stratégie, c'est publier ce qui vous passe par la tête. Organisez votre contenu en 4 piliers : l'expertise, les coulisses, la preuve et l'offre.",
+        "L'expertise montre que vous savez : pour un artisan, pourquoi une douche à l'italienne fuit au bout de 2 ans ; pour un restaurant, pourquoi votre pâte repose 48 heures.",
+        "Les coulisses créent l'attachement : la mise en place à 9 heures, l'équipe, le chantier qui démarre. Les gens achètent à des gens.",
+        "La preuve rassure : avis clients, avant/après, salle pleine, client qui découvre sa cuisine finie.",
+        "L'offre convertit, mais seulement si les trois autres piliers ont créé la confiance. Si vous ne publiez que des offres, personne ne vous écoute."
+      ],
+      "example": "L'artisan qui ne publiait que des photos de chantiers finis et qui double ses demandes en montrant aussi ses erreurs évitées."
+    },
+    {
+      "title": "L'accroche : les 3 premières secondes",
+      "goal": "Écrire et filmer des débuts de vidéo qui arrêtent le scroll.",
+      "points": [
+        "Une accroche marche sur trois niveaux en même temps : ce qu'on voit, ce qu'on lit à l'écran et ce qu'on entend. Les trois doivent dire la même chose.",
+        "Le résultat d'abord : « Cette salle de bain a coûté 9 000 €, voici pourquoi » accroche mieux que « Aujourd'hui je vais vous parler de salle de bain ».",
+        "L'erreur courante : « 3 erreurs qui font fuir vos clients au restaurant » touche le gérant qui se demande s'il les fait.",
+        "Le contraste visuel : le mur moisi puis la pièce refaite, la cuisine vide puis le service du samedi. Le cerveau veut voir la suite.",
+        "Ne commencez jamais par vous présenter, par un logo ou par « bonjour à tous » : c'est là que la majorité des gens partent."
+      ],
+      "example": "La même vidéo de chantier, publiée deux fois avec deux accroches différentes, qui fait 10 fois plus de vues avec la deuxième."
+    },
+    {
+      "title": "Les formats qui marchent pour une PME",
+      "goal": "Choisir le bon format selon l'objectif : être vu, inspirer confiance ou vendre.",
+      "points": [
+        "Pour être vu par de nouvelles personnes : Reels courts, avant/après, timelapse de chantier, plat qui sort du four. Ils sont faits pour être partagés.",
+        "Pour créer la confiance : le patron face caméra qui explique, un client qui témoigne, les coulisses. Ils convertissent ceux qui vous connaissent déjà.",
+        "Pour être sauvegardé : le carrousel éducatif, par exemple « 5 questions à poser avant de signer un devis de rénovation ». Une sauvegarde signale un contenu utile.",
+        "Les stories servent à entretenir la relation au quotidien : sondages, coulisses, menu du jour, avancement du chantier.",
+        "Ne copiez pas une tendance sans rapport avec votre métier : 10 000 vues de gens hors de votre zone ne remplissent ni votre salle ni votre agenda."
+      ],
+      "example": "Le restaurant dont la danse virale fait 50 000 vues et zéro réservation, alors que la vidéo du chef qui explique son plat en fait 4 000 et remplit la semaine."
+    },
+    {
+      "title": "Filmer avec un téléphone comme un pro",
+      "goal": "Obtenir une image et surtout un son propres avec un simple smartphone.",
+      "points": [
+        "Le son compte plus que l'image : on pardonne une image moyenne, pas un son inaudible. Un micro-cravate sans fil coûte quelques dizaines d'euros et change tout.",
+        "La lumière gratuite est la meilleure : filmez face à une fenêtre, jamais dos à elle. En cuisine, évitez les néons directement au-dessus de la tête.",
+        "Filmez en vertical, à hauteur des yeux, et nettoyez l'objectif : en cuisine ou sur un chantier, il est toujours gras ou poussiéreux.",
+        "Filmez des plans de coupe : les mains qui posent le carrelage, la sauce qui nappe le plat. Ils rendent le montage vivant et cachent les coupes.",
+        "Gardez une liste de plans à filmer à chaque chantier ou chaque service : vous ne raterez plus l'avant d'un avant/après."
+      ],
+      "example": "L'artisan qui n'a aucune photo avant de ses plus beaux chantiers, faute d'avoir filmé le premier jour."
+    },
+    {
+      "title": "Le montage qui retient l'attention",
+      "goal": "Monter des vidéos que les gens regardent jusqu'au bout.",
+      "points": [
+        "Coupez tous les silences et toutes les hésitations : une vidéo pour les réseaux n'a pas de temps mort.",
+        "Changez de plan souvent au début, toutes les une à deux secondes, puis laissez respirer quand l'attention est accrochée.",
+        "Ajoutez des sous-titres lisibles : beaucoup de gens regardent sans le son, dans les transports ou au travail.",
+        "Placez textes et sous-titres dans la zone centrale de l'écran : en bas et à droite, l'interface d'Instagram les cache.",
+        "La bonne durée est celle de votre message : une vidéo de 15 secondes regardée en entier vaut plus qu'une vidéo d'une minute abandonnée à 10 secondes."
+      ],
+      "example": "La vidéo de 58 secondes coupée à 22 secondes, sans rien perdre du message, et regardée deux fois plus longtemps en moyenne."
+    },
+    {
+      "title": "Écrire un script en 5 temps",
+      "goal": "Structurer chaque vidéo pour qu'elle soit claire, utile et donne envie d'agir.",
+      "points": [
+        "Structure en 5 temps : l'accroche, le problème, la valeur, la preuve, l'appel à l'action.",
+        "Une vidéo, une idée. Si vous avez trois conseils, faites trois vidéos : vous aurez trois fois plus de contenu et des messages plus clairs.",
+        "Écrivez comme vous parlez : phrases courtes, mots simples. Lisez votre script à voix haute ; si vous butez sur une phrase, réécrivez-la.",
+        "La preuve rend le conseil crédible : un chiffre de votre activité, un client, une photo de chantier réel.",
+        "L'appel à l'action doit être unique et précis : « écrivez DEVIS en message » plutôt que « n'hésitez pas à nous contacter »."
+      ],
+      "example": "Le gérant qui transforme une vidéo de 2 minutes avec 6 conseils en 6 vidéos de 20 secondes qui font chacune plus de vues."
+    },
+    {
+      "title": "Produire 2 semaines de contenu en une demi-journée",
+      "goal": "Organiser la production pour publier régulièrement sans y passer ses journées.",
+      "points": [
+        "La régularité bat l'inspiration. Bloquez une demi-journée toutes les deux semaines pour filmer tout d'un coup.",
+        "Préparez la liste des vidéos à l'avance, avec l'accroche écrite pour chacune. Le jour du tournage, vous ne réfléchissez plus, vous filmez.",
+        "Restaurant : filmez le jour de la mise en place, quand tout est beau et que le service ne vous presse pas. Rénovation : filmez à chaque étape clé du chantier, puis montez plus tard.",
+        "Une vidéo se décline partout : Reels Instagram, TikTok, YouTube Shorts, LinkedIn et Facebook. Exportez une version propre, sans logo d'une autre application.",
+        "Programmez les publications à l'avance avec l'outil de planification de Meta : vous publiez même pendant le rush."
+      ],
+      "example": "Le restaurant qui publie 4 fois par semaine avec seulement 2 demi-journées de tournage par mois."
+    },
+    {
+      "title": "Faire créer du contenu par vos clients et votre équipe",
+      "goal": "Multiplier le contenu authentique sans tout produire soi-même.",
+      "points": [
+        "Le contenu de vos clients, appelé UGC, est la preuve la plus crédible : un client content convainc plus que vous-même.",
+        "Restaurant : créez un moment qui se filme, un plat servi avec un geste, une assiette signature, un décor. Les clients filment ce qui les surprend.",
+        "Rénovation : demandez l'autorisation de filmer à la signature du devis, pas à la fin du chantier. Prenez la réaction du client à la livraison.",
+        "Votre équipe est une mine : le chef, le chef de chantier, le serveur qui connaît tout le monde. Une personne à l'aise face caméra vaut de l'or.",
+        "Repartagez chaque story où vous êtes mentionné et remerciez publiquement : ça encourage les autres clients à faire pareil."
+      ],
+      "example": "Le restaurant dont le dessert servi avec une étincelle génère des dizaines de stories de clients chaque semaine."
+    },
+    {
+      "title": "Comment Instagram décide qui voit vos vidéos",
+      "goal": "Comprendre les signaux qui font circuler un contenu, et ceux qui ne comptent pas.",
+      "points": [
+        "Instagram regarde surtout si les gens regardent longtemps, s'ils partagent en message privé et s'ils sauvegardent. Les partages en privé sont un signal très fort pour atteindre de nouvelles personnes.",
+        "Posez-vous une question avant de publier : est-ce que quelqu'un enverrait cette vidéo à un ami ? « Regarde, c'est le resto dont je te parlais » est le meilleur résultat possible.",
+        "Les Reels d'essai permettent de montrer une vidéo d'abord à des personnes qui ne vous suivent pas : idéal pour tester une accroche sans risque pour votre profil.",
+        "La collaboration avec un compte local, un autre commerçant ou un média de quartier, montre votre vidéo à deux audiences d'un coup.",
+        "L'heure de publication compte beaucoup moins que la qualité de la vidéo. Ne perdez pas de temps à chercher l'heure parfaite."
+      ],
+      "example": "La vidéo partagée en message privé par les habitants du quartier, qui touche toute la ville sans un euro de pub."
+    },
+    {
+      "title": "Transformer les vues en clients",
+      "goal": "Relier le contenu à des réservations et des devis.",
+      "points": [
+        "Une vue ne paie pas de loyer. Chaque contenu doit avoir un chemin clair vers le client : un mot-clé, un lien, un message.",
+        "L'appel par mot-clé marche très bien : « commentez DEVIS » ou « écrivez MENU en message ». Un outil de réponse automatique envoie le lien tout de suite.",
+        "Vos stories à la une sont votre vitrine : avis, menu, avant/après, comment réserver, zone d'intervention. C'est ce que regarde un nouveau visiteur avant d'acheter.",
+        "Épinglez en haut de votre profil vos 3 meilleures vidéos : une qui présente, une qui prouve, une qui vend.",
+        "Mesurez le chemin : visites du profil, messages reçus, réservations ou devis. Si les visites montent mais pas les messages, c'est votre profil qu'il faut améliorer, pas le contenu. Fin de la série : vous avez la méthode complète."
+      ],
+      "example": "L'artisan qui reçoit 30 messages « DEVIS » sur une seule vidéo d'avant/après, au lieu des 2 appels habituels."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "slug": "analytics",
+  "name": "Les chiffres du marketing de A à Z",
+  "chip": "ANALYTICS",
+  "hashtags": ["#MarketingAnalytics", "#GA4", "#DataMarketing", "#MarketingPME", "#AdhamRizkMarketing"],
+  "episodes": [
+    {
+      "title": "Les 5 chiffres qu'un dirigeant doit suivre",
+      "goal": "Savoir quels chiffres pilotent vraiment le marketing d'une PME.",
+      "points": [
+        "Le chiffre d'affaires ne dit rien seul. Les 5 chiffres qui comptent : la marge brute, le coût pour obtenir un nouveau client, ce qu'un client rapporte sur sa durée de vie, le taux de transformation des contacts en clients, et le ratio chiffre d'affaires total sur dépenses marketing totales.",
+        "Ce dernier ratio, chiffre d'affaires total divisé par toutes les dépenses marketing, est le plus honnête : il ne dépend d'aucune plateforme publicitaire, qui ont toutes intérêt à s'attribuer vos ventes.",
+        "Restaurant : suivez aussi le nombre de couverts par service, pour voir quels jours le marketing doit remplir.",
+        "Rénovation : suivez le taux de signature des devis. Si vous signez 1 devis sur 10, le problème n'est peut-être pas la pub mais le devis lui-même ou le délai de rappel.",
+        "Un tableau avec ces 5 chiffres, mis à jour chaque semaine, vaut plus que tous les tableaux de bord des plateformes réunis."
+      ],
+      "example": "Le gérant qui se réjouit de 200 contacts par mois sans savoir qu'il n'en signe que 4."
+    },
+    {
+      "title": "Combien vaut vraiment un client",
+      "goal": "Calculer la valeur d'un client pour savoir combien investir pour l'obtenir.",
+      "points": [
+        "La valeur d'un client, c'est la marge qu'il vous laisse sur toute sa relation avec vous, pas son premier achat.",
+        "Restaurant : ticket moyen multiplié par le nombre de visites par an, multiplié par votre taux de marge. Un client à 25 € qui revient 6 fois par an avec 70 % de marge brute vaut 105 € de marge par an.",
+        "Rénovation : le client achète rarement deux fois, mais il recommande. Si un client sur trois vous amène un autre chantier, sa valeur réelle augmente d'un tiers.",
+        "Cette valeur fixe votre plafond d'investissement : si un client vaut 105 € de marge, payer 15 € pour l'obtenir est un excellent placement, même si sa première visite ne le rembourse pas.",
+        "Calculez-la par canal : un client venu d'Instagram et un client venu de Google ne reviennent pas forcément aussi souvent."
+      ],
+      "example": "Le restaurant qui arrête une pub à 15 € par nouveau client parce que le premier repas ne la rembourse pas."
+    },
+    {
+      "title": "Les liens suivis : savoir d'où vient chaque client",
+      "goal": "Utiliser des liens suivis sur chaque lien partagé pour connaître la source du trafic.",
+      "points": [
+        "Un lien suivi, appelé lien UTM, ajoute à la fin de l'adresse des informations sur la source : quel réseau, quel type de contenu, quelle campagne.",
+        "Sans ces liens, votre outil d'analyse range une partie du trafic des réseaux sociaux dans « accès direct », et vous ne savez plus ce qui marche.",
+        "Mettez un lien suivi sur le lien en bio Instagram, sur chaque story, dans chaque e-mail et dans vos signatures WhatsApp.",
+        "Pour le papier, flyers, cartes et devis, utilisez un QR code qui pointe vers un lien suivi : vous saurez enfin si vos flyers rapportent quelque chose.",
+        "Fixez une règle de nommage et tenez-vous-y : tout en minuscules, sans espace, toujours les mêmes noms de source. Sinon, vos rapports seront illisibles."
+      ],
+      "example": "Le restaurant qui découvre grâce au QR code que ses flyers en boîte aux lettres ont rapporté 3 réservations pour 400 € d'impression."
+    },
+    {
+      "title": "Google Analytics 4 : l'essentiel, rien de plus",
+      "goal": "Configurer et lire GA4 sans se noyer.",
+      "points": [
+        "Dans GA4, tout est un événement : une page vue, un clic, un formulaire envoyé. Vous choisissez ceux qui comptent et vous les marquez comme événements clés.",
+        "Marquez comme événements clés uniquement les actions qui ont une valeur : réservation, demande de devis, appel, clic WhatsApp.",
+        "Le rapport d'acquisition par source de session vous dit quels canaux amènent des visiteurs qui font ces actions. C'est le seul rapport à ouvrir chaque semaine.",
+        "En Europe, le bandeau cookies fait qu'une partie des visiteurs n'est pas mesurée. Configurez correctement le mode consentement : Google modélise alors une partie des données manquantes.",
+        "Le nombre de visiteurs est un chiffre d'ego. Le taux de visiteurs qui deviennent des contacts est un chiffre de pilotage."
+      ],
+      "example": "Le site qui suit 40 événements différents et dont personne ne sait lequel correspond à un vrai client."
+    },
+    {
+      "title": "L'attribution : qui a vraiment amené le client ?",
+      "goal": "Comprendre pourquoi les plateformes se disputent vos ventes et comment trancher.",
+      "points": [
+        "Meta et Google comptent souvent la même vente : le client a vu votre pub Instagram puis cliqué sur Google. Additionnez leurs chiffres et vous obtiendrez plus de ventes que vous n'en avez réellement.",
+        "Chaque plateforme mesure avec ses propres règles et sa propre fenêtre de temps. Aucune n'est neutre.",
+        "La méthode la plus simple et la plus sous-estimée : demandez « Comment nous avez-vous connu ? » dans chaque formulaire de réservation ou de devis, avec un menu déroulant.",
+        "Comparez toujours trois sources : ce que disent les plateformes, ce que dit votre outil d'analyse, et ce que disent les clients eux-mêmes.",
+        "Le juge final reste votre chiffre d'affaires total : si vous coupez une campagne et que rien ne baisse, elle ne servait à rien, quoi qu'en dise son tableau de bord."
+      ],
+      "example": "L'artisan dont Meta et Google revendiquent 30 devis à eux deux, alors qu'il n'en a reçu que 18 au total."
+    },
+    {
+      "title": "Mesurer un restaurant : du clic à la table",
+      "goal": "Relier le marketing aux couverts réels d'un restaurant.",
+      "points": [
+        "La plupart des clients d'un restaurant ne laissent aucune trace en ligne : ils voient une vidéo et passent la porte. Il faut créer des traces.",
+        "Les outils de réservation en ligne indiquent souvent la provenance de la réservation : activez cette information et lisez-la chaque semaine.",
+        "Une offre propre à un canal crée une trace : « dites Instagram à la commande » ou un code par campagne. Comptez les utilisations en caisse.",
+        "Comparez les couverts par jour avec vos dépenses marketing semaine par semaine : si une campagne sur les mardis ne change pas les mardis, elle ne marche pas.",
+        "Les avis Google donnent aussi un signal : une hausse d'avis qui mentionnent un plat mis en avant dans vos vidéos montre que le contenu a fait venir des gens."
+      ],
+      "example": "Le restaurant qui compte 47 « dites Instagram » en un mois, la preuve que son contenu remplit la salle."
+    },
+    {
+      "title": "Mesurer la rénovation : du contact au chantier signé",
+      "goal": "Suivre chaque étape entre un contact et un chantier signé.",
+      "points": [
+        "Le parcours d'un client en rénovation a 5 étapes : le contact, l'appel, la visite technique, le devis, la signature. Chaque étape a son propre taux de passage.",
+        "Exemple : 100 contacts, 70 joints au téléphone, 35 visites, 30 devis, 8 signatures. Le vrai chiffre à suivre devient le coût par chantier signé, pas le coût par contact.",
+        "Notez la source de chaque contact dans un tableau simple ou un outil de suivi client gratuit, dès le premier appel.",
+        "Quand le taux de signature baisse, regardez d'abord le délai entre la visite et l'envoi du devis : un devis envoyé 10 jours après la visite perd face au concurrent qui l'envoie en 48 heures.",
+        "Ce tableau vous permet de couper le canal qui donne beaucoup de contacts mais aucun chantier, même s'il paraît le moins cher par contact."
+      ],
+      "example": "Le canal à 15 € le contact qui coûte en réalité 1 500 € par chantier signé, contre 600 € pour un canal à 40 € le contact."
+    },
+    {
+      "title": "Le tableau de bord d'une page",
+      "goal": "Construire un tableau de bord gratuit, lu chaque semaine, qui mène à des décisions.",
+      "points": [
+        "Un bon tableau de bord tient sur une page et répond à une question : qu'est-ce que je change cette semaine ?",
+        "Looker Studio, l'outil gratuit de Google, peut réunir GA4, Google Ads et une feuille de calcul où vous notez les ventes et les signatures.",
+        "Sur la page : les 5 chiffres de l'épisode 1, les dépenses par canal, les contacts et les clients par canal, et l'évolution sur 8 semaines.",
+        "Comparez toujours à la semaine précédente et à la même période l'an dernier : un restaurant ne fait pas le même chiffre en août qu'en décembre.",
+        "Fixez un rendez-vous fixe, 20 minutes chaque lundi, et terminez-le par une décision écrite."
+      ],
+      "example": "Le dirigeant qui remplace 6 applications ouvertes chaque matin par une seule page lue le lundi."
+    },
+    {
+      "title": "Tester pour de vrai : mesurer ce qui est réellement ajouté",
+      "goal": "Savoir si une action marketing crée vraiment des clients en plus.",
+      "points": [
+        "La vraie question n'est pas « combien de clients ont vu la pub » mais « combien de clients ne seraient pas venus sans elle ».",
+        "Un test A/B propre change une seule chose et attend assez de résultats avant de conclure. Deux jours et 12 contacts ne prouvent rien.",
+        "Pour une entreprise locale, le test par zone est redoutable : coupez la pub dans une partie de votre zone pendant deux à trois semaines et comparez avec la zone où elle continue.",
+        "Restaurant avec deux adresses : faites tourner la campagne sur une seule et comparez l'évolution des couverts des deux restaurants.",
+        "Notez chaque test et son résultat : en un an, vous aurez des réponses que vos concurrents n'auront jamais."
+      ],
+      "example": "La campagne de notoriété coupée dans la moitié des communes : les demandes de devis y baissent nettement, la preuve qu'elle travaillait."
+    },
+    {
+      "title": "Des chiffres aux décisions",
+      "goal": "Transformer les chiffres en décisions claires chaque mois.",
+      "points": [
+        "Trois diagnostics couvrent presque tous les cas : pas assez de visiteurs, c'est un problème de visibilité ; des visiteurs mais pas de contacts, c'est un problème d'offre ou de page ; des contacts mais pas de clients, c'est un problème de vente.",
+        "Méfiez-vous des moyennes de votre secteur trouvées en ligne : votre meilleure référence, ce sont vos propres chiffres des mois précédents.",
+        "Chaque mois, décidez d'une chose à arrêter, d'une chose à renforcer et d'une chose à tester.",
+        "Gardez l'historique de vos décisions : vous verrez ce qui a marché et éviterez de refaire deux fois la même erreur.",
+        "Fin de la série : les bons chiffres, la valeur client, les liens suivis, GA4, l'attribution, la mesure par métier, le tableau de bord et les tests. C'est la base de toute décision marketing rentable."
+      ],
+      "example": "Le restaurant qui identifie que son problème n'était pas la visibilité mais sa page de réservation impossible à utiliser sur téléphone."
+    }
+  ]
+}

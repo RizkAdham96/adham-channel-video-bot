@@ -9,7 +9,7 @@ from arm.review import (
 )
 from arm.state import ArmLog
 from arm.voice import words_from_alignment
-from arm.writer import Scene, VideoScript, validate, write_script
+from arm.writer import Scene, VideoScript, validate, write_episode
 
 NOW = datetime(2026, 12, 14, 9, 0, tzinfo=timezone.utc)
 
@@ -66,36 +66,43 @@ def test_words_from_alignment():
 
 
 def good_scenes():
-    filler = "Cette nouveauté change la manière de lancer vos campagnes sur Instagram et Facebook dès cette semaine."
+    filler = "Cette méthode change la manière de lancer vos campagnes sur Instagram et Facebook dès cette semaine."
     return [
-        Scene("hook", filler + " " + filler, "Vos pubs *changent*", chip="META"),
-        Scene("news", filler + " " + filler, "Ce qui change", chip="META"),
-        Scene("stat", filler + " " + filler, "Le chiffre", value="30 %", label="de temps gagné"),
-        Scene("steps", filler + " " + filler, "À faire", items=["Ouvrez Ads Manager", "Testez trois visuels"]),
-        Scene("question", "Vous l'avez déjà testé ? Dites-moi en commentaire.", "Déjà testé ?"),
+        Scene("hook", filler + " " + filler, "Vos pubs *changent*"),
+        Scene("concept", filler + " " + filler, "Ce qui change"),
+        Scene("stat", filler + " " + filler, "Le chiffre", value="84 €", label="de marge par an"),
+        Scene("steps", filler + " " + filler, "À faire", items=["Calculez votre marge", "Fixez votre plafond"]),
+        Scene("example", filler + " " + filler, "Le restaurant"),
+        Scene("question", "Vous connaissez votre coût client maximum ? Dites-moi en commentaire.", "Votre chiffre ?"),
     ]
 
 
+REF = "Un client fidèle rapporte 84 € de marge. API Conversions."
+
+
 def test_validate_accepts_good_script_and_checks_numbers():
-    script = VideoScript("t", "x", good_scenes(), "Une légende utile. #meta", "S", "u")
-    assert validate(script, "Les annonceurs gagnent 30 % de temps.") == []
-    problems = validate(script, "aucun chiffre ici")
-    assert any("30" in p for p in problems)
+    script = VideoScript("t", "x", good_scenes(), "Une légende utile.", "S", "u")
+    assert validate(script, REF) == []
+    assert any("84" in p for p in validate(script, "aucun chiffre ici"))
 
 
-def test_validate_refuses_tutoiement_and_subscribe():
+def test_validate_refuses_tutoiement_hashtags_and_unknown_acronyms():
     scenes = good_scenes()
-    scenes[-1] = Scene("question", "Abonnez-vous pour la suite, tu vas adorer.", "Abonnez-vous")
-    problems = validate(VideoScript("t", "x", scenes, "ok", "S", "u"), "30")
+    scenes[0] = Scene("hook", scenes[0].spoken + " Imagine votre ROAS.", "Vos pubs")
+    problems = validate(VideoScript("t", "x", scenes, "ok #meta", "S", "u"), REF)
     assert any("interdit" in p for p in problems)
+    assert any("ROAS" in p for p in problems)
+    assert any("hashtags" in p for p in problems)
 
 
-def test_write_script_rewrites_once_after_failed_fact_check():
+def test_write_episode_rewrites_after_failed_review_and_sets_badges():
+    from arm.series import all_episodes
+    ep = all_episodes()[0]
     scenes = [s.__dict__ for s in good_scenes()]
     replies = iter([
-        json.dumps({"title": "x", "caption": "Légende. #meta", "scenes": scenes}),
+        json.dumps({"caption": "Ce que vous allez apprendre.", "scenes": scenes}),
         json.dumps({"ok": False, "problemes": ["chiffre faux"]}),
-        json.dumps({"title": "x", "caption": "Légende. #meta", "scenes": scenes}),
+        json.dumps({"caption": "Ce que vous allez apprendre.", "scenes": scenes}),
         json.dumps({"ok": True, "problemes": []}),
     ])
     seen = []
@@ -104,15 +111,37 @@ def test_write_script_rewrites_once_after_failed_fact_check():
         seen.append(messages[-1]["content"])
         return next(replies)
 
-    script = write_script(story(), "Les annonceurs gagnent 30 % de temps.", chat=chat)
+    script = write_episode(ep, chat=chat)
     assert "chiffre faux" in seen[2]
-    assert script.caption.endswith("Source : S")
+    assert script.scenes[0].chip == "ÉPISODE 1/10"
+    assert "Meta Ads de A à Z" in script.caption and "#MetaAds" in script.caption
+
+
+def test_series_files_are_complete():
+    from arm.series import all_episodes
+    eps = all_episodes()
+    assert len(eps) == 40
+    for ep in eps:
+        assert ep.title and ep.goal and len(ep.points) >= 4 and ep.example
+
+
+def test_next_episode_order_waits_and_redoes_refused():
+    from arm.series import next_episode
+    ep, _ = next_episode({})
+    assert ep.topic_id == "meta-ads-01"
+    ep, reason = next_episode({"meta-ads-01": {"status": "proposed"}})
+    assert ep is None and "waiting" in reason
+    ep, _ = next_episode({"meta-ads-01": {"status": "refused"}})
+    assert ep.topic_id == "meta-ads-01"
+    ep, _ = next_episode({"meta-ads-01": {"status": "published"}})
+    assert ep.topic_id == "meta-ads-02" and ep.previous_title
 
 
 @pytest.mark.parametrize("body,expected", [
     ("/publier", ("publish", "")),
     ("/Publier\nMa légende\n#pme", ("publish", "Ma légende\n#pme")),
     ("/refuser", ("refuse", "")),
+    ("/refuser\ntrop long", ("refuse", "trop long")),
     ("super vidéo", ("", "")),
 ])
 def test_parse_command(body, expected):
@@ -200,9 +229,3 @@ def test_instagram_login_token_uses_instagram_host():
     assert fb._url("x").startswith("https://graph.facebook.com/")
 
 
-def test_validate_refuses_tu_imperative_and_jargon():
-    scenes = good_scenes()
-    scenes[0] = Scene("hook", scenes[0].spoken.replace("Cette", "Imagine que cette") + " Suivez votre ROAS.", "Vos pubs *changent*")
-    problems = validate(VideoScript("t", "x", scenes, "ok", "S", "u"), "30")
-    assert any("interdit" in p for p in problems)
-    assert any("roas" in p for p in problems)

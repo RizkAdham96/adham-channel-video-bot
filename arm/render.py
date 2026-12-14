@@ -29,6 +29,7 @@ def build_timeline(script: VideoScript, spans: list[tuple[float, float]], words:
     if scenes:
         scenes[-1]["end"] = round(duration, 3)
     return {
+        "series": getattr(script, "series_name", ""),
         "duration": round(duration, 3),
         "scenes": scenes,
         "words": [{"text": w.text, "start": round(w.start, 3), "end": round(w.end, 3)} for w in words],

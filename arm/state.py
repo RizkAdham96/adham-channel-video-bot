@@ -22,6 +22,14 @@ class ArmLog:
     def used_topic_ids(self) -> set[str]:
         return {str(r["topic_id"]) for r in self.load() if r.get("topic_id")}
 
+    def latest(self) -> dict[str, dict]:
+        """The most recent record for each topic."""
+        latest: dict[str, dict] = {}
+        for record in self.load():
+            if record.get("topic_id"):
+                latest[str(record["topic_id"])] = record
+        return latest
+
     def add(self, topic_id: str, status: str, **extra) -> None:
         records = self.load()
         records.append({

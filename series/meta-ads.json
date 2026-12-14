@@ -1,0 +1,128 @@
+{
+  "slug": "meta-ads",
+  "name": "Meta Ads de A à Z",
+  "chip": "META ADS",
+  "hashtags": ["#MetaAds", "#FacebookAds", "#InstagramAds", "#PublicitéFacebook", "#MarketingPME", "#AdhamRizkMarketing"],
+  "episodes": [
+    {
+      "title": "Avant de dépenser 1 € : votre coût client maximum",
+      "goal": "Savoir combien on peut payer un client avant de lancer la moindre pub.",
+      "points": [
+        "Le chiffre à connaître avant tout : combien vous pouvez payer pour obtenir un client sans perdre d'argent. C'est votre marge sur ce client, pas votre chiffre d'affaires.",
+        "Restaurant : un ticket moyen de 30 € avec 30 % de coût matière laisse environ 21 € de marge brute. Mais un client qui revient 4 fois dans l'année rapporte 84 € de marge : c'est ce chiffre-là qui fixe votre budget, pas la première visite.",
+        "Rénovation : chantier moyen de 8 000 €, 30 % de marge, soit 2 400 €. Si vous signez 1 devis sur 4, un contact qualifié vaut au maximum 600 € de marge. Payer un contact 40 € est donc très rentable.",
+        "Règle simple pour un e-commerce : le retour publicitaire minimum pour ne pas perdre d'argent, c'est 1 divisé par votre taux de marge. Avec 40 % de marge, il faut au moins 2,5 € de ventes pour 1 € de pub.",
+        "Sans ce chiffre, vous jugerez vos pubs à l'instinct et vous couperez des campagnes rentables ou garderez des campagnes qui perdent de l'argent."
+      ],
+      "example": "Le restaurant qui coupe une pub à 12 € par nouveau client alors qu'un client fidèle lui rapporte 84 € de marge sur l'année."
+    },
+    {
+      "title": "Les fondations : compte, Pixel et API Conversions",
+      "goal": "Installer un compte publicitaire propre qui mesure vraiment les résultats.",
+      "points": [
+        "Le compte publicitaire et le portefeuille business doivent appartenir à l'entreprise, jamais à l'agence ni à un compte perso d'employé. Une agence qui part avec votre compte part avec tout votre historique.",
+        "Le Pixel seul rate une partie des conversions : bloqueurs de pub, refus des cookies, navigateurs qui limitent le suivi. L'API Conversions envoie les événements depuis votre site ou votre outil directement à Meta et récupère une partie de ces données perdues.",
+        "Installez les deux, Pixel et API Conversions, avec le même identifiant d'événement pour que Meta ne compte pas deux fois la même conversion.",
+        "Choisissez des événements qui ont une vraie valeur : réservation confirmée pour un restaurant, demande de devis envoyée pour un artisan. Une visite de page n'est pas un résultat.",
+        "Testez chaque événement avec l'outil de test du Gestionnaire d'événements avant de lancer la moindre campagne."
+      ],
+      "example": "L'artisan qui a payé 3 000 € de pub sans savoir quelles annonces avaient généré ses devis, faute de suivi installé."
+    },
+    {
+      "title": "Choisir le bon objectif de campagne",
+      "goal": "Comprendre que Meta optimise exactement ce qu'on lui demande, et choisir en conséquence.",
+      "points": [
+        "Meta trouve les personnes les plus susceptibles de faire l'action que vous choisissez. Objectif Trafic : il vous trouve des gens qui cliquent, pas des gens qui achètent.",
+        "Restaurant : si les réservations se font en ligne, optimisez sur la réservation. Si vos clients viennent sans réserver, une campagne de portée sur un petit rayon autour du restaurant peut suffire à remplir les jours creux.",
+        "Rénovation : l'objectif Prospects avec un formulaire Meta donne beaucoup de contacts, mais souvent peu qualifiés. Activez l'option de formulaire à intention plus élevée, qui ajoute un écran de vérification avant l'envoi.",
+        "L'algorithme a besoin de volume : environ 50 résultats par semaine et par ensemble de publicités pour sortir de la phase d'apprentissage. Si votre budget ne le permet pas, optimisez sur une action plus fréquente et proche de la vente.",
+        "Ne mélangez jamais deux objectifs dans une même campagne pour économiser du budget."
+      ],
+      "example": "Le restaurant en objectif Trafic qui obtient 2 000 clics à 0,10 € et aucune réservation de plus."
+    },
+    {
+      "title": "Le ciblage en 2026 : votre créa fait le ciblage",
+      "goal": "Arrêter de perdre du temps sur les centres d'intérêt et utiliser les vrais leviers.",
+      "points": [
+        "Avec les audiences larges, Meta décide à qui montrer la pub en regardant qui réagit à votre créa. Une vidéo qui parle de salle de bain à rénover attire des gens qui ont un projet de salle de bain : la créa devient le ciblage.",
+        "Pour une entreprise locale, le vrai levier est la zone géographique. Restaurant à Paris : quelques kilomètres autour de l'adresse. Artisan : les communes ou départements où vous acceptez vraiment de vous déplacer.",
+        "Pour un artisan, ciblez les personnes qui vivent dans la zone, pas celles qui y sont de passage. Pour un restaurant touristique, c'est l'inverse.",
+        "Votre fichier client est votre meilleure audience : importez-le pour créer des audiences similaires. Plus la liste est grande, plus l'audience est précise ; idéalement plusieurs centaines de contacts au minimum.",
+        "Empiler 15 centres d'intérêt ne rend pas votre audience plus qualifiée : vous réduisez juste la marge de manœuvre de l'algorithme."
+      ],
+      "example": "Trois vidéos différentes, cuisine, salle de bain et toiture, diffusées à la même audience large : chacune trouve son propre public."
+    },
+    {
+      "title": "Une structure de compte simple qui apprend vite",
+      "goal": "Organiser campagnes, ensembles et budgets pour que l'algorithme apprenne au lieu de s'éparpiller.",
+      "points": [
+        "L'erreur la plus courante en PME : 8 ensembles de publicités à 5 € par jour. Aucun n'a assez de données pour apprendre, tous restent en apprentissage.",
+        "Structure de départ : une campagne par objectif, un ou deux ensembles, et le budget géré au niveau de la campagne pour que Meta le répartisse vers ce qui marche.",
+        "Calculez votre budget à l'envers : coût visé par résultat multiplié par le nombre de résultats nécessaires. Si un contact vous coûte 25 €, 10 contacts par semaine demandent environ 250 € par semaine.",
+        "Après une modification importante, le budget fortement changé ou une nouvelle audience, l'ensemble repart en apprentissage. Laissez une campagne tourner plusieurs jours avant de la juger.",
+        "Séparez prospection et relance des gens qui vous connaissent déjà, sinon Meta dépense votre budget sur vos clients existants, moins chers à convertir."
+      ],
+      "example": "Le compte qui passe de 8 ensembles à 2 et voit son coût par contact baisser, simplement parce que chaque ensemble a enfin assez de données."
+    },
+    {
+      "title": "Les créas qui vendent",
+      "goal": "Savoir quelles vidéos et images produire, et combien.",
+      "points": [
+        "Tout se joue dans les 3 premières secondes : une image qui intrigue, une phrase qui parle d'un problème précis, un résultat montré d'abord.",
+        "Testez des concepts vraiment différents, pas 5 variantes de la même vidéo avec une autre couleur. Un avant/après, un témoignage client, le patron face caméra, une offre : quatre concepts, quatre chances de trouver le bon public.",
+        "Le format vertical plein écran domine en Stories et Reels ; prévoyez aussi un format 4:5 pour le fil d'actualité.",
+        "Restaurant : le plat qui sort du four, le fromage qui file, le service en salle un samedi soir. Rénovation : le timelapse du chantier, l'avant/après, le client qui découvre sa cuisine.",
+        "Une vidéo simple, filmée au téléphone par le patron, bat souvent une vidéo d'agence trop léchée : elle ressemble à du contenu, pas à une pub."
+      ],
+      "example": "L'artisan dont le timelapse de salle de bain filmé au téléphone génère plus de devis que sa vidéo professionnelle à 1 500 €."
+    },
+    {
+      "title": "L'offre et le texte qui convertissent",
+      "goal": "Construire une offre qui donne une vraie raison d'agir maintenant.",
+      "points": [
+        "Moins 10 % n'est pas une offre : tout le monde le fait. Une bonne offre répond à un problème précis du client ou du commerce.",
+        "Restaurant : utilisez l'offre pour remplir les jours creux. Un dessert offert pour toute réservation du mardi au jeudi remplit les services faibles sans brader le samedi.",
+        "Rénovation : vendez la réduction du risque. Visite technique gratuite sous 48 heures, devis détaillé poste par poste, photos de chantiers similaires dans votre commune.",
+        "Dans un formulaire de contact, ajoutez 2 ou 3 questions qui qualifient : type de travaux, budget estimé, délai souhaité. Vous aurez un peu moins de contacts, mais des contacts que vous pouvez vraiment signer.",
+        "Le titre de l'annonce doit dire le bénéfice, pas le nom de l'entreprise."
+      ],
+      "example": "Le restaurant qui remplit ses mardis avec un dessert offert au lieu de baisser ses prix toute la semaine."
+    },
+    {
+      "title": "Lire les résultats sans se tromper",
+      "goal": "Savoir quels chiffres regarder et dans quel ordre pour trouver ce qui bloque.",
+      "points": [
+        "Le seul chiffre qui juge une campagne : le coût par résultat, comparé au coût maximum calculé dans l'épisode 1. Le reste sert à diagnostiquer.",
+        "Diagnostic dans l'ordre : combien coûtent 1 000 affichages, quelle part des gens clique, quelle part de ceux qui cliquent passe à l'action. Le chiffre anormal vous dit où est le problème.",
+        "Beaucoup d'affichages mais peu de clics : c'est la créa ou l'accroche. Beaucoup de clics mais peu de contacts : c'est la page, l'offre ou le formulaire.",
+        "Regardez la part de gens qui regardent les 3 premières secondes de la vidéo : si elle est faible, changez le début, pas toute la vidéo.",
+        "Ne jugez pas une publicité avant qu'elle ait dépensé au moins 2 à 3 fois votre coût cible par résultat. Avant, c'est du bruit."
+      ],
+      "example": "La campagne avec un très bon taux de clic mais zéro devis : le problème était le formulaire de 12 questions, pas la pub."
+    },
+    {
+      "title": "Tester, couper, accélérer",
+      "goal": "Avoir des règles claires pour décider quoi arrêter et quoi pousser.",
+      "points": [
+        "Règle pour couper : une publicité qui a dépensé 2 à 3 fois votre coût cible sans résultat s'arrête. Pas d'exception sentimentale.",
+        "Pour augmenter le budget d'une campagne qui marche, faites-le par paliers, environ 20 % tous les quelques jours, pour ne pas casser l'apprentissage.",
+        "Testez une seule chose à la fois : nouvelle accroche, nouvelle offre ou nouveau format. Si vous changez tout, vous ne saurez pas ce qui a marché.",
+        "La fatigue publicitaire se voit quand la même personne voit la pub trop souvent et que le taux de clic baisse : il est temps d'ajouter de nouvelles créas.",
+        "Gardez un tableau simple de vos tests : ce que vous avez testé, le résultat, la décision. En 3 mois, vous saurez ce qui marche pour votre clientèle."
+      ],
+      "example": "Le restaurant qui double le budget d'un coup un vendredi et voit son coût par réservation exploser tout le week-end."
+    },
+    {
+      "title": "Relance et qualité des contacts",
+      "goal": "Transformer plus de contacts en clients et apprendre à Meta ce qu'est un bon contact.",
+      "points": [
+        "La relance cible les gens qui vous connaissent déjà : visiteurs du site, personnes qui ont regardé vos vidéos ou ouvert votre formulaire. Gardez-la à une petite part du budget total.",
+        "Restaurant : relancez les personnes qui ont vu votre profil avec des avis clients et des photos de salle pleine. Rénovation : relancez avec des avant/après et des témoignages.",
+        "La vitesse de rappel change tout : un contact rappelé dans les minutes qui suivent sa demande se signe beaucoup plus souvent qu'un contact rappelé le lendemain.",
+        "Renvoyez à Meta les contacts qui sont devenus des clients signés, depuis votre outil de suivi client. L'algorithme apprend alors à chercher des clients, pas juste des formulaires remplis.",
+        "Fin de la série : objectif, mesure, structure, créa, offre, lecture des chiffres, tests et qualité. C'est exactement l'ordre à suivre pour lancer vos propres campagnes."
+      ],
+      "example": "L'artisan qui rappelle chaque demande dans les 10 minutes et signe deux fois plus de devis avec la même pub."
+    }
+  ]
+}

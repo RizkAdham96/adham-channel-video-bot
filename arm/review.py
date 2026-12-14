@@ -108,7 +108,7 @@ def issue_body(*, video_url: str, thumb_url: str, caption: str, spoken: str, sou
 
 <a href="{video_url}"><img src="{thumb_url}" width="300" alt="Aperçu"></a>
 
-**Source :** [{source_name}]({source_url})
+**Série :** {source_name}
 
 **Légende proposée :**
 {quoted_caption}
@@ -122,7 +122,8 @@ def issue_body(*, video_url: str, thumb_url: str, caption: str, spoken: str, sou
 **Répondez en commentaire :**
 - `/publier` → publiée sur Instagram avec cette légende
 - `/publier` puis, à la ligne, votre propre légende → publiée avec votre légende
-- `/refuser` → supprimée
+- `/refuser` → supprimée et refaite au prochain passage
+- `/refuser` puis, à la ligne, ce qu'il faut changer → refaite en tenant compte de votre commentaire
 
 ⚠️ Écoutez la voix avant de publier : le bot ne peut pas l'entendre.
 
@@ -140,7 +141,8 @@ def parse_command(comment: str) -> tuple[str, str]:
         caption = "\n".join(x for x in (inline, rest.strip()) if x)
         return "publish", caption
     if word.startswith("/refuser"):
-        return "refuse", ""
+        inline = first.strip()[len("/refuser"):].strip()
+        return "refuse", "\n".join(x for x in (inline, rest.strip()) if x)
     return "", ""
 
 
@@ -153,7 +155,7 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
     owner = gh.repository.split("/")[0].lower()
     if (comment.get("user") or {}).get("login", "").lower() != owner:
         return "ignored: only the owner can approve"
-    command, custom_caption = parse_command(comment.get("body", ""))
+    command, text = parse_command(comment.get("body", ""))
     if not command:
         return "ignored: no command"
 
@@ -162,12 +164,13 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
     if command == "refuse":
         for asset_id in payload.get("asset_ids", []):
             gh.delete_asset(int(asset_id))
-        log.add(payload["topic_id"], "refused", issue=number)
-        gh.comment(number, "🗑️ Vidéo refusée et supprimée. Le sujet ne sera pas reproposé.")
+        log.add(payload["topic_id"], "refused", issue=number, feedback=text)
+        gh.comment(number, "🗑️ Vidéo refusée et supprimée. Cet épisode sera refait au prochain passage"
+                   + (" en tenant compte de votre commentaire." if text else "."))
         gh.close(number, LABEL_DROPPED)
         return "refused"
 
-    caption = custom_caption or payload["caption"]
+    caption = text or payload["caption"]
     publisher = publisher_factory()
     container = publisher.create_reel_container(payload["video_url"], caption)
     publisher.wait_until_ready(container)

@@ -1,9 +1,10 @@
-"""Pick a story and write the French script, then fact-check it.
+"""Turn one course episode into a French video script, then check it.
 
-Three model calls: choose the story, write the script and scene plan, and an
-independent check of every claim against the article. A script that fails a
-check is rewritten once with the problems listed; if it still fails, the run
-proposes nothing rather than a doubtful video.
+The substance comes from the syllabus written for each series (series/*.json):
+the model only turns the episode's points into spoken French and a scene
+plan. An independent second call checks that nothing was added beyond the
+syllabus. A script that fails a check is rewritten with the problems listed;
+after three failures the run proposes nothing rather than a weak video.
 """
 
 from __future__ import annotations
@@ -12,23 +13,24 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from arm.feeds import Story
+from arm.series import Episode
 from content.gem_script import ScriptRejected, groq_chat
 
-SCENE_KINDS = ("hook", "news", "stat", "list", "steps", "tip", "question")
-MIN_WORDS, MAX_WORDS = 110, 175  # about 45-70 seconds in Adham's voice
-MIN_SCENES, MAX_SCENES = 4, 7
+SCENE_KINDS = ("hook", "concept", "stat", "list", "steps", "tip", "example", "question")
+MIN_WORDS, MAX_WORDS = 140, 215  # about 60-90 seconds in Adham's voice
+MIN_SCENES, MAX_SCENES = 5, 8
 FORBIDDEN = re.compile(
     r"abonne[zr-]|abonne-toi|lien en bio|link in bio|\btu\b|\bton\b|\bta\b|\btes\b|\btoi\b|"
-    r"\b(imagine|regarde|découvre|teste|fais|essaie|sache|pense|note|retiens|vérifie|active|utilise)\b",
+    r"(?:^|[.!?»]\s+)(imagine|regarde|découvre|teste|fais|essaie|sache|retiens|vérifie|active|utilise|pense|note)\b",
     re.IGNORECASE,
 )
-JARGON = re.compile(r"\b(ROAS|CPA|CPM|CPC|CTR|CTV|KPI|LTV|CAC|SKAN|view[- ]through|incrémental\w*)\b", re.IGNORECASE)
+ACRONYM = re.compile(r"\b[A-Z][A-Z0-9]{1,5}\b")
+ALLOWED_ACRONYMS = {"PME", "API", "QR", "SMS", "ET", "OU"}
 
 AUDIENCE = (
-    "Le public : des dirigeants de PME françaises (restaurants, artisans du bâtiment, "
-    "e-commerçants, commerces locaux) qui font ou veulent faire de la publicité sur "
-    "Meta (Facebook, Instagram), TikTok et Google. Ils ne sont pas experts."
+    "Le public : des dirigeants de petites et moyennes entreprises françaises, surtout des "
+    "restaurants et des entreprises de rénovation. Ils sont intelligents mais pas experts en marketing. "
+    "Ils veulent des méthodes concrètes que les pros utilisent vraiment, jamais des généralités."
 )
 
 
@@ -51,6 +53,8 @@ class VideoScript:
     caption: str
     source_name: str
     source_url: str
+    series_name: str = ""
+    episode_label: str = ""
 
     @property
     def spoken_text(self) -> str:
@@ -58,11 +62,8 @@ class VideoScript:
 
     def to_dict(self) -> dict:
         return {
-            "topic_id": self.topic_id,
-            "title": self.title,
-            "caption": self.caption,
-            "source_name": self.source_name,
-            "source_url": self.source_url,
+            "topic_id": self.topic_id, "title": self.title, "caption": self.caption,
+            "series": self.series_name, "episode": self.episode_label,
             "scenes": [scene.__dict__ for scene in self.scenes],
         }
 
@@ -77,97 +78,85 @@ def _json(text: str) -> dict:
     return data
 
 
-def choose_story(stories: list[Story], chat=groq_chat) -> Story:
-    if not stories:
-        raise ScriptRejected("no candidate story")
-    shortlist = stories[:15]
-    listing = "\n".join(
-        f"{i}. [{s.source}] {s.title} — {s.summary[:280]}" for i, s in enumerate(shortlist)
+def _writer_messages(ep: Episode, problems: list[str], feedback: str) -> list[dict]:
+    recap = (
+        f"- Scène 1 (kind \"hook\") : commence par UNE phrase qui rappelle l'épisode précédent "
+        f"(« {ep.previous_title} ») puis enchaîne sur l'accroche de cet épisode.\n"
+        if ep.previous_title else
+        "- Scène 1 (kind \"hook\") : présente la série en une phrase (ce qu'on va apprendre de A à Z), "
+        "puis l'accroche de ce premier épisode.\n"
     )
-    messages = [
-        {"role": "system", "content": "Tu es le rédacteur en chef d'un compte Instagram de marketing digital pour PME. Réponds uniquement en JSON."},
-        {"role": "user", "content": (
-            f"{AUDIENCE}\n\nVoici les actualités de la semaine :\n{listing}\n\n"
-            "Choisis LA plus utile pour ce public : un changement concret (nouvelle fonctionnalité, "
-            "règle, format, outil, changement d'algorithme) qu'une PME peut utiliser ou doit connaître "
-            "dès maintenant, disponible en France ou dans le monde. Écarte ce qui ne concerne que les "
-            "grands comptes, les marchés hors Europe, la finance, la politique et les procès. "
-            'Réponds : {"index": <numéro>, "raison": "<une phrase>"}. '
-            'Si aucune ne convient, réponds {"index": -1, "raison": "..."}.'
-        )},
-    ]
-    data = _json(chat(messages, max_tokens=1200))
-    index = data.get("index")
-    if not isinstance(index, int) or not 0 <= index < len(shortlist):
-        raise ScriptRejected(f"no story judged useful: {data.get('raison', '')}")
-    return shortlist[index]
-
-
-def _writer_messages(story: Story, article: str, problems: list[str]) -> list[dict]:
-    retry = ""
+    teaser = (
+        f"- Dernière scène (kind \"question\") : annonce le prochain épisode (« {ep.next_title} ») "
+        "en une phrase, puis pose une question précise qui invite à répondre en commentaire.\n"
+        if ep.next_title else
+        "- Dernière scène (kind \"question\") : conclus la série en une phrase, puis pose une question "
+        "précise qui invite à répondre en commentaire.\n"
+    )
+    extra = ""
+    if feedback:
+        extra += f"\n\nAdham a refusé une version précédente de cet épisode avec ce commentaire, tiens-en compte : {feedback}"
     if problems:
-        retry = "\n\nTa version précédente a été refusée pour ces raisons, corrige-les :\n- " + "\n- ".join(problems)
+        extra += "\n\nTa version précédente a été refusée pour ces raisons, corrige-les :\n- " + "\n- ".join(problems)
     return [
         {"role": "system", "content": (
             "Tu écris les vidéos d'Adham Rizk, consultant en marketing digital pour les PME à Paris. "
-            "Ton : direct, concret, expert mais simple, comme un consultant qui parle à un client. "
-            "Tu vouvoies toujours. Réponds uniquement en JSON."
+            "Il enseigne comme un formateur expert : direct, précis, concret, jamais de généralités ni de "
+            "remplissage. Tu vouvoies toujours. Réponds uniquement en JSON."
         )},
         {"role": "user", "content": (
-            f"{AUDIENCE}\n\nArticle source ({story.source}) : {story.title}\n{article}\n\n"
-            "Écris le script d'une vidéo verticale de 45 à 65 secondes en voix off, en français, "
-            f"entre {MIN_WORDS} et {MAX_WORDS} mots parlés au total, découpée en {MIN_SCENES} à {MAX_SCENES} scènes.\n"
+            f"{AUDIENCE}\n\nVoici le contenu de l'épisode, écrit par Adham. C'est ta SEULE source :\n"
+            f"{ep.outline_text()}\n\n"
+            "Écris le script d'une vidéo verticale de 60 à 90 secondes en voix off, en français, "
+            f"entre {MIN_WORDS} et {MAX_WORDS} mots parlés au total, en {MIN_SCENES} à {MAX_SCENES} scènes.\n"
             "Règles :\n"
-            "- Scène 1 (kind \"hook\") : une accroche qui arrête le scroll, sur ce que ça change pour la PME.\n"
-            "- Ensuite : ce qui change (\"news\"), un chiffre clé s'il y en a un dans l'article (\"stat\"), "
-            "ce que la PME doit faire concrètement (\"steps\" ou \"list\" ou \"tip\").\n"
-            "- Dernière scène (kind \"question\") : une question qui invite à répondre en commentaire. "
+            f"{recap}"
+            "- Ensuite, enseigne les points clés dans l'ordre logique, avec leurs chiffres et leurs exemples. "
+            "Utilise \"concept\" pour expliquer, \"stat\" pour un chiffre fort, \"steps\" ou \"list\" pour une méthode, "
+            "\"example\" pour l'exemple restaurant ou rénovation, \"tip\" pour l'astuce de pro.\n"
+            f"{teaser}"
+            "- N'ajoute AUCUN fait, chiffre, outil ou affirmation absent du contenu ci-dessus. Tu peux "
+            "reformuler, raccourcir et choisir les points les plus forts, jamais inventer ni généraliser.\n"
+            "- Chaque terme technique est expliqué en mots simples la première fois qu'il apparaît.\n"
+            "- Vouvoiement strict, y compris dans l'accroche (« Imaginez », jamais « Imagine »). "
             "Jamais « abonnez-vous » ni « lien en bio ».\n"
-            "- N'utilise QUE des faits présents dans l'article. Aucun chiffre, date, pays ou nom inventé. "
-            "Ne généralise pas et n'ajoute aucune capacité ou bénéfice que l'article ne cite pas mot pour mot "
-            "(ex. ne dis pas « CRM » si l'article cite seulement un outil précis, ni « en temps réel » s'il ne le dit pas). "
-            "Quand tu donnes un conseil pratique, présente-le clairement comme un conseil (« testez », « vérifiez »), pas comme un fait. "
-            "Si l'article ne dit pas que c'est disponible en France, ne le dis pas.\n"
-            "- UNE seule idée principale : la nouveauté la plus utile pour une PME. Si l'article annonce plusieurs "
-            "nouveautés, garde la meilleure (au maximum 2) et ignore le reste.\n"
-            "- Parle comme à un restaurateur ou un artisan : aucun sigle (ROAS, CPA, CTV, CPM…), aucun jargon "
-            "non expliqué. Dis « le coût par client » plutôt que « CPA ».\n"
-            "- Vouvoiement strict, y compris dans l'accroche (« Imaginez », jamais « Imagine »).\n"
-            "- Le texte parlé s'écrit comme on parle : phrases courtes, pas d'abréviations, nombres en chiffres.\n"
-            "- Texte à l'écran très court : title ≤ 7 mots, chaque item ≤ 6 mots, chip ≤ 2 mots "
-            "(ex. « META », « TIKTOK », « GOOGLE ADS », « CONSEIL »). Dans title, entoure 1 ou 2 mots "
-            "importants avec des astérisques pour les mettre en couleur.\n"
-            "- Pour \"stat\" : value = le chiffre tel qu'écrit dans l'article (ex. « 30 % »), label ≤ 6 mots.\n"
+            "- Le texte parlé s'écrit comme on parle : phrases courtes, nombres en chiffres, euros écrits « euros ».\n"
+            "- Texte à l'écran très court : title ≤ 7 mots, chaque item ≤ 6 mots. Dans title, entoure 1 ou 2 "
+            "mots importants avec des astérisques pour les mettre en couleur.\n"
+            "- Pour \"stat\" : value = le chiffre tel qu'il est écrit dans le contenu (ex. « 84 € »), label ≤ 6 mots.\n"
             "- Pour \"list\"/\"steps\" : 2 à 4 items.\n"
-            "- caption : la légende Instagram, 2 à 4 phrases utiles + 5 à 8 hashtags pertinents en français, "
-            "uniquement liés au sujet et à la plateforme concernée (pas #Meta pour une actu Google), "
-            "sans « abonnez-vous ».\n\n"
-            'Format : {"title": "<titre interne court>", "caption": "...", "scenes": ['
-            '{"kind": "hook", "spoken": "...", "title": "...", "chip": "", "items": [], "value": "", "label": ""}, ...]}'
-            f"{retry}"
+            "- caption : la légende Instagram, 2 à 4 phrases qui résument ce qu'on apprend, sans hashtags "
+            "et sans « abonnez-vous ».\n\n"
+            'Format : {"caption": "...", "scenes": [{"kind": "hook", "spoken": "...", "title": "...", '
+            '"items": [], "value": "", "label": ""}, ...]}'
+            f"{extra}"
         )},
     ]
 
 
-def _checker_messages(article: str, script: VideoScript) -> list[dict]:
+def _checker_messages(ep: Episode, script: VideoScript) -> list[dict]:
     lines = []
     for i, scene in enumerate(script.scenes, 1):
-        screen = " | ".join(x for x in [scene.chip, scene.title, scene.value, scene.label, *scene.items] if x)
+        screen = " | ".join(x for x in [scene.title, scene.value, scene.label, *scene.items] if x)
         lines.append(f"Scène {i} — dit : {scene.spoken}\n  écran : {screen}")
     return [
-        {"role": "system", "content": "Tu es un fact-checker rigoureux. Réponds uniquement en JSON."},
+        {"role": "system", "content": "Tu es un relecteur exigeant. Réponds uniquement en JSON."},
         {"role": "user", "content": (
-            f"Article source :\n{article}\n\nScript de la vidéo :\n" + "\n".join(lines) +
-            f"\n\nLégende : {script.caption}\n\n"
-            "Vérifie chaque affirmation factuelle (chiffres, dates, disponibilité, pays, noms de "
-            "fonctionnalités, ce que fait la fonctionnalité) contre l'article. Un conseil pratique "
-            "général n'est pas une erreur ; une affirmation absente de l'article ou déformée en est une. "
-            'Réponds : {"ok": true|false, "problemes": ["<affirmation fausse ou non sourcée et pourquoi>", ...]}'
+            f"Contenu de référence de l'épisode :\n{ep.outline_text()}\n\n"
+            f"Script de la vidéo :\n" + "\n".join(lines) + f"\n\nLégende : {script.caption}\n\n"
+            "Vérifie trois choses :\n"
+            "1. Chaque fait, chiffre, outil et affirmation du script vient du contenu de référence, sans "
+            "déformation ni généralisation. Le rappel de l'épisode précédent, l'annonce du suivant et la "
+            "question finale ne sont pas des faits.\n"
+            "2. Les calculs et chiffres sont exacts et cohérents avec le contenu.\n"
+            "3. Le script reste concret et utile : signale toute phrase creuse ou générique "
+            "(« le marketing est important », « soyez créatif »).\n"
+            'Réponds : {"ok": true|false, "problemes": ["<problème précis>", ...]}'
         )},
     ]
 
 
-def _parse_script(data: dict, story: Story) -> VideoScript:
+def _parse_script(data: dict, ep: Episode) -> VideoScript:
     scenes_raw = data.get("scenes")
     if not isinstance(scenes_raw, list):
         raise ScriptRejected("no scenes")
@@ -183,19 +172,20 @@ def _parse_script(data: dict, story: Story) -> VideoScript:
             items=[str(x).strip() for x in items if str(x).strip()] if isinstance(items, list) else [],
             value=str(raw.get("value", "") or "").strip(),
             label=str(raw.get("label", "") or "").strip(),
-            chip=str(raw.get("chip", "") or "").strip().upper(),
         ))
+    # The episode badge and the series chip are set by code, never by the model.
+    if scenes:
+        scenes[0].chip = ep.label.upper()
+        for scene in scenes[1:]:
+            scene.chip = ep.chip if scene.kind in {"concept", "steps", "list"} else ""
     return VideoScript(
-        topic_id=story.topic_id,
-        title=str(data.get("title", story.title)).strip() or story.title,
-        scenes=scenes,
-        caption=str(data.get("caption", "")).strip(),
-        source_name=story.source,
-        source_url=story.url,
+        topic_id=ep.topic_id, title=f"{ep.series_name} — {ep.label} : {ep.title}", scenes=scenes,
+        caption=str(data.get("caption", "")).strip(), source_name=ep.series_name, source_url="",
+        series_name=ep.series_name, episode_label=ep.label,
     )
 
 
-def validate(script: VideoScript, article: str) -> list[str]:
+def validate(script: VideoScript, reference: str) -> list[str]:
     problems: list[str] = []
     if not MIN_SCENES <= len(script.scenes) <= MAX_SCENES:
         problems.append(f"il faut {MIN_SCENES} à {MAX_SCENES} scènes, pas {len(script.scenes)}")
@@ -222,33 +212,42 @@ def validate(script: VideoScript, article: str) -> list[str]:
             if not digits:
                 problems.append(f"scène {i} : value doit contenir un chiffre")
             for d in digits:
-                if d not in article and d.replace(",", ".") not in article and d.replace(".", ",") not in article:
-                    problems.append(f"scène {i} : le chiffre {d} n'est pas dans l'article")
+                if d not in reference and d.replace(",", ".") not in reference and d.replace(".", ",") not in reference:
+                    problems.append(f"scène {i} : le chiffre {d} n'est pas dans le contenu de l'épisode")
         if FORBIDDEN.search(scene.spoken) or FORBIDDEN.search(scene.title):
             problems.append(f"scène {i} : tutoiement ou appel à s'abonner interdit")
-    jargon = set(m.lower() for m in JARGON.findall(script.spoken_text))
-    if jargon:
-        problems.append("jargon interdit dans le texte parlé : " + ", ".join(sorted(jargon)))
-    if not script.caption or FORBIDDEN.search(script.caption):
-        problems.append("légende absente, ou avec tutoiement / appel à s'abonner")
+    unknown = {a for a in ACRONYM.findall(script.spoken_text) if a not in ALLOWED_ACRONYMS and a not in reference}
+    if unknown:
+        problems.append("sigles absents du contenu de l'épisode : " + ", ".join(sorted(unknown)))
+    if not script.caption or FORBIDDEN.search(script.caption) or "#" in script.caption:
+        problems.append("légende absente, avec hashtags, tutoiement ou appel à s'abonner")
     return problems
 
 
-def write_script(story: Story, article: str, chat=groq_chat, attempts: int = 3) -> VideoScript:
+def build_caption(ep: Episode, summary: str) -> str:
+    lines = [f"📚 {ep.series_name} — {ep.label}", f"{ep.title}", "", summary.strip()]
+    if ep.next_title:
+        lines += ["", f"➡️ Prochain épisode : {ep.next_title}"]
+    lines += ["", " ".join(ep.hashtags)]
+    return "\n".join(lines)
+
+
+def write_episode(ep: Episode, chat=groq_chat, attempts: int = 3, feedback: str = "") -> VideoScript:
+    reference = ep.outline_text()
     problems: list[str] = []
     for _ in range(attempts):
-        data = _json(chat(_writer_messages(story, article, problems), max_tokens=6000, reasoning="medium"))
+        data = _json(chat(_writer_messages(ep, problems, feedback), max_tokens=7000, reasoning="medium"))
         try:
-            script = _parse_script(data, story)
+            script = _parse_script(data, ep)
         except ScriptRejected as exc:
             problems = [str(exc)]
             continue
-        problems = validate(script, article)
+        problems = validate(script, reference)
         if problems:
             continue
-        verdict = _json(chat(_checker_messages(article, script), max_tokens=3000, reasoning="medium"))
+        verdict = _json(chat(_checker_messages(ep, script), max_tokens=3000, reasoning="medium"))
         if verdict.get("ok") is True and not verdict.get("problemes"):
-            script.caption = f"{script.caption}\n\nSource : {story.source}"
+            script.caption = build_caption(ep, script.caption)
             return script
-        problems = [str(p) for p in verdict.get("problemes") or ["le fact-check a refusé le script"]]
-    raise ScriptRejected("script rejected after rewrite: " + "; ".join(problems))
+        problems = [str(p) for p in verdict.get("problemes") or ["la relecture a refusé le script"]]
+    raise ScriptRejected("script rejected after rewrites: " + "; ".join(problems))
