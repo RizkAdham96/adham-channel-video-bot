@@ -157,6 +157,18 @@ def _checker_messages(ep: Episode, script: VideoScript) -> list[dict]:
     ]
 
 
+SPOKEN_REPLACEMENTS = (("÷", " divisé par "), ("×", " fois "), ("=", " égale "), ("→", ", "), ("≈", " environ "), ("%", " %"))
+EMOJI = re.compile(r"[\u2190-\u2BFF\U0001F000-\U0001FAFF\uFE0F\u20E3]")
+
+
+def speakable(text: str) -> str:
+    """Write symbols the voice would stumble on as words, and drop emoji."""
+    for symbol, words in SPOKEN_REPLACEMENTS:
+        text = text.replace(symbol, words)
+    text = EMOJI.sub("", text)
+    return re.sub(r"\s+", " ", text).replace(" ,", ",").replace(" .", ".").strip()
+
+
 def _parse_script(data: dict, ep: Episode) -> VideoScript:
     scenes_raw = data.get("scenes")
     if not isinstance(scenes_raw, list):
@@ -168,7 +180,7 @@ def _parse_script(data: dict, ep: Episode) -> VideoScript:
         items = raw.get("items") or []
         scenes.append(Scene(
             kind=str(raw.get("kind", "")).strip().lower(),
-            spoken=str(raw.get("spoken", "")).strip(),
+            spoken=speakable(str(raw.get("spoken", ""))),
             title=str(raw.get("title", "")).strip(),
             items=[str(x).strip() for x in items if str(x).strip()] if isinstance(items, list) else [],
             value=str(raw.get("value", "") or "").strip(),
