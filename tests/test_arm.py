@@ -322,3 +322,25 @@ def test_reel_gets_cover_and_ai_label():
     pub = CarouselPub()
     cid, labeled = create_labeled_reel(pub, "https://v.mp4", "cap", "https://cover.jpg")
     assert labeled and pub.posts[0]["cover_url"] == "https://cover.jpg" and pub.posts[0]["is_ai_generated"] == "true"
+
+
+def test_weekly_report_ranks_saves_and_watch_time():
+    from arm.insights import build_report, media_insights
+    items = [
+        {"topic_id": "meta-ads-01", "kind": "Reel", "permalink": "https://i/p/1", "at": NOW,
+         "metrics": {"reach": 1000, "views": 1500, "saved": 40, "shares": 5, "comments": 3, "ig_reels_avg_watch_time": 9500}},
+        {"topic_id": "meta-ads-01", "kind": "Carrousel", "permalink": "", "at": NOW,
+         "metrics": {"reach": 400, "views": 600, "saved": 30, "shares": 12, "comments": 1}},
+    ]
+    report = build_report(items, 150, 120, NOW)
+    assert "+30" in report and "9.5 s" in report and "7.5 %" in report and "3.0 %" in report
+    from urllib.error import HTTPError
+
+    def fetch(path, params):
+        if "," in params["metric"]:
+            raise HTTPError("u", 400, "bad metric", {}, None)
+        if params["metric"] == "views":
+            raise HTTPError("u", 400, "bad metric", {}, None)
+        return {"data": [{"name": params["metric"], "values": [{"value": 7}]}]}
+    m = media_insights("1", ["reach", "views", "saved"], fetch)
+    assert m == {"reach": 7.0, "saved": 7.0}
