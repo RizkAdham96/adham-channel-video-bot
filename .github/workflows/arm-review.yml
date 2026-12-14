@@ -43,14 +43,14 @@ jobs:
         if: always()
         run: |
           [ -f state/arm_log.json ] || exit 0
-          cp state/arm_log.json "$RUNNER_TEMP/arm_log.json"
+          mkdir -p "$RUNNER_TEMP/arm_state" && cp state/arm_log.json state/arm_ig_token.* "$RUNNER_TEMP/arm_state/" 2>/dev/null || true
           git fetch origin main
           git reset --hard origin/main
           mkdir -p state
-          cp "$RUNNER_TEMP/arm_log.json" state/arm_log.json
+          cp "$RUNNER_TEMP"/arm_state/* state/
           git config user.name "arm-video-bot[bot]"
           git config user.email "arm-video-bot[bot]@users.noreply.github.com"
-          git add state/arm_log.json
+          git add state/arm_log.json state/arm_ig_token.* 2>/dev/null || git add state/arm_log.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: arm video approval state"
           git push origin HEAD:main

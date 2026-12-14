@@ -259,3 +259,66 @@ def test_freshness_flags_contradictions_and_skips_without_key(monkeypatch):
     report = check_episode(ep, search=search, chat=chat)
     assert report.checked and report.flags[0]["source"].startswith("https://facebook.com")
     assert "⚠️" in report.markdown()
+
+
+def test_token_refresh_stores_encrypted_and_waits_six_days(tmp_path):
+    from datetime import timedelta
+    from arm.igtoken import current_token, refresh_if_due
+    tok, meta = tmp_path / "t.enc", tmp_path / "t.json"
+    calls = []
+    req = lambda t: calls.append(t) or {"access_token": "IGnew", "expires_in": 5184000}
+    assert "refreshed" in refresh_if_due(now=NOW, secret="IGold", request=req, token_path=tok, meta_path=meta)
+    assert current_token("IGold", tok) == "IGnew"
+    assert "IGnew" not in tok.read_text()  # encrypted at rest
+    assert "fresh" in refresh_if_due(now=NOW + timedelta(days=2), secret="IGold", request=req, token_path=tok, meta_path=meta)
+    refresh_if_due(now=NOW + timedelta(days=7), secret="IGold", request=req, token_path=tok, meta_path=meta)
+    assert calls == ["IGold", "IGnew"]
+    assert current_token("IGreplaced", tok) == "IGreplaced"  # a new secret wins
+
+
+class CarouselPub(FakePublisher):
+    def __init__(self):
+        super().__init__()
+        self.posts = []
+        outer = self
+
+        class T:
+            def post(self, url, params):
+                outer.posts.append(params)
+                return {"id": f"id{len(outer.posts)}"}
+
+            def get(self, url, params):
+                return {}
+        self.transport = T()
+
+    def publish_container(self, c):
+        return "m-carousel"
+
+
+def test_publish_schedules_carousel_then_posts_it_when_due(tmp_path):
+    from datetime import timedelta
+    from arm.review import publish_due_carousels, scheduled_asset_ids, create_labeled_reel
+    gh, pub = FakeGH(), FakePublisher()
+    log = ArmLog(tmp_path / "log.json")
+    ev = event("/publier")
+    payload = {"topic_id": "meta-ads-01", "video_url": "https://v.mp4", "cover_url": "https://c.jpg", "caption": "C",
+               "asset_ids": [1, 2, 3], "carousel": {"urls": ["https://s1.jpg", "https://s2.jpg"], "asset_ids": [7, 8], "caption": "CC"}}
+    ev["issue"]["body"] = f"x\n<!-- ARM_PAYLOAD {encode_payload(payload)} -->"
+    assert handle_event(ev, gh, log, lambda: pub) == "published"
+    assert log.latest()["meta-ads-01"]["status"] == "published"
+    assert scheduled_asset_ids(log) == {7, 8}
+    assert publish_due_carousels(log, gh, CarouselPub) == []  # not due yet
+    cp = CarouselPub()
+    done = publish_due_carousels(log, gh, lambda: cp, now=datetime.now(timezone.utc) + timedelta(days=3))
+    assert done == ["meta-ads-01#carousel"]
+    assert cp.posts[-1]["media_type"] == "CAROUSEL" and cp.posts[-1]["children"] == "id1,id2"
+    assert scheduled_asset_ids(log) == set()
+    from arm.series import next_episode
+    assert next_episode(log.latest())[0].topic_id == "meta-ads-02"
+
+
+def test_reel_gets_cover_and_ai_label():
+    from arm.review import create_labeled_reel
+    pub = CarouselPub()
+    cid, labeled = create_labeled_reel(pub, "https://v.mp4", "cap", "https://cover.jpg")
+    assert labeled and pub.posts[0]["cover_url"] == "https://cover.jpg" and pub.posts[0]["is_ai_generated"] == "true"

@@ -18,6 +18,7 @@ import os
 import re
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -81,14 +82,14 @@ class GitHub:
         except RuntimeError:
             pass
 
-    def cleanup_assets(self) -> int:
-        """Delete staged files that no open review issue still points to."""
+    def cleanup_assets(self, keep_extra: set[int] | None = None) -> int:
+        """Delete staged files that no open review issue or scheduled carousel still points to."""
         try:
             release = self.release()
             issues = self.call("GET", f"/issues?labels={LABEL_PENDING}&state=open&per_page=100") or []
         except Exception:
             return 0
-        keep: set[int] = set()
+        keep: set[int] = set(keep_extra or ())
         for issue in issues:  # type: ignore[union-attr]
             try:
                 keep.update(int(a) for a in decode_payload(issue.get("body", "")).get("asset_ids", []))
@@ -124,7 +125,7 @@ def decode_payload(body: str) -> dict:
 
 
 def issue_body(*, video_url: str, thumb_url: str, caption: str, spoken: str, source_name: str,
-               source_url: str, duration: float, payload: dict, extra: str = "") -> str:
+               source_url: str, duration: float, payload: dict, extra: str = "", previews: str = "") -> str:
     quoted_caption = "\n".join(f"> {line}" if line else ">" for line in caption.splitlines())
     return f"""### 🎬 Nouvelle vidéo à valider ({duration:.0f} s)
 
@@ -138,6 +139,8 @@ def issue_body(*, video_url: str, thumb_url: str, caption: str, spoken: str, sou
 {quoted_caption}
 
 {extra}
+
+{previews}
 
 <details><summary>Texte lu en voix off</summary>
 
@@ -172,7 +175,7 @@ def parse_command(comment: str) -> tuple[str, str]:
     return "", ""
 
 
-def create_labeled_reel(publisher, video_url: str, caption: str) -> tuple[str, bool]:
+def create_labeled_reel(publisher, video_url: str, caption: str, cover_url: str = "") -> tuple[str, bool]:
     """Create the Reel container with Instagram's "AI info" disclosure.
 
     The voiceover is Adham's cloned voice: realistic AI audio, which Instagram
@@ -188,6 +191,8 @@ def create_labeled_reel(publisher, video_url: str, caption: str) -> tuple[str, b
         "is_ai_generated": "true",
         "access_token": publisher.access_token,
     }
+    if cover_url:
+        params["cover_url"] = cover_url
     try:
         response = publisher.transport.post(publisher._url(f"{publisher.ig_user_id}/media"), params)
         if response.get("id"):
@@ -224,7 +229,7 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
 
     caption = text or payload["caption"]
     publisher = publisher_factory()
-    container, labeled = create_labeled_reel(publisher, payload["video_url"], caption)
+    container, labeled = create_labeled_reel(publisher, payload["video_url"], caption, payload.get("cover_url", ""))
     publisher.wait_until_ready(container)
     media_id = publisher.publish_container(container)
     permalink = ""
@@ -236,12 +241,66 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
     for asset_id in payload.get("asset_ids", []):
         gh.delete_asset(int(asset_id))
     log.add(payload["topic_id"], "published", issue=number, media_id=media_id, permalink=permalink)
+    carousel = payload.get("carousel") or {}
+    carousel_note = ""
+    if carousel.get("urls"):
+        due = datetime.now(timezone.utc) + CAROUSEL_DELAY
+        log.add(payload["topic_id"] + CAROUSEL_SUFFIX, "carousel_scheduled", issue=number,
+                due_at=due.isoformat(timespec="seconds"), urls=carousel["urls"],
+                asset_ids=carousel.get("asset_ids", []), caption=carousel.get("caption", ""))
+        carousel_note = f"\n\n🗂️ La version carrousel sera publiée automatiquement le {due:%d/%m} au matin."
     note = ("\n\nℹ️ Étiquette « Infos IA » ajoutée (voix clonée)." if labeled else
             "\n\n⚠️ Instagram n'a pas accepté l'étiquette IA automatique : dans l'app, ouvrez le Reel → ⋯ → "
             "Modifier → Paramètres avancés → activez « Étiquette IA ».")
-    gh.comment(number, f"✅ Publiée sur Instagram{f' : {permalink}' if permalink else ''}{note}")
+    gh.comment(number, f"✅ Publiée sur Instagram{f' : {permalink}' if permalink else ''}{note}{carousel_note}")
     gh.close(number, LABEL_DONE)
     return "published"
+
+
+CAROUSEL_SUFFIX = "#carousel"
+CAROUSEL_DELAY = timedelta(days=2)
+
+
+def publish_carousel(publisher, image_urls: list[str], caption: str) -> str:
+    """Post up to 10 images as one carousel; returns the media id."""
+    children = []
+    for url in image_urls[:10]:
+        response = publisher.transport.post(publisher._url(f"{publisher.ig_user_id}/media"), {
+            "image_url": url, "is_carousel_item": "true", "access_token": publisher.access_token})
+        if not response.get("id"):
+            raise RuntimeError("carousel item creation returned no id")
+        children.append(str(response["id"]))
+    response = publisher.transport.post(publisher._url(f"{publisher.ig_user_id}/media"), {
+        "media_type": "CAROUSEL", "children": ",".join(children), "caption": caption,
+        "access_token": publisher.access_token})
+    container = str(response.get("id") or "")
+    if not container:
+        raise RuntimeError("carousel container creation returned no id")
+    publisher.wait_until_ready(container)
+    return publisher.publish_container(container)
+
+
+def publish_due_carousels(log: ArmLog, gh, publisher_factory, now: datetime | None = None) -> list[str]:
+    now = now or datetime.now(timezone.utc)
+    done = []
+    for topic_id, record in log.latest().items():
+        if not topic_id.endswith(CAROUSEL_SUFFIX) or record.get("status") != "carousel_scheduled":
+            continue
+        if datetime.fromisoformat(record["due_at"]) > now:
+            continue
+        media_id = publish_carousel(publisher_factory(), record.get("urls", []), record.get("caption", ""))
+        for asset_id in record.get("asset_ids", []):
+            gh.delete_asset(int(asset_id))
+        log.add(topic_id, "carousel_published", media_id=media_id)
+        if record.get("issue"):
+            gh.comment(int(record["issue"]), "🗂️ Version carrousel publiée sur Instagram.")
+        done.append(topic_id)
+    return done
+
+
+def scheduled_asset_ids(log: ArmLog) -> set[int]:
+    return {int(a) for tid, r in log.latest().items()
+            if tid.endswith(CAROUSEL_SUFFIX) and r.get("status") == "carousel_scheduled" for a in r.get("asset_ids", [])}
 
 
 def make_publisher(user_id: str, token: str, api_version: str):
@@ -258,16 +317,21 @@ def make_publisher(user_id: str, token: str, api_version: str):
     return InstagramPublisher(ig_user_id=user_id, access_token=token, api_version=api_version)
 
 
+def publisher_from_env():
+    from arm.igtoken import current_token
+    return make_publisher(
+        os.environ.get("ARM_INSTAGRAM_USER_ID", ""),
+        current_token(),
+        os.environ.get("ARM_META_API_VERSION", "v26.0"),
+    )
+
+
 def main() -> int:
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
 
     def factory():
-        return make_publisher(
-            os.environ.get("ARM_INSTAGRAM_USER_ID", ""),
-            os.environ.get("ARM_INSTAGRAM_ACCESS_TOKEN", ""),
-            os.environ.get("ARM_META_API_VERSION", "v26.0"),
-        )
+        return publisher_from_env()
 
     try:
         result = handle_event(event, gh, ArmLog(os.environ.get("ARM_STATE", "state/arm_log.json")), factory)
