@@ -16,6 +16,9 @@ jobs:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ARM_INSTAGRAM_ACCESS_TOKEN: ${{ secrets.ARM_INSTAGRAM_ACCESS_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - name: Tavily
         run: |
@@ -37,3 +40,10 @@ jobs:
           test -n "$ARM_INSTAGRAM_ACCESS_TOKEN" || { echo "INSTAGRAM: missing"; exit 0; }
           curl -s "https://graph.instagram.com/v26.0/me?fields=username,account_type&access_token=$ARM_INSTAGRAM_ACCESS_TOKEN" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("INSTAGRAM:", d.get("username") or d.get("error",{}).get("message"), d.get("account_type",""))'
           curl -s "https://graph.instagram.com/v26.0/me/insights?metric=reach&period=day&access_token=$ARM_INSTAGRAM_ACCESS_TOKEN" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("INSIGHTS:", "ok" if "data" in d else d.get("error",{}).get("message"))'
+      - name: YouTube
+        run: |
+          for v in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do test -n "${!v}" || echo "YOUTUBE: $v missing"; done
+          tok=$(curl -s https://oauth2.googleapis.com/token -d client_id="$YT_CLIENT_ID" -d client_secret="$YT_CLIENT_SECRET" \
+            -d refresh_token="$YT_REFRESH_TOKEN" -d grant_type=refresh_token | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("access_token") or "ERR:"+d.get("error","")+" "+d.get("error_description",""))')
+          case "$tok" in ERR:*) echo "YOUTUBE: token refresh failed -> $tok"; exit 0;; esac
+          echo "YOUTUBE: token ok, scope $(curl -s "https://oauth2.googleapis.com/tokeninfo?access_token=$tok" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("scope"))')"
