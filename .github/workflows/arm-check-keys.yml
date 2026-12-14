@@ -43,6 +43,7 @@ jobs:
       - name: YouTube
         run: |
           for v in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do test -n "${!v}" || echo "YOUTUBE: $v missing"; done
+          echo "YOUTUBE: refresh token shape: starts_1//=$([[ $YT_REFRESH_TOKEN == 1//* ]] && echo yes || echo no) length=${#YT_REFRESH_TOKEN} spaces=$([[ $YT_REFRESH_TOKEN =~ [[:space:]] ]] && echo yes || echo no)"
           tok=$(curl -s https://oauth2.googleapis.com/token -d client_id="$YT_CLIENT_ID" -d client_secret="$YT_CLIENT_SECRET" \
             -d refresh_token="$YT_REFRESH_TOKEN" -d grant_type=refresh_token | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("access_token") or "ERR:"+d.get("error","")+" "+d.get("error_description",""))')
           case "$tok" in ERR:*) echo "YOUTUBE: token refresh failed -> $tok"; exit 0;; esac
