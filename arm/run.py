@@ -66,6 +66,9 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
 
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
     gh.ensure_labels()
+    removed = gh.cleanup_assets()
+    if removed:
+        log(f"removed {removed} old staged file(s)")
     video_asset = gh.upload(video, "video/mp4")
     thumb_asset = gh.upload(thumb, "image/jpeg")
     payload = {

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -68,14 +69,37 @@ class GitHub:
             })
 
     def upload(self, path: Path, content_type: str) -> dict:
-        upload_url = self.release()["upload_url"].split("{", 1)[0]
-        return self.call("POST", f"{upload_url}?name={path.name}", data=path.read_bytes(), content_type=content_type)  # type: ignore[return-value]
+        release = self.release()
+        # A unique name per upload: a leftover asset with the same name would be refused.
+        name = f"{path.stem}-{int(time.time())}{path.suffix}"
+        upload_url = release["upload_url"].split("{", 1)[0]
+        return self.call("POST", f"{upload_url}?name={name}", data=path.read_bytes(), content_type=content_type)  # type: ignore[return-value]
 
     def delete_asset(self, asset_id: int) -> None:
         try:
             self.call("DELETE", f"/releases/assets/{asset_id}")
         except RuntimeError:
             pass
+
+    def cleanup_assets(self) -> int:
+        """Delete staged files that no open review issue still points to."""
+        try:
+            release = self.release()
+            issues = self.call("GET", f"/issues?labels={LABEL_PENDING}&state=open&per_page=100") or []
+        except Exception:
+            return 0
+        keep: set[int] = set()
+        for issue in issues:  # type: ignore[union-attr]
+            try:
+                keep.update(int(a) for a in decode_payload(issue.get("body", "")).get("asset_ids", []))
+            except ValueError:
+                continue
+        removed = 0
+        for asset in release.get("assets", []):
+            if int(asset["id"]) not in keep:
+                self.delete_asset(int(asset["id"]))
+                removed += 1
+        return removed
 
     def ensure_labels(self) -> None:
         for name, color in ((LABEL_PENDING, "00A7C8"), (LABEL_DONE, "2DA44E"), (LABEL_DROPPED, "8C959F")):
