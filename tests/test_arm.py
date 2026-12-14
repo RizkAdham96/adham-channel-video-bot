@@ -198,3 +198,11 @@ def test_instagram_login_token_uses_instagram_host():
     assert ig.ig_user_id == "me"
     fb = make_publisher("123", "EAAtoken", "v26.0")
     assert fb._url("x").startswith("https://graph.facebook.com/")
+
+
+def test_validate_refuses_tu_imperative_and_jargon():
+    scenes = good_scenes()
+    scenes[0] = Scene("hook", scenes[0].spoken.replace("Cette", "Imagine que cette") + " Suivez votre ROAS.", "Vos pubs *changent*")
+    problems = validate(VideoScript("t", "x", scenes, "ok", "S", "u"), "30")
+    assert any("interdit" in p for p in problems)
+    assert any("roas" in p for p in problems)

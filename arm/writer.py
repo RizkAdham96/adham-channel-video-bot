@@ -18,7 +18,12 @@ from content.gem_script import ScriptRejected, groq_chat
 SCENE_KINDS = ("hook", "news", "stat", "list", "steps", "tip", "question")
 MIN_WORDS, MAX_WORDS = 110, 175  # about 45-70 seconds in Adham's voice
 MIN_SCENES, MAX_SCENES = 4, 7
-FORBIDDEN = re.compile(r"abonne[zr-]|abonne-toi|lien en bio|link in bio|\btu\b|\bton\b|\bta\b|\btes\b", re.IGNORECASE)
+FORBIDDEN = re.compile(
+    r"abonne[zr-]|abonne-toi|lien en bio|link in bio|\btu\b|\bton\b|\bta\b|\btes\b|\btoi\b|"
+    r"\b(imagine|regarde|découvre|teste|fais|essaie|sache|pense|note|retiens|vérifie|active|utilise)\b",
+    re.IGNORECASE,
+)
+JARGON = re.compile(r"\b(ROAS|CPA|CPM|CPC|CTR|CTV|KPI|LTV|CAC|SKAN|view[- ]through|incrémental\w*)\b", re.IGNORECASE)
 
 AUDIENCE = (
     "Le public : des dirigeants de PME françaises (restaurants, artisans du bâtiment, "
@@ -123,6 +128,11 @@ def _writer_messages(story: Story, article: str, problems: list[str]) -> list[di
             "(ex. ne dis pas « CRM » si l'article cite seulement un outil précis, ni « en temps réel » s'il ne le dit pas). "
             "Quand tu donnes un conseil pratique, présente-le clairement comme un conseil (« testez », « vérifiez »), pas comme un fait. "
             "Si l'article ne dit pas que c'est disponible en France, ne le dis pas.\n"
+            "- UNE seule idée principale : la nouveauté la plus utile pour une PME. Si l'article annonce plusieurs "
+            "nouveautés, garde la meilleure (au maximum 2) et ignore le reste.\n"
+            "- Parle comme à un restaurateur ou un artisan : aucun sigle (ROAS, CPA, CTV, CPM…), aucun jargon "
+            "non expliqué. Dis « le coût par client » plutôt que « CPA ».\n"
+            "- Vouvoiement strict, y compris dans l'accroche (« Imaginez », jamais « Imagine »).\n"
             "- Le texte parlé s'écrit comme on parle : phrases courtes, pas d'abréviations, nombres en chiffres.\n"
             "- Texte à l'écran très court : title ≤ 7 mots, chaque item ≤ 6 mots, chip ≤ 2 mots "
             "(ex. « META », « TIKTOK », « GOOGLE ADS », « CONSEIL »). Dans title, entoure 1 ou 2 mots "
@@ -130,6 +140,7 @@ def _writer_messages(story: Story, article: str, problems: list[str]) -> list[di
             "- Pour \"stat\" : value = le chiffre tel qu'écrit dans l'article (ex. « 30 % »), label ≤ 6 mots.\n"
             "- Pour \"list\"/\"steps\" : 2 à 4 items.\n"
             "- caption : la légende Instagram, 2 à 4 phrases utiles + 5 à 8 hashtags pertinents en français, "
+            "uniquement liés au sujet et à la plateforme concernée (pas #Meta pour une actu Google), "
             "sans « abonnez-vous ».\n\n"
             'Format : {"title": "<titre interne court>", "caption": "...", "scenes": ['
             '{"kind": "hook", "spoken": "...", "title": "...", "chip": "", "items": [], "value": "", "label": ""}, ...]}'
@@ -215,6 +226,9 @@ def validate(script: VideoScript, article: str) -> list[str]:
                     problems.append(f"scène {i} : le chiffre {d} n'est pas dans l'article")
         if FORBIDDEN.search(scene.spoken) or FORBIDDEN.search(scene.title):
             problems.append(f"scène {i} : tutoiement ou appel à s'abonner interdit")
+    jargon = set(m.lower() for m in JARGON.findall(script.spoken_text))
+    if jargon:
+        problems.append("jargon interdit dans le texte parlé : " + ", ".join(sorted(jargon)))
     if not script.caption or FORBIDDEN.search(script.caption):
         problems.append("légende absente, ou avec tutoiement / appel à s'abonner")
     return problems
