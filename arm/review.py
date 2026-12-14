@@ -172,6 +172,32 @@ def parse_command(comment: str) -> tuple[str, str]:
     return "", ""
 
 
+def create_labeled_reel(publisher, video_url: str, caption: str) -> tuple[str, bool]:
+    """Create the Reel container with Instagram's "AI info" disclosure.
+
+    The voiceover is Adham's cloned voice: realistic AI audio, which Instagram
+    asks creators to label (labeled posts keep their reach; unlabeled ones lose
+    recommendations). If the API refuses the flag, the Reel is created without
+    it and the caller tells Adham to add the label in the app.
+    """
+    params = {
+        "media_type": "REELS",
+        "video_url": video_url,
+        "caption": caption,
+        "share_to_feed": "true",
+        "is_ai_generated": "true",
+        "access_token": publisher.access_token,
+    }
+    try:
+        response = publisher.transport.post(publisher._url(f"{publisher.ig_user_id}/media"), params)
+        if response.get("id"):
+            return str(response["id"]), True
+    except Exception as exc:
+        if "is_ai_generated" not in str(exc) and "param" not in str(exc).lower():
+            raise
+    return publisher.create_reel_container(video_url, caption), False
+
+
 def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str:
     issue = event.get("issue") or {}
     comment = event.get("comment") or {}
@@ -198,7 +224,7 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
 
     caption = text or payload["caption"]
     publisher = publisher_factory()
-    container = publisher.create_reel_container(payload["video_url"], caption)
+    container, labeled = create_labeled_reel(publisher, payload["video_url"], caption)
     publisher.wait_until_ready(container)
     media_id = publisher.publish_container(container)
     permalink = ""
@@ -210,7 +236,10 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
     for asset_id in payload.get("asset_ids", []):
         gh.delete_asset(int(asset_id))
     log.add(payload["topic_id"], "published", issue=number, media_id=media_id, permalink=permalink)
-    gh.comment(number, f"✅ Publiée sur Instagram{f' : {permalink}' if permalink else ''}")
+    note = ("\n\nℹ️ Étiquette « Infos IA » ajoutée (voix clonée)." if labeled else
+            "\n\n⚠️ Instagram n'a pas accepté l'étiquette IA automatique : dans l'app, ouvrez le Reel → ⋯ → "
+            "Modifier → Paramètres avancés → activez « Étiquette IA ».")
+    gh.comment(number, f"✅ Publiée sur Instagram{f' : {permalink}' if permalink else ''}{note}")
     gh.close(number, LABEL_DONE)
     return "published"
 

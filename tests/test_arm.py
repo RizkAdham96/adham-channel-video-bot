@@ -170,9 +170,16 @@ class FakePublisher:
     def __init__(self):
         self.caption = None
 
+        outer = self
+
         class T:
             def get(self, url, params):
                 return {"permalink": "https://instagram.com/p/x"}
+
+            def post(self, url, params):
+                outer.caption = params["caption"]
+                outer.ai_flag = params.get("is_ai_generated")
+                return {"id": "c1"}
         self.transport = T()
 
     def _url(self, path):
@@ -181,6 +188,8 @@ class FakePublisher:
     def create_reel_container(self, url, caption):
         self.caption = caption
         return "c1"
+
+    ig_user_id = "me"
 
     def wait_until_ready(self, c):
         return {}
@@ -203,6 +212,7 @@ def test_publish_with_custom_caption(tmp_path):
     log = ArmLog(tmp_path / "log.json")
     assert handle_event(event("/publier\nMa légende"), gh, log, lambda: pub) == "published"
     assert pub.caption == "Ma légende"
+    assert pub.ai_flag == "true"
     assert ("close", 7, LABEL_DONE) in gh.calls
     assert log.load()[-1]["status"] == "published"
 
