@@ -5,5 +5,34 @@
     "at": "2026-12-14T10:49:41+00:00",
     "reason": "script rejected after rewrite: Affirmation \"Muse se branche sur le CRM\" n'est pas explicitement étayée dans l'article : aucune intégration CRM précise n'est mentionnée, seulement Airtable (annoncé) qui n'est pas identifié comme CRM.; Affirmation dans le script que Muse permet de \"suivre les performa",
     "title": "Meta branche son agent IA Muse sur HubSpot, Adobe et Zendesk"
+  },
+  {
+    "topic_id": "0e8885751dd57490",
+    "status": "skipped",
+    "at": "2026-12-14T10:51:57+00:00",
+    "reason": "article unreadable",
+    "title": "Meta adds new partners to Muse for Small Business feature"
+  },
+  {
+    "topic_id": "f89b15d80f8b4009",
+    "status": "skipped",
+    "at": "2026-12-14T10:51:58+00:00",
+    "reason": "article unreadable",
+    "title": "TikTok's four-course AI path teaches advertisers to hand ad work to agents"
+  },
+  {
+    "topic_id": "0f51cf14252cdf6b",
+    "status": "skipped",
+    "at": "2026-12-14T10:51:58+00:00",
+    "reason": "article unreadable",
+    "title": "YouTube launches dynamic thumbnails"
+  },
+  {
+    "topic_id": "b90ca9e0ba9b696d",
+    "status": "proposed",
+    "at": "2026-12-14T10:53:49+00:00",
+    "issue": 33,
+    "title": "DemandGen2026",
+    "source": "https://blog.google/products/ads-commerce/demand-gen-drop-december-2026/"
   }
 ]
