@@ -18,7 +18,7 @@ WIDTH, HEIGHT, FPS = 1080, 1920, 30
 END_HOLD_SECONDS = 1.2
 
 
-def build_timeline(script: VideoScript, spans: list[tuple[float, float]], words: list[Word], audio_duration: float) -> dict:
+def build_timeline(script: VideoScript, spans: list[tuple[float, float]], words: list[Word], audio_duration: float, layout: str = "none") -> dict:
     scenes = []
     for scene, (start, end) in zip(script.scenes, spans):
         scenes.append({
@@ -30,6 +30,7 @@ def build_timeline(script: VideoScript, spans: list[tuple[float, float]], words:
         scenes[-1]["end"] = round(duration, 3)
     return {
         "series": getattr(script, "series_name", ""),
+        "layout": layout,
         "duration": round(duration, 3),
         "scenes": scenes,
         "words": [{"text": w.text, "start": round(w.start, 3), "end": round(w.end, 3)} for w in words],

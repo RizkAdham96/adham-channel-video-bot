@@ -59,9 +59,33 @@
               align-content: center; justify-content: center; gap: 8px 16px; }
   #captions span { font-weight: 800; font-size: 60px; line-height: 1.2; padding: 2px 14px; border-radius: 14px; color: var(--encre); }
   #captions span.on { background: var(--turquoise); color: var(--blanc); }
+
+  /* Avatar layouts */
+  #avatar { position: absolute; display: none; }
+  #panel { position: absolute; left: 0; right: 0; top: 0; height: 800px; background: var(--glace); display: none; }
+  body.avatar-top #panel { display: block; }
+  body.avatar-top #avatar { display: block; width: 640px; height: 768px; left: 220px; top: 40px; }
+  body.avatar-top #blob1, body.avatar-top #blob2 { display: none; }
+  body.avatar-top header { top: 60px; left: 50px; }
+  body.avatar-top header .brand { display: none; }
+  body.avatar-top #progress { top: 800px; left: 0; right: 0; height: 12px; border-radius: 0; }
+  body.avatar-top .scene { top: 850px; height: 560px; }
+  body.avatar-top .title { font-size: 70px; }
+  body.avatar-top .hook .title { font-size: 78px; }
+  body.avatar-top .list .title, body.avatar-top .steps .title { font-size: 54px; margin-bottom: 26px; }
+  body.avatar-top .item { font-size: 40px; padding: 20px 28px; margin-bottom: 16px; }
+  body.avatar-top .badge { flex-basis: 62px; height: 62px; font-size: 32px; }
+  body.avatar-top .stat-value { font-size: 170px; }
+  body.avatar-top .qmark { width: 150px; height: 150px; font-size: 100px; margin-bottom: 30px; }
+  body.avatar-top .chip { margin-bottom: 24px; }
+  body.avatar-top #captions { top: 1420px; }
+  body.avatar-corner #avatar { display: block; width: 400px; height: 480px; left: 10px; top: 1170px; }
+  body.avatar-corner #captions { left: 400px; right: 150px; top: 1230px; justify-content: flex-start; }
+  body.avatar-corner #captions span { font-size: 54px; }
 </style>
 </head>
 <body>
+  <div id="panel"></div>
   <div class="blob" id="blob1"></div>
   <div class="blob" id="blob2"></div>
   <header>
@@ -71,7 +95,9 @@
   <div id="progress"><i></i></div>
   <div id="stage"></div>
   <div id="captions"></div>
+  <div id="avatar"></div>
 
+<script src="avatar.js"></script>
 <script>
 const ICONS = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -149,6 +175,7 @@ function chunkWords(words) {
 let STATE = null;
 window.setup = function (tl) {
   if (tl.series) document.querySelector('.brand span').textContent = tl.series;
+  if (tl.layout && tl.layout !== 'none') { document.body.classList.add(tl.layout); window.Avatar.mount(document.getElementById('avatar')); }
   const els = tl.scenes.map(build);
   STATE = {tl, els, chunks: chunkWords(tl.words), lastChunk: -1};
 };
@@ -192,6 +219,15 @@ window.seek = function (t) {
     const q = el.querySelector('.qmark');
     if (q) q.style.transform = `scale(${0.6 + 0.4 * ease(local / 0.5) + Math.sin(local * 3) * 0.03})`;
   });
+
+  if (tl.layout && tl.layout !== 'none') {
+    let open = 0;
+    for (const w of tl.words) {
+      if (t >= w.start - 0.02 && t <= w.end + 0.02) { open = 0.25 + 0.6 * Math.abs(Math.sin((t - w.start) * Math.PI * 6.5)); break; }
+      if (w.start > t) break;
+    }
+    window.Avatar.update(t, open);
+  }
 
   let idx = -1;
   for (let i = 0; i < chunks.length; i++) {
