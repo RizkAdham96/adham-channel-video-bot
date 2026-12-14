@@ -235,3 +235,17 @@ def test_validate_refuses_emoji_in_spoken_text():
     scenes = good_scenes()
     scenes[1] = Scene("concept", scenes[1].spoken + " 1️⃣ Calculez = marge.", "Ce qui change")
     assert any("emoji" in p for p in validate(VideoScript("t", "x", scenes, "ok", "S", "u"), REF))
+
+
+def test_freshness_flags_contradictions_and_skips_without_key(monkeypatch):
+    from arm.freshness import check_episode
+    from arm.series import all_episodes
+    ep = all_episodes()[1]
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    assert not check_episode(ep).checked
+    monkeypatch.setenv("TAVILY_API_KEY", "tvly-x")
+    search = lambda q, d, k: [{"title": "Help", "url": "https://facebook.com/business/help/1", "content": "..."}]
+    chat = lambda m, **kw: json.dumps({"flags": [{"point": "Pixel", "issue": "renamed", "source": 0}]})
+    report = check_episode(ep, search=search, chat=chat)
+    assert report.checked and report.flags[0]["source"].startswith("https://facebook.com")
+    assert "⚠️" in report.markdown()

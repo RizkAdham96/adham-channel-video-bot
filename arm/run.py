@@ -12,6 +12,7 @@ import os
 import sys
 from pathlib import Path
 
+from arm.freshness import check_episode
 from arm.render import build_timeline, render_video, save_timeline
 from arm.review import LABEL_PENDING, GitHub, issue_body
 from arm.series import next_episode
@@ -36,6 +37,8 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
         return 0
     feedback = str((latest.get(episode.topic_id) or {}).get("feedback", ""))
     log(f"making {episode.series_name} {episode.label}: {episode.title}" + (f" (feedback: {feedback})" if feedback else ""))
+    freshness = check_episode(episode)
+    log(f"freshness: {'checked' if freshness.checked else 'skipped'}, {len(freshness.flags)} flag(s) {freshness.note}")
     try:
         script = write_episode(episode, feedback=feedback)
     except ScriptRejected as exc:
@@ -80,7 +83,7 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
     body = issue_body(
         video_url=video_asset["browser_download_url"], thumb_url=thumb_asset["browser_download_url"],
         caption=script.caption, spoken=script.spoken_text, source_name=script.series_name,
-        source_url="", duration=final, payload=payload,
+        source_url="", duration=final, payload=payload, extra=freshness.markdown(),
     )
     issue = gh.call("POST", "/issues", {"title": f"🎬 À valider : {script.title}", "body": body, "labels": [LABEL_PENDING]})
     state.add(script.topic_id, "proposed", issue=issue["number"], title=script.title)  # type: ignore[index]

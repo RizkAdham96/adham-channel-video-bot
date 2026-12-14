@@ -124,7 +124,7 @@ def decode_payload(body: str) -> dict:
 
 
 def issue_body(*, video_url: str, thumb_url: str, caption: str, spoken: str, source_name: str,
-               source_url: str, duration: float, payload: dict) -> str:
+               source_url: str, duration: float, payload: dict, extra: str = "") -> str:
     quoted_caption = "\n".join(f"> {line}" if line else ">" for line in caption.splitlines())
     return f"""### 🎬 Nouvelle vidéo à valider ({duration:.0f} s)
 
@@ -136,6 +136,8 @@ def issue_body(*, video_url: str, thumb_url: str, caption: str, spoken: str, sou
 
 **Légende proposée :**
 {quoted_caption}
+
+{extra}
 
 <details><summary>Texte lu en voix off</summary>
 
