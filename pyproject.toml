@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["agent", "app", "automation", "content", "media", "social", "storage"]
+packages = ["agent", "app", "arm", "automation", "content", "media", "social", "storage"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

@@ -1,0 +1,214 @@
+"""Approval by GitHub issue.
+
+Each new video opens an issue labelled "arm-a-valider" with the video, the
+caption and the source. Adham answers in a comment from the GitHub app:
+
+  /publier            posts it to Instagram with the proposed caption
+  /publier            followed by new lines: posts it with that caption instead
+  /refuser            drops it
+
+Only the repository owner's comments count.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from arm.state import ArmLog
+
+LABEL_PENDING = "arm-a-valider"
+LABEL_DONE = "arm-publiee"
+LABEL_DROPPED = "arm-refusee"
+RELEASE_TAG = "arm-review"
+PAYLOAD_RE = re.compile(r"<!-- ARM_PAYLOAD ([A-Za-z0-9+/=]+) -->")
+API = "https://api.github.com"
+
+
+class GitHub:
+    def __init__(self, repository: str, token: str):
+        self.repository = repository
+        self.token = token
+
+    def call(self, method: str, path: str, payload: dict | None = None, *, data: bytes | None = None,
+             content_type: str = "application/json", base: str = API) -> dict | list | None:
+        url = path if path.startswith("http") else f"{base}/repos/{self.repository}{path}"
+        body = data if data is not None else (json.dumps(payload).encode() if payload is not None else None)
+        request = Request(url, data=body, method=method, headers={
+            "Authorization": f"Bearer {self.token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": content_type,
+            "User-Agent": "arm-video-bot",
+        })
+        try:
+            with urlopen(request, timeout=120) as response:
+                raw = response.read()
+        except HTTPError as exc:
+            if exc.code == 404 and method == "GET":
+                raise FileNotFoundError(url) from exc
+            if exc.code == 422 and path == "/labels":
+                return None  # label already exists
+            raise RuntimeError(f"GitHub {method} {path} failed: {exc.code} {exc.read()[:300]!r}") from exc
+        return json.loads(raw) if raw else None
+
+    def release(self) -> dict:
+        try:
+            return self.call("GET", f"/releases/tags/{RELEASE_TAG}")  # type: ignore[return-value]
+        except FileNotFoundError:
+            return self.call("POST", "/releases", {  # type: ignore[return-value]
+                "tag_name": RELEASE_TAG, "name": "Adham Rizk Marketing — vidéos à valider",
+                "body": "Vidéos en attente de validation. Supprimées après publication ou refus.",
+                "prerelease": True,
+            })
+
+    def upload(self, path: Path, content_type: str) -> dict:
+        upload_url = self.release()["upload_url"].split("{", 1)[0]
+        return self.call("POST", f"{upload_url}?name={path.name}", data=path.read_bytes(), content_type=content_type)  # type: ignore[return-value]
+
+    def delete_asset(self, asset_id: int) -> None:
+        try:
+            self.call("DELETE", f"/releases/assets/{asset_id}")
+        except RuntimeError:
+            pass
+
+    def ensure_labels(self) -> None:
+        for name, color in ((LABEL_PENDING, "00A7C8"), (LABEL_DONE, "2DA44E"), (LABEL_DROPPED, "8C959F")):
+            self.call("POST", "/labels", {"name": name, "color": color})
+
+    def comment(self, number: int, text: str) -> None:
+        self.call("POST", f"/issues/{number}/comments", {"body": text})
+
+    def close(self, number: int, label: str) -> None:
+        self.call("PATCH", f"/issues/{number}", {"state": "closed", "labels": [label]})
+
+
+def encode_payload(payload: dict) -> str:
+    return base64.b64encode(json.dumps(payload, ensure_ascii=False).encode()).decode()
+
+
+def decode_payload(body: str) -> dict:
+    match = PAYLOAD_RE.search(body or "")
+    if not match:
+        raise ValueError("this issue carries no video payload")
+    return json.loads(base64.b64decode(match.group(1)).decode())
+
+
+def issue_body(*, video_url: str, thumb_url: str, caption: str, spoken: str, source_name: str,
+               source_url: str, duration: float, payload: dict) -> str:
+    quoted_caption = "\n".join(f"> {line}" if line else ">" for line in caption.splitlines())
+    return f"""### 🎬 Nouvelle vidéo à valider ({duration:.0f} s)
+
+**[▶️ Regarder la vidéo]({video_url})**
+
+<a href="{video_url}"><img src="{thumb_url}" width="300" alt="Aperçu"></a>
+
+**Source :** [{source_name}]({source_url})
+
+**Légende proposée :**
+{quoted_caption}
+
+<details><summary>Texte lu en voix off</summary>
+
+{spoken}
+</details>
+
+---
+**Répondez en commentaire :**
+- `/publier` → publiée sur Instagram avec cette légende
+- `/publier` puis, à la ligne, votre propre légende → publiée avec votre légende
+- `/refuser` → supprimée
+
+⚠️ Écoutez la voix avant de publier : le bot ne peut pas l'entendre.
+
+<!-- ARM_PAYLOAD {encode_payload(payload)} -->
+"""
+
+
+def parse_command(comment: str) -> tuple[str, str]:
+    """Return (command, custom caption). command is 'publish', 'refuse' or ''."""
+    text = (comment or "").strip()
+    first, _, rest = text.partition("\n")
+    word = first.strip().lower()
+    if word.startswith("/publier"):
+        inline = first.strip()[len("/publier"):].strip()
+        caption = "\n".join(x for x in (inline, rest.strip()) if x)
+        return "publish", caption
+    if word.startswith("/refuser"):
+        return "refuse", ""
+    return "", ""
+
+
+def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str:
+    issue = event.get("issue") or {}
+    comment = event.get("comment") or {}
+    labels = {label.get("name") for label in issue.get("labels", [])}
+    if LABEL_PENDING not in labels or issue.get("state") != "open":
+        return "ignored: not a pending video"
+    owner = gh.repository.split("/")[0].lower()
+    if (comment.get("user") or {}).get("login", "").lower() != owner:
+        return "ignored: only the owner can approve"
+    command, custom_caption = parse_command(comment.get("body", ""))
+    if not command:
+        return "ignored: no command"
+
+    number = int(issue["number"])
+    payload = decode_payload(issue.get("body", ""))
+    if command == "refuse":
+        for asset_id in payload.get("asset_ids", []):
+            gh.delete_asset(int(asset_id))
+        log.add(payload["topic_id"], "refused", issue=number)
+        gh.comment(number, "🗑️ Vidéo refusée et supprimée. Le sujet ne sera pas reproposé.")
+        gh.close(number, LABEL_DROPPED)
+        return "refused"
+
+    caption = custom_caption or payload["caption"]
+    publisher = publisher_factory()
+    container = publisher.create_reel_container(payload["video_url"], caption)
+    publisher.wait_until_ready(container)
+    media_id = publisher.publish_container(container)
+    permalink = ""
+    try:
+        permalink = publisher.transport.get(publisher._url(media_id), {
+            "fields": "permalink", "access_token": publisher.access_token}).get("permalink", "")
+    except Exception:
+        pass
+    for asset_id in payload.get("asset_ids", []):
+        gh.delete_asset(int(asset_id))
+    log.add(payload["topic_id"], "published", issue=number, media_id=media_id, permalink=permalink)
+    gh.comment(number, f"✅ Publiée sur Instagram{f' : {permalink}' if permalink else ''}")
+    gh.close(number, LABEL_DONE)
+    return "published"
+
+
+def main() -> int:
+    from social.instagram_publish import InstagramPublisher
+
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
+
+    def factory():
+        return InstagramPublisher(
+            ig_user_id=os.environ.get("ARM_INSTAGRAM_USER_ID", ""),
+            access_token=os.environ.get("ARM_INSTAGRAM_ACCESS_TOKEN", ""),
+            api_version=os.environ.get("ARM_META_API_VERSION", "v26.0"),
+        )
+
+    try:
+        result = handle_event(event, gh, ArmLog(os.environ.get("ARM_STATE", "state/arm_log.json")), factory)
+    except Exception as exc:
+        number = (event.get("issue") or {}).get("number")
+        if number:
+            gh.comment(int(number), f"❌ La publication a échoué : `{exc}`\n\nRépondez `/publier` pour réessayer.")
+        raise
+    print(result)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --encre: #111111;
+    --turquoise: #00A7C8;
+    --glace: #E8F9FC;
+    --blanc: #FFFFFF;
+    --gris: #5B6670;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--blanc); }
+  body { font-family: "Montserrat", "Inter", "DejaVu Sans", sans-serif; color: var(--encre); position: relative; }
+
+  .blob { position: absolute; border-radius: 50%; background: var(--glace); }
+  #blob1 { width: 760px; height: 760px; right: -260px; top: 260px; }
+  #blob2 { width: 520px; height: 520px; left: -220px; top: 1180px; }
+
+  header { position: absolute; left: 80px; right: 80px; top: 150px; display: flex; align-items: center; gap: 26px; }
+  .logo { width: 92px; height: 92px; border-radius: 26px; background: var(--turquoise); color: var(--blanc);
+          font-weight: 800; font-size: 40px; display: flex; align-items: center; justify-content: center; letter-spacing: -1px; }
+  .brand b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -0.5px; }
+  .brand span { display: block; font-size: 27px; color: var(--gris); font-weight: 500; margin-top: 4px; }
+  #progress { position: absolute; left: 80px; right: 80px; top: 290px; height: 10px; border-radius: 5px; background: var(--glace); overflow: hidden; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--turquoise); border-radius: 5px; }
+
+  .scene { position: absolute; left: 80px; right: 80px; top: 380px; height: 840px; display: flex; flex-direction: column;
+           justify-content: center; opacity: 0; }
+  .chip { align-self: flex-start; background: var(--turquoise); color: var(--blanc); font-weight: 800; font-size: 32px;
+          letter-spacing: 3px; padding: 14px 30px; border-radius: 999px; margin-bottom: 40px; display: flex; align-items: center; gap: 14px; }
+  .chip svg { width: 34px; height: 34px; }
+  .title { font-weight: 800; font-size: 88px; line-height: 1.06; letter-spacing: -2px; }
+  .title .w { display: inline-block; margin-right: 0.22em; }
+  .title .hl { color: var(--turquoise); }
+  .hook .title { font-size: 100px; }
+  .list .title, .steps .title { font-size: 66px; margin-bottom: 44px; }
+
+  .card { background: var(--glace); border-radius: 40px; padding: 60px 56px; }
+  .stat-value { font-weight: 800; font-size: 230px; line-height: 1; color: var(--turquoise); letter-spacing: -6px; }
+  .stat-label { font-weight: 700; font-size: 54px; line-height: 1.15; margin-top: 26px; }
+  .stat .title { font-size: 54px; margin-bottom: 30px; color: var(--gris); font-weight: 700; letter-spacing: -1px; }
+
+  .item { display: flex; align-items: center; gap: 30px; background: var(--glace); border-radius: 30px; padding: 30px 36px;
+          font-weight: 700; font-size: 48px; line-height: 1.15; margin-bottom: 24px; opacity: 0; }
+  .badge { flex: 0 0 76px; height: 76px; border-radius: 50%; background: var(--turquoise); color: var(--blanc);
+           font-weight: 800; font-size: 40px; display: flex; align-items: center; justify-content: center; }
+  .badge svg { width: 40px; height: 40px; }
+
+  .qmark { width: 230px; height: 230px; border-radius: 50%; background: var(--turquoise); color: var(--blanc);
+           font-weight: 800; font-size: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 56px; }
+  .question .title { font-size: 80px; }
+  .comment { margin-top: 40px; font-size: 38px; font-weight: 700; color: var(--gris); display: flex; align-items: center; gap: 16px; }
+  .comment svg { width: 44px; height: 44px; }
+
+  #captions { position: absolute; left: 70px; right: 150px; top: 1250px; height: 220px; display: flex; flex-wrap: wrap;
+              align-content: center; justify-content: center; gap: 8px 16px; }
+  #captions span { font-weight: 800; font-size: 60px; line-height: 1.2; padding: 2px 14px; border-radius: 14px; color: var(--encre); }
+  #captions span.on { background: var(--turquoise); color: var(--blanc); }
+</style>
+</head>
+<body>
+  <div class="blob" id="blob1"></div>
+  <div class="blob" id="blob2"></div>
+  <header>
+    <div class="logo">AR</div>
+    <div class="brand"><b>Adham Rizk Marketing</b><span>Marketing digital pour les PME</span></div>
+  </header>
+  <div id="progress"><i></i></div>
+  <div id="stage"></div>
+  <div id="captions"></div>
+
+<script>
+const ICONS = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="#5B6670" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+
+function titleHTML(title) {
+  let hl = false, out = [];
+  for (const part of String(title).split(/(\*)/)) {
+    if (part === '*') { hl = !hl; continue; }
+    for (const w of part.split(/\s+/).filter(Boolean)) {
+      // French puts a space before ? ! : ; — keep that mark on the previous word's line.
+      if (/^[?!:;»]+$/.test(w) && out.length) { out[out.length - 1] = out[out.length - 1].replace(/<\/span>$/, `&nbsp;${esc(w)}</span>`); continue; }
+      out.push(`<span class="w${hl ? ' hl' : ''}">${esc(w)}</span>`);
+    }
+  }
+  return out.join('');
+}
+
+function chipHTML(s) {
+  const text = s.chip || {tip: 'CONSEIL', steps: 'À FAIRE', list: "L'ESSENTIEL"}[s.kind] || '';
+  if (!text) return '';
+  const icon = s.kind === 'tip' ? ICONS.bulb : (s.kind === 'news' || s.kind === 'hook') ? ICONS.bolt : '';
+  return `<div class="chip">${icon}${esc(text)}</div>`;
+}
+
+function build(scene, i) {
+  const el = document.createElement('div');
+  el.className = `scene ${scene.kind}`;
+  let inner = '';
+  if (scene.kind === 'stat') {
+    inner = `${chipHTML(scene)}<div class="card"><div class="title">${titleHTML(scene.title)}</div>
+             <div class="stat-value" data-value="${esc(scene.value)}">${esc(scene.value)}</div>
+             <div class="stat-label">${esc(scene.label)}</div></div>`;
+  } else if (scene.kind === 'list' || scene.kind === 'steps') {
+    const items = (scene.items || []).map((it, n) =>
+      `<div class="item"><div class="badge">${scene.kind === 'steps' ? n + 1 : ICONS.check}</div><div>${esc(it)}</div></div>`).join('');
+    inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div>${items}`;
+  } else if (scene.kind === 'question') {
+    inner = `<div class="qmark">?</div><div class="title">${titleHTML(scene.title)}</div>
+             <div class="comment">${ICONS.chat}Répondez en commentaire</div>`;
+  } else {
+    inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div>`;
+  }
+  el.innerHTML = inner;
+  document.getElementById('stage').appendChild(el);
+  return el;
+}
+
+function parseValue(v) {
+  const m = String(v).match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/);
+  if (!m) return null;
+  const num = parseFloat(m[2].replace(',', '.'));
+  const decimals = (m[2].split(/[.,]/)[1] || '').length;
+  return {prefix: m[1], num, decimals, sep: m[2].includes(',') ? ',' : '.', suffix: m[3]};
+}
+
+function chunkWords(words) {
+  const chunks = []; let cur = [];
+  for (const w of words) {
+    cur.push(w);
+    if (cur.length >= 4 || /[.,!?;:]$/.test(w.text)) { chunks.push(cur); cur = []; }
+  }
+  if (cur.length) chunks.push(cur);
+  return chunks.map(c => ({words: c, start: c[0].start, end: c[c.length - 1].end}));
+}
+
+let STATE = null;
+window.setup = function (tl) {
+  const els = tl.scenes.map(build);
+  STATE = {tl, els, chunks: chunkWords(tl.words), lastChunk: -1};
+};
+
+window.seek = function (t) {
+  const {tl, els, chunks} = STATE;
+  document.querySelector('#progress i').style.width = `${clamp(t / tl.duration) * 100}%`;
+  document.getElementById('blob1').style.transform = `translate(${Math.sin(t * 0.4) * 30}px, ${Math.cos(t * 0.3) * 40}px)`;
+  document.getElementById('blob2').style.transform = `translate(${Math.cos(t * 0.35) * 30}px, ${Math.sin(t * 0.45) * 30}px)`;
+
+  tl.scenes.forEach((s, i) => {
+    const el = els[i];
+    const local = t - s.start, len = s.end - s.start;
+    const isLast = i === tl.scenes.length - 1;
+    if (local < 0 || (local > len && !isLast)) { el.style.opacity = 0; return; }
+    const enter = ease(local / 0.4);
+    const exit = isLast ? 1 : clamp((len - local) / 0.25);
+    el.style.opacity = Math.min(enter, exit);
+    el.style.transform = `translateY(${(1 - enter) * 60}px)`;
+
+    el.querySelectorAll('.title .w').forEach((w, n) => {
+      const p = ease((local - 0.1 - n * 0.06) / 0.35);
+      w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 40}px)`;
+    });
+    const items = el.querySelectorAll('.item');
+    items.forEach((it, n) => {
+      const at = 0.6 + n * Math.max(0.5, (len - 1.2) / Math.max(items.length, 1));
+      const p = ease((local - at) / 0.35);
+      it.style.opacity = p; it.style.transform = `translateX(${(1 - p) * 80}px)`;
+    });
+    const sv = el.querySelector('.stat-value');
+    if (sv) {
+      const pv = parseValue(sv.dataset.value);
+      if (pv) {
+        const p = ease((local - 0.3) / 1.2);
+        let n = (pv.num * p).toFixed(pv.decimals);
+        if (pv.sep === ',') n = n.replace('.', ',');
+        sv.textContent = `${pv.prefix}${n}${pv.suffix}`;
+      }
+    }
+    const q = el.querySelector('.qmark');
+    if (q) q.style.transform = `scale(${0.6 + 0.4 * ease(local / 0.5) + Math.sin(local * 3) * 0.03})`;
+  });
+
+  let idx = -1;
+  for (let i = 0; i < chunks.length; i++) {
+    if (t >= chunks[i].start - 0.05 && t < (i + 1 < chunks.length ? chunks[i + 1].start - 0.05 : chunks[i].end + 0.6)) { idx = i; break; }
+  }
+  const box = document.getElementById('captions');
+  if (idx !== STATE.lastChunk) {
+    box.innerHTML = idx < 0 ? '' : chunks[idx].words.map(w => `<span>${esc(w.text)}</span>`).join('');
+    STATE.lastChunk = idx;
+  }
+  if (idx >= 0) {
+    const spans = box.children;
+    chunks[idx].words.forEach((w, n) => spans[n].classList.toggle('on', t >= w.start - 0.03 && t < w.end + 0.08));
+  }
+};
+</script>
+</body>
+</html>
