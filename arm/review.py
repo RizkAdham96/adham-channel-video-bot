@@ -203,7 +203,24 @@ def create_labeled_reel(publisher, video_url: str, caption: str, cover_url: str 
     return publisher.create_reel_container(video_url, caption), False
 
 
-def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str:
+def post_to_youtube(payload: dict, caption: str, uploader=None) -> str:
+    """Upload the approved video as a Short. Returns a line for the issue comment."""
+    from arm import youtube
+    if uploader is None and not youtube.configured():
+        return ""
+    try:
+        video = youtube.download(payload["video_url"])
+        title = payload.get("yt_title") or caption.splitlines()[0]
+        tags = re.findall(r"#(\w+)", caption)
+        video_id = (uploader or youtube.upload_short)(video, title, caption, tags)
+        privacy = os.getenv("YT_PRIVACY", "").strip() or "private"
+        suffix = "" if privacy == "public" else " (privée en attendant l'audit Google : rendez-la publique dans YouTube Studio)"
+        return f"\n\n▶️ YouTube Shorts : https://youtube.com/shorts/{video_id}{suffix}"
+    except Exception as exc:  # YouTube must never block the Instagram post
+        return f"\n\n⚠️ YouTube Shorts a échoué : `{str(exc)[:200]}`"
+
+
+def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory, uploader=None) -> str:
     issue = event.get("issue") or {}
     comment = event.get("comment") or {}
     labels = {label.get("name") for label in issue.get("labels", [])}
@@ -238,6 +255,7 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
             "fields": "permalink", "access_token": publisher.access_token}).get("permalink", "")
     except Exception:
         pass
+    youtube_note = post_to_youtube(payload, caption, uploader)
     for asset_id in payload.get("asset_ids", []):
         gh.delete_asset(int(asset_id))
     log.add(payload["topic_id"], "published", issue=number, media_id=media_id, permalink=permalink)
@@ -252,7 +270,7 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory) -> str
     note = ("\n\nℹ️ Étiquette « Infos IA » ajoutée (voix clonée)." if labeled else
             "\n\n⚠️ Instagram n'a pas accepté l'étiquette IA automatique : dans l'app, ouvrez le Reel → ⋯ → "
             "Modifier → Paramètres avancés → activez « Étiquette IA ».")
-    gh.comment(number, f"✅ Publiée sur Instagram{f' : {permalink}' if permalink else ''}{note}{carousel_note}")
+    gh.comment(number, f"✅ Publiée sur Instagram{f' : {permalink}' if permalink else ''}{note}{carousel_note}{youtube_note}")
     gh.close(number, LABEL_DONE)
     return "published"
 

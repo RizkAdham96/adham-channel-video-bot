@@ -344,3 +344,17 @@ def test_weekly_report_ranks_saves_and_watch_time():
         return {"data": [{"name": params["metric"], "values": [{"value": 7}]}]}
     m = media_insights("1", ["reach", "views", "saved"], fetch)
     assert m == {"reach": 7.0, "saved": 7.0}
+
+
+def test_youtube_metadata_and_publish_note(monkeypatch):
+    from arm.youtube import metadata
+    m = metadata("Votre coût client maximum | Meta Ads de A à Z ép. 1", "desc", ["#MetaAds"])
+    assert m["snippet"]["title"].endswith("#Shorts") and m["status"]["containsSyntheticMedia"] is True
+    assert m["snippet"]["tags"] == ["MetaAds"] and m["status"]["privacyStatus"] == "private"
+    from arm.review import post_to_youtube
+    import arm.youtube as yt
+    monkeypatch.setattr(yt, "download", lambda url: b"mp4")
+    note = post_to_youtube({"video_url": "https://v.mp4"}, "Titre\n#MetaAds", uploader=lambda v, t, d, tags: "abc123")
+    assert "youtube.com/shorts/abc123" in note
+    note = post_to_youtube({"video_url": "https://v.mp4"}, "T", uploader=lambda *a: (_ for _ in ()).throw(RuntimeError("quota")))
+    assert "échoué" in note

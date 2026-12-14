@@ -25,6 +25,10 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ARM_INSTAGRAM_USER_ID: ${{ secrets.ARM_INSTAGRAM_USER_ID }}
       ARM_INSTAGRAM_ACCESS_TOKEN: ${{ secrets.ARM_INSTAGRAM_ACCESS_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
       ARM_META_API_VERSION: ${{ vars.ARM_META_API_VERSION || 'v26.0' }}
     steps:
       - uses: actions/checkout@v7

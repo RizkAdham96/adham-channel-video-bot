@@ -102,6 +102,7 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
         "video_url": video_asset["browser_download_url"],
         "cover_url": cover_asset["browser_download_url"],
         "caption": script.caption,
+        "yt_title": f"{episode.title} | {episode.series_name} ép. {episode.number}",
         "asset_ids": [video_asset["id"], thumb_asset["id"], cover_asset["id"]],
         "carousel": {
             "urls": [a["browser_download_url"] for a in slide_assets],
