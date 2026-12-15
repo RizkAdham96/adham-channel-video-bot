@@ -1,4 +1,26 @@
-# GamerQuest Social Agent
+# Adham Channel Video Bot
+
+**Adham Rizk Marketing Bot** — the private automation behind Adham Rizk's daily marketing course videos for French SMEs (restaurants, renovation): Meta Ads, Google Ads, marketing analytics and content creation, from A to Z.
+
+Each day it writes one episode from the course syllabus, fact-checks it, records it in Adham's own cloned voice, renders a 9:16 video, and sends it to Adham on Telegram. **Nothing is published until Adham approves it.** On approval it is published to his own Instagram (@adhamrizkmarketing), his own LinkedIn profile and **his own YouTube channel** (as a Short, labelled as synthetic media).
+
+## ▶️ YouTube
+
+This application **uses YouTube API Services** (only `videos.insert`, scope `youtube.upload`, on Adham Rizk's own channel).
+By using it you agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms). See also the [Google Privacy Policy](http://www.google.com/policies/privacy).
+
+- 🔒 **[Privacy Policy](docs/privacy-policy.md)**
+- 📄 **[Terms of Service](docs/terms-of-service.md)**
+- Revoke access at any time: https://security.google.com/settings/security/permissions
+- Contact: rizkadham96@gmail.com · https://adhamrizk.com
+
+The code is in `arm/` (video bot), with workflows in `.github/workflows/arm-*.yml`.
+
+---
+
+*Older GamerQuest code kept below for reference (no longer running).*
+
+## GamerQuest Social Agent (archived)
 
 Standalone Instagram growth automation for GamerQuestFR. This repository is intentionally isolated from the existing carousel automation.
 
