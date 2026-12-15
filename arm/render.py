@@ -58,12 +58,16 @@ def audio_args(audio: Path, music: Path | None, duration: float) -> list[str]:
     voice = f"loudnorm=I=-15:TP=-1.5,apad=pad_dur={END_HOLD_SECONDS}"
     if music is None:
         return ["-i", str(audio), "-af", voice, "-map", "0:v", "-map", "1:a"]
-    volume = float(os.getenv("ARM_MUSIC_VOLUME", "0.10"))
+    volume = float(os.getenv("ARM_MUSIC_VOLUME", "0.12"))
     fade_out = max(0.0, duration - 2.0)
-    graph = (f"[1:a]{voice},asplit=2[v][key];"
-             f"[2:a]aresample=48000,volume={volume},afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=2[m0];"
-             f"[m0][key]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350[m];"
-             f"[v][m]amix=inputs=2:duration=first:normalize=0[a]")
+    # The voice chain is exactly the one used without music. The music is
+    # carved out of the voice frequencies (EQ) instead of ducked, so the voice
+    # keeps its natural sound and nothing "pumps".
+    graph = (f"[1:a]{voice}[v];"
+             f"[2:a]aresample=48000,highpass=f=60,equalizer=f=1000:t=q:w=0.6:g=-9,"
+             f"equalizer=f=3000:t=q:w=1:g=-6,volume={volume},"
+             f"afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=2[m];"
+             f"[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=false[a]")
     return ["-i", str(audio), "-stream_loop", "-1", "-i", str(music),
             "-filter_complex", graph, "-map", "0:v", "-map", "[a]"]
 
