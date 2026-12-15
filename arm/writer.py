@@ -78,6 +78,15 @@ def _json(text: str) -> dict:
     return data
 
 
+def applied_rules(path: str = "brain/applied.md") -> list[str]:
+    """Improvements from the page monitor that Adham applied for the video bot."""
+    from pathlib import Path
+    p = Path(path)
+    if not p.exists():
+        return []
+    return [line for line in p.read_text(encoding="utf-8").splitlines() if "[bot vidéo]" in line][-12:]
+
+
 def _writer_messages(ep: Episode, problems: list[str], feedback: str) -> list[dict]:
     recap = (
         f"- Scène 1 (kind \"hook\") : commence par UNE phrase qui rappelle l'épisode précédent "
@@ -94,6 +103,10 @@ def _writer_messages(ep: Episode, problems: list[str], feedback: str) -> list[di
         "précise qui invite à répondre en commentaire.\n"
     )
     extra = ""
+    learned = applied_rules()
+    if learned:
+        extra += ("\n\nLeçons tirées des résultats du compte, validées par Adham (applique-les sauf si elles "
+                  "contredisent une règle ci-dessus) :\n" + "\n".join(learned))
     if feedback:
         extra += f"\n\nAdham a refusé une version précédente de cet épisode avec ce commentaire, tiens-en compte : {feedback}"
     if problems:

@@ -94,3 +94,24 @@ def test_dispatch_event_is_owner_comment():
 def test_notify_silent_without_config(monkeypatch):
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     telegram.notify("hi")  # no exception
+
+
+def test_monitor_apply_writes_brain(sent, tmp_path, monkeypatch):
+    monkeypatch.setattr(telegram, "BRAIN_PATH", tmp_path / "brain" / "applied.md")
+    r = telegram.Router(FakeGH(), "1")
+    text = "🎬 Pour le bot vidéo\n💡 Accroche avec un chiffre\n\n📊 Constat : 3 s de visionnage\n\n➡️ Action : Commencez par le chiffre."
+    r.handle({"callback_query": {"id": "q", "data": "mon:a:2026-12-15:1",
+                                 "message": {"chat": {"id": 1}, "message_id": 5, "text": text}}})
+    body = telegram.BRAIN_PATH.read_text()
+    assert "[bot vidéo] Accroche avec un chiffre : Commencez par le chiffre." in body
+    assert r.changed
+    r.handle({"callback_query": {"id": "q", "data": "mon:i:2026-12-15:2",
+                                 "message": {"chat": {"id": 1}, "message_id": 6, "text": "👤 Profil\n💡 Bio"}}})
+    assert "Bio" not in telegram.BRAIN_PATH.read_text()
+
+
+def test_writer_reads_applied_rules(tmp_path):
+    from arm.writer import applied_rules
+    f = tmp_path / "a.md"
+    f.write_text("# x\n- 2026-12-15 [bot vidéo] A : faire B\n- 2026-12-15 [profil] C : D\n")
+    assert applied_rules(str(f)) == ["- 2026-12-15 [bot vidéo] A : faire B"]

@@ -51,17 +51,23 @@ jobs:
           [ "$h" -ge 7 ] || { echo "night: chain stops until morning"; exit 0; }
           gh workflow run arm-telegram.yml --ref main -f seconds=530 -R "$GITHUB_REPOSITORY"
 
-      - name: Save the owner chat
-        if: env.TELEGRAM_BOT_TOKEN != ''
+      - name: Save the owner chat and applied improvements
+        if: always() && env.TELEGRAM_BOT_TOKEN != ''
         run: |
-          git status --porcelain state/arm_tg.json | grep -q . || exit 0
-          cp state/arm_tg.json "$RUNNER_TEMP/"
+          git status --porcelain state/arm_tg.json brain/ | grep -q . || exit 0
+          mkdir -p "$RUNNER_TEMP/keep/brain"
+          cp state/arm_tg.json "$RUNNER_TEMP/keep/" 2>/dev/null || true
+          cp brain/applied.md "$RUNNER_TEMP/keep/brain/" 2>/dev/null || true
           git config user.name "arm-video-bot[bot]"
           git config user.email "arm-video-bot[bot]@users.noreply.github.com"
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp "$RUNNER_TEMP/arm_tg.json" state/arm_tg.json
-            git add state/arm_tg.json && git commit -qm "chore: telegram owner" && git push -q origin HEAD:main && exit 0
+            mkdir -p state brain
+            cp "$RUNNER_TEMP/keep/arm_tg.json" state/ 2>/dev/null || true
+            cp "$RUNNER_TEMP/keep/brain/applied.md" brain/ 2>/dev/null || true
+            git add state/arm_tg.json brain/applied.md 2>/dev/null
+            git diff --cached --quiet && exit 0
+            git commit -qm "chore: telegram owner / applied improvements" && git push -q origin HEAD:main && exit 0
             sleep 5
           done
           exit 1

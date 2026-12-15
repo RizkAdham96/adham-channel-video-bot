@@ -28,6 +28,10 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 STATE_PATH = Path(os.environ.get("ARM_TG_STATE", "state/arm_tg.json"))
+BRAIN_PATH = Path(os.environ.get("ARM_BRAIN", "brain/applied.md"))
+BRAIN_HEADER = ("# Améliorations appliquées\n\nÉcrites par le moniteur de page (ai-marketing-team) et validées par "
+                "Adham sur Telegram. Le bot vidéo suit les lignes « [bot vidéo] » ; l'équipe les recopie dans "
+                "growth-os/memory/rules.md.\n\n")
 REFUSE_PROMPT = "Pourquoi refuser l'épisode"  # recognised when Adham replies to it
 HELP = ("Commandes :\n"
         "• boutons ✅ Publier / ❌ Refuser sous chaque vidéo\n"
@@ -133,6 +137,7 @@ class Router:
         self.gh = gh
         self.owner = owner
         self.claimed = False
+        self.changed = False
 
     def send(self, chat_id, text: str, **extra) -> None:
         try:
@@ -167,6 +172,32 @@ class Router:
             print(f"sendVideo by URL failed: {exc}")
             self.send(chat_id, f"⏳ En attente : {title}\n{item['html_url']}", reply_markup=markup)
 
+    def monitor_choice(self, chat_id, query: dict) -> None:
+        """Appliquer / Ignorer under a page-monitor improvement."""
+        _, choice, day, _n = (query["data"].split(":") + ["", "", ""])[:4]
+        message = query.get("message") or {}
+        text = message.get("text") or ""
+        action = text.split("Action :", 1)[-1].strip() if "Action :" in text else text.strip()
+        title = next((line[2:].strip() for line in text.splitlines() if line.startswith("💡")), "")
+        target = "bot vidéo" if text.startswith("🎬") else "profil" if text.startswith("👤") else "manuel"
+        try:
+            api("editMessageReplyMarkup", {"chat_id": chat_id, "message_id": message.get("message_id"),
+                                            "reply_markup": {"inline_keyboard": []}})
+        except Exception:  # noqa: BLE001
+            pass
+        if choice != "a":
+            self.send(chat_id, f"❌ Ignoré : {title}")
+            return
+        BRAIN_PATH.parent.mkdir(parents=True, exist_ok=True)
+        current = BRAIN_PATH.read_text(encoding="utf-8") if BRAIN_PATH.exists() else BRAIN_HEADER
+        line = f"- {day} [{target}] {title} : {' '.join(action.split())}"
+        if line not in current:
+            BRAIN_PATH.write_text(current.rstrip("\n") + "\n" + line + "\n", encoding="utf-8")
+            self.changed = True
+        follow = ("Le bot vidéo l'applique dès le prochain épisode." if target == "bot vidéo"
+                  else "C'est noté dans la mémoire de l'équipe. À vous de faire ce changement sur Instagram.")
+        self.send(chat_id, f"✅ Appliqué : {title}\n{follow}")
+
     def handle(self, update: dict) -> None:
         if "callback_query" in update:
             query = update["callback_query"]
@@ -176,6 +207,9 @@ class Router:
             except Exception:  # noqa: BLE001
                 pass
             if chat_id != self.owner:
+                return
+            if (query.get("data") or "").startswith("mon:"):
+                self.monitor_choice(chat_id, query)
                 return
             action, _, number = (query.get("data") or "").partition(":")
             if not number.isdigit():
@@ -268,7 +302,7 @@ def listen(seconds: int) -> bool:
             api("getUpdates", {"offset": offset, "timeout": 0})
         except Exception:  # noqa: BLE001
             pass
-    return router.claimed
+    return router.claimed or router.changed
 
 
 def main() -> int:
