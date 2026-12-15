@@ -1,11 +1,13 @@
 name: Adham Rizk Marketing — Telegram
 
 # Listens to Adham's Telegram bot and forwards Publier / Refuser to the
-# approval workflow. Each run long-polls for ~9 minutes and a new run starts
-# every 10, so replies are near-instant. Free on a public repository.
+# approval workflow. Each run long-polls for ~9 minutes, then starts the next
+# run itself between 07:00 and midnight Paris time (GitHub's own schedule is
+# too irregular for a chat). The schedule below only restarts the chain.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "7 6 * * *"
+    - cron: "37 */3 * * *"
   workflow_dispatch:
     inputs:
       seconds:
@@ -28,6 +30,7 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         if: env.TELEGRAM_BOT_TOKEN != ''
@@ -40,6 +43,13 @@ jobs:
       - name: Listen
         if: env.TELEGRAM_BOT_TOKEN != ''
         run: python -m arm.telegram --listen "${{ inputs.seconds || 530 }}"
+
+      - name: Keep listening
+        if: always() && env.TELEGRAM_BOT_TOKEN != ''
+        run: |
+          h=$(TZ=Europe/Paris date +%-H)
+          [ "$h" -ge 7 ] || { echo "night: chain stops until morning"; exit 0; }
+          gh workflow run arm-telegram.yml --ref main -f seconds=530 -R "$GITHUB_REPOSITORY"
 
       - name: Save the owner chat
         if: env.TELEGRAM_BOT_TOKEN != ''
