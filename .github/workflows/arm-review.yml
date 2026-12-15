@@ -60,14 +60,16 @@ jobs:
         if: always()
         run: |
           [ -f state/arm_log.json ] || exit 0
-          mkdir -p "$RUNNER_TEMP/arm_state" && cp state/arm_log.json state/arm_ig_token.* "$RUNNER_TEMP/arm_state/" 2>/dev/null || true
+          mkdir -p "$RUNNER_TEMP/arm_state" && cp state/arm_log.json state/arm_ig_token.* state/arm_mistakes.json "$RUNNER_TEMP/arm_state/" 2>/dev/null || true
+          mkdir -p "$RUNNER_TEMP/arm_brain" && cp brain/lessons.md brain/performance.* "$RUNNER_TEMP/arm_brain/" 2>/dev/null || true
           git fetch origin main
           git reset --hard origin/main
           mkdir -p state
           cp "$RUNNER_TEMP"/arm_state/* state/
+          mkdir -p brain && cp "$RUNNER_TEMP"/arm_brain/* brain/ 2>/dev/null || true
           git config user.name "arm-video-bot[bot]"
           git config user.email "arm-video-bot[bot]@users.noreply.github.com"
-          git add state/arm_log.json state/arm_ig_token.* 2>/dev/null || git add state/arm_log.json
+          for f in state/arm_log.json state/arm_ig_token.enc state/arm_ig_token.json state/arm_mistakes.json brain; do [ -e "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "chore: arm video approval state"
           git push origin HEAD:main

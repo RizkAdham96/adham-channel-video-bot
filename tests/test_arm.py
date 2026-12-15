@@ -377,3 +377,26 @@ def test_calc_scene_validation():
     bad = validate(script(["3 000 € de budget", "÷ 30 devis", "= 100 € par devis"],
                           "3 000 euros divisé par 30, égale 100."), ref)
     assert any("30 n'est pas" in p for p in bad)
+
+
+def test_learning_loop(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from arm import learning
+    from arm.state import ArmLog
+    monkeypatch.chdir(tmp_path)
+    assert learning.record_refusal("meta-ads-02", "trop lent, plus d'exemples restaurant")
+    assert not learning.record_refusal("meta-ads-02", "trop lent, plus d'exemples restaurant")
+    learning.record_mistakes(["scène 3 : le chiffre 40 n'est pas dans le contenu"])
+    learning.record_mistakes(["scène 5 : le chiffre 12 n'est pas dans le contenu"])
+    assert learning.frequent_mistakes() == ["le chiffre N n'est pas dans le contenu"]
+    log = ArmLog(tmp_path / "log.json")
+    for n, saves in enumerate([10, 2, 30], 1):
+        log.add(f"ep-{n}", "proposed", hook=f"Accroche {n}")
+        log.add(f"ep-{n}", "published", media_id=str(n))
+    later = datetime.now(timezone.utc) + timedelta(days=4)
+    metrics = {"1": {"views": 1000, "saved": 10}, "2": {"views": 1000, "saved": 2}, "3": {"views": 1000, "saved": 30}}
+    assert learning.update_performance(log, lambda mid: metrics[mid], now=later) == 3
+    best, worst = learning.performance_examples()
+    assert "Accroche 3" in best[0] and "Accroche 2" in worst[0]
+    ctx = learning.writer_context()
+    assert "plus d'exemples restaurant" in ctx and "Accroche 3" in ctx and "chiffre N" in ctx

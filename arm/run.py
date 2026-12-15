@@ -39,6 +39,17 @@ def housekeeping(state: ArmLog) -> None:
     from arm import telegram
     gh.notify = telegram.notify
     try:
+        from arm.igtoken import current_token
+        from arm.insights import REEL_METRICS, _get, media_insights
+        from arm.learning import update_performance
+        base = "https://graph.instagram.com/" + os.getenv("ARM_META_API_VERSION", "v26.0")
+        token = current_token()
+        measured = update_performance(state, lambda mid: media_insights(
+            mid, REEL_METRICS, lambda path, params: _get(base, path, params, token)))
+        log(f"episodes measured for learning: {measured}")
+    except Exception as exc:  # learning must not stop the day's episode
+        log(f"performance learning skipped: {exc}")
+    try:
         posted = publish_due_carousels(state, gh, publisher_from_env)
         if posted:
             log(f"carousels published: {', '.join(posted)}")
@@ -123,7 +134,8 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
         source_url="", duration=final, payload=payload, extra=freshness.markdown(), previews=previews,
     )
     issue = gh.call("POST", "/issues", {"title": f"🎬 À valider : {script.title}", "body": body, "labels": [LABEL_PENDING]})
-    state.add(script.topic_id, "proposed", issue=issue["number"], title=script.title)  # type: ignore[index]
+    state.add(script.topic_id, "proposed", issue=issue["number"], title=script.title,
+              hook=script.scenes[0].spoken if script.scenes else "")  # type: ignore[index]
     log(f"review issue opened: {issue['html_url']}")  # type: ignore[index]
     from arm import telegram
     telegram.send_episode(video, issue=issue["number"], title=script.title,  # type: ignore[index]

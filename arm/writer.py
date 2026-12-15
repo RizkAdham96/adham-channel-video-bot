@@ -103,6 +103,10 @@ def _writer_messages(ep: Episode, problems: list[str], feedback: str) -> list[di
         "précise qui invite à répondre en commentaire.\n"
     )
     extra = ""
+    from arm.learning import writer_context
+    memory = writer_context()
+    if memory:
+        extra += "\n\n" + memory
     learned = applied_rules()
     if learned:
         extra += ("\n\nLeçons tirées des résultats du compte, validées par Adham (applique-les sauf si elles "
@@ -287,6 +291,14 @@ def build_caption(ep: Episode, summary: str) -> str:
     return "\n".join(lines)
 
 
+def record_mistakes(problems: list[str]) -> None:
+    try:
+        from arm.learning import record_mistakes as _record
+        _record(problems)
+    except Exception:  # noqa: BLE001 - learning must never block an episode
+        pass
+
+
 def write_episode(ep: Episode, chat=groq_chat, attempts: int = 3, feedback: str = "") -> VideoScript:
     reference = ep.outline_text()
     problems: list[str] = []
@@ -299,10 +311,12 @@ def write_episode(ep: Episode, chat=groq_chat, attempts: int = 3, feedback: str 
             continue
         problems = validate(script, reference)
         if problems:
+            record_mistakes(problems)
             continue
         verdict = _json(chat(_checker_messages(ep, script), max_tokens=3000, reasoning="medium"))
         if verdict.get("ok") is True and not verdict.get("problemes"):
             script.caption = build_caption(ep, script.caption)
             return script
         problems = [str(p) for p in verdict.get("problemes") or ["la relecture a refusé le script"]]
+        record_mistakes(problems)
     raise ScriptRejected("script rejected after rewrites: " + "; ".join(problems))

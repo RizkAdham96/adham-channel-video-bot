@@ -241,6 +241,11 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory, upload
         for asset_id in payload.get("asset_ids", []):
             gh.delete_asset(int(asset_id))
         log.add(payload["topic_id"], "refused", issue=number, feedback=text)
+        try:
+            from arm.learning import record_refusal
+            record_refusal(payload["topic_id"], text)
+        except Exception:  # noqa: BLE001
+            pass
         gh.comment(number, "🗑️ Vidéo refusée et supprimée. Cet épisode sera refait au prochain passage"
                    + (" en tenant compte de votre commentaire." if text else "."))
         gh.close(number, LABEL_DROPPED)
