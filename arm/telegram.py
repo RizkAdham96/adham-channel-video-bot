@@ -154,6 +154,19 @@ class Router:
         self.send(chat_id, "⏳ Publication en cours… je vous renvoie le lien dans 1 à 3 minutes."
                   if word == "/publier" else "🗑️ C'est noté : l'épisode sera refait demain matin.")
 
+    def show(self, chat_id, item: dict) -> None:
+        """Send a pending episode as a playable video with its buttons."""
+        from arm.review import decode_payload
+        markup = {"inline_keyboard": review_buttons(item["number"])}
+        title = item["title"].replace("🎬 À valider : ", "")
+        try:
+            video_url = decode_payload(item.get("body") or "")["video_url"]
+            api("sendVideo", {"chat_id": chat_id, "video": video_url, "caption": f"⏳ En attente : {title}",
+                              "supports_streaming": True, "reply_markup": markup}, timeout=120)
+        except Exception as exc:  # noqa: BLE001
+            print(f"sendVideo by URL failed: {exc}")
+            self.send(chat_id, f"⏳ En attente : {title}\n{item['html_url']}", reply_markup=markup)
+
     def handle(self, update: dict) -> None:
         if "callback_query" in update:
             query = update["callback_query"]
@@ -215,8 +228,7 @@ class Router:
             if not items:
                 self.send(chat_id, "✅ Rien en attente. Le prochain épisode arrive demain matin.")
             for item in items:
-                self.send(chat_id, f"⏳ En attente : {item['title']}\n{item['html_url']}",
-                          reply_markup={"inline_keyboard": review_buttons(item["number"])})
+                self.show(chat_id, item)
         else:
             self.send(chat_id, HELP)
 
