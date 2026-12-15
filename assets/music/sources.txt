@@ -1,0 +1,9 @@
+# Background music for the Adham Rizk Marketing videos.
+# Source: Pixabay Music, Pixabay Content License (free for commercial use, no attribution required).
+# name|download url|track page
+groove|https://cdn.pixabay.com/download/audio/2026/07/06/audio_84855ba87c.mp3?filename=alex-morgan-corporate-lofi-groove-advertising-560068.mp3|https://pixabay.com/music/lofi-corporate-lofi-groove-advertising-560068/
+zephira|https://cdn.pixabay.com/download/audio/2026/08/23/audio_f2c12297bd.mp3?filename=zephiramusic-corporate-lofi-590516.mp3|https://pixabay.com/music/beats-corporate-lofi-590516/
+flute|https://cdn.pixabay.com/download/audio/2026/07/06/audio_8076e71a7b.mp3?filename=alex-morgan-corporate-lofi-flute-presentation-560069.mp3|https://pixabay.com/music/lofi-corporate-lofi-flute-presentation-560069/
+business|https://cdn.pixabay.com/download/audio/2026/07/07/audio_f023c782c2.mp3?filename=alex-morgan-corporate-lofi-cool-business-background-560039.mp3|https://pixabay.com/music/beats-corporate-lofi-cool-business-background-560039/
+explainer|https://cdn.pixabay.com/download/audio/2026/07/07/audio_c0cbe4063a.mp3?filename=alex-morgan-corporate-lofi-downtempo-explainer-video-560034.mp3|https://pixabay.com/music/corporate-corporate-lofi-downtempo-explainer-video-560034/
+velario|https://cdn.pixabay.com/download/audio/2026/08/06/audio_d30817b6a4.mp3?filename=velariomusic-lofi-background-581275.mp3|https://pixabay.com/music/lofi-lofi-background-581275/

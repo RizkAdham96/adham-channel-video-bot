@@ -1,0 +1,33 @@
+name: Adham Rizk Marketing — fetch music
+
+# Downloads the royalty-free tracks listed in assets/music/sources.txt once
+# and commits them, so the daily bot never depends on the music site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36"
+          grep -v '^#' assets/music/sources.txt | while IFS='|' read -r name url page; do
+            [ -n "$name" ] || continue
+            [ -f "assets/music/$name.mp3" ] && continue
+            curl -fsSL -A "$UA" -e "$page" -o "assets/music/$name.mp3" "$url" || { echo "FAILED $name"; rm -f "assets/music/$name.mp3"; continue; }
+            echo "$name: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/music/$name.mp3")s $(du -h "assets/music/$name.mp3" | cut -f1)"
+          done
+      - name: Commit
+        run: |
+          git config user.name "arm-video-bot[bot]"
+          git config user.email "arm-video-bot[bot]@users.noreply.github.com"
+          git add assets/music/*.mp3 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "chore: background music tracks"
+          git pull -q --rebase origin main && git push origin HEAD:main
