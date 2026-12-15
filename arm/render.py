@@ -52,10 +52,11 @@ def pick_music(key: str, music_dir: Path = MUSIC_DIR) -> Path | None:
     return tracks[zlib.crc32(key.encode()) % len(tracks)]
 
 
-def audio_args(audio: Path, music: Path | None, duration: float) -> list[str]:
-    """ffmpeg inputs + filters: the voice, and the music looped, low, faded and ducked under the voice."""
+def audio_args(audio: Path, music: Path | None, duration: float, voice: str | None = None) -> list[str]:
+    """ffmpeg inputs + filters: the voice, and the music looped, low and faded under it.
+    `voice` overrides the voice filter (e.g. "anull" for audio that is already final)."""
     import os
-    voice = f"loudnorm=I=-15:TP=-1.5,apad=pad_dur={END_HOLD_SECONDS}"
+    voice = voice or f"loudnorm=I=-15:TP=-1.5,apad=pad_dur={END_HOLD_SECONDS}"
     if music is None:
         return ["-i", str(audio), "-af", voice, "-map", "0:v", "-map", "1:a"]
     volume = float(os.getenv("ARM_MUSIC_VOLUME", "0.12"))

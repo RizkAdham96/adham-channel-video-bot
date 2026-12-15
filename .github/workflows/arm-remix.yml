@@ -1,0 +1,31 @@
+name: Adham Rizk Marketing — add music to a pending video
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Review issue number"
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: arm-state
+  cancel-in-progress: false
+
+jobs:
+  remix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Remix
+        run: python -m arm.remix "${{ inputs.issue }}"
