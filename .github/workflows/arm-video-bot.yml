@@ -36,6 +36,7 @@ jobs:
       ARM_VOICE_MODEL: ${{ vars.ARM_VOICE_MODEL || 'eleven_v4' }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v7
@@ -95,7 +96,7 @@ jobs:
         if: ${{ always() && env.DRY_RUN != 'true' }}
         run: |
           [ -f state/arm_log.json ] || exit 0
-          mkdir -p "$RUNNER_TEMP/arm_state" && cp state/arm_log.json state/arm_ig_token.* state/arm_mistakes.json "$RUNNER_TEMP/arm_state/" 2>/dev/null || true
+          mkdir -p "$RUNNER_TEMP/arm_state" && cp state/arm_log.json state/arm_ig_token.* state/arm_mistakes.json state/arm_linkedin.json "$RUNNER_TEMP/arm_state/" 2>/dev/null || true
           mkdir -p "$RUNNER_TEMP/arm_brain" && cp brain/lessons.md brain/performance.* "$RUNNER_TEMP/arm_brain/" 2>/dev/null || true
           git fetch origin main
           git reset --hard origin/main
@@ -104,7 +105,7 @@ jobs:
           mkdir -p brain && cp "$RUNNER_TEMP"/arm_brain/* brain/ 2>/dev/null || true
           git config user.name "arm-video-bot[bot]"
           git config user.email "arm-video-bot[bot]@users.noreply.github.com"
-          for f in state/arm_log.json state/arm_ig_token.enc state/arm_ig_token.json state/arm_mistakes.json brain; do [ -e "$f" ] && git add "$f"; done; true
+          for f in state/arm_log.json state/arm_ig_token.enc state/arm_ig_token.json state/arm_mistakes.json state/arm_linkedin.json brain; do [ -e "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "chore: arm video bot state"
           git push origin HEAD:main

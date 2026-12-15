@@ -39,6 +39,13 @@ def housekeeping(state: ArmLog) -> None:
     from arm import telegram
     gh.notify = telegram.notify
     try:
+        from arm import linkedin, telegram
+        reminder = linkedin.check_expiry()
+        if reminder:
+            telegram.notify(reminder)
+    except Exception as exc:  # noqa: BLE001
+        log(f"linkedin expiry check skipped: {exc}")
+    try:
         from arm.igtoken import current_token
         from arm.insights import REEL_METRICS, _get, media_insights
         from arm.learning import update_performance

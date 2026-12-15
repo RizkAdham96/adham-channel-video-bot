@@ -135,3 +135,24 @@ def expired_message() -> str:
     return ("🔑 LinkedIn : la connexion a expiré (elle dure 60 jours). Pour la renouveler : ouvrez "
             f"{TOKEN_TOOL} → cochez openid, profile, w_member_social → Request access token → copiez le jeton, "
             "puis remplacez le secret LINKEDIN_ACCESS_TOKEN sur GitHub (dépôt adham-channel-video-bot).")
+
+
+def check_expiry(now=None, path: Path = STATE, warn_after_days: int = 53) -> str:
+    """Remember when the current token was first seen; return a reminder 7 days before it expires."""
+    import hashlib
+    from datetime import date
+    if not configured():
+        return ""
+    today = now or date.today()
+    fingerprint = hashlib.sha256(token().encode()).hexdigest()[:16]
+    data = json.loads(path.read_text()) if path.exists() else {}
+    if data.get("fingerprint") != fingerprint:
+        data = {"fingerprint": fingerprint, "since": today.isoformat()}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data) + "\n")
+    age = (today - date.fromisoformat(data["since"])).days
+    if warn_after_days <= age < 60 and data.get("warned") != today.isoformat():
+        data["warned"] = today.isoformat()
+        path.write_text(json.dumps(data) + "\n")
+        return f"⏳ LinkedIn : la connexion expire dans {60 - age} jours. " + expired_message().split(" : ", 1)[1]
+    return ""
