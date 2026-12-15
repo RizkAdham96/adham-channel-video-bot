@@ -358,3 +358,22 @@ def test_youtube_metadata_and_publish_note(monkeypatch):
     assert "youtube.com/shorts/abc123" in note
     note = post_to_youtube({"video_url": "https://v.mp4"}, "T", uploader=lambda *a: (_ for _ in ()).throw(RuntimeError("quota")))
     assert "échoué" in note
+
+
+def test_calc_scene_validation():
+    from arm.writer import Scene, VideoScript, validate
+    ref = "Budget 3 000 € divisé par 25 devis = 120 € par devis."
+    def script(items, spoken):
+        scenes = [Scene("hook", "Accroche claire ici.", "Titre"),
+                  Scene("calc", spoken, "Le *coût* par devis", items=items),
+                  Scene("question", "Et vous, combien payez-vous ?", "Votre coût ?")]
+        return VideoScript("t", "T", scenes, "Légende simple.", "", "")
+    ok = validate(script(["3 000 € de budget", "÷ 25 devis", "= 120 € par devis"],
+                         "3 000 euros de budget, divisé par 25 devis, égale 120 euros par devis."), ref)
+    assert not [p for p in ok if "calcul" in p or "chiffre" in p]
+    bad = validate(script(["3 000 € de budget", "÷ 25 devis", "120 € par devis"],
+                          "3 000 euros divisé par 25."), ref)
+    assert any("« = »" in p for p in bad)
+    bad = validate(script(["3 000 € de budget", "÷ 30 devis", "= 100 € par devis"],
+                          "3 000 euros divisé par 30, égale 100."), ref)
+    assert any("30 n'est pas" in p for p in bad)

@@ -98,6 +98,16 @@ def slide_htmls(ep: Episode, script: VideoScript) -> list[str]:
             block = (f'<div class="card" style="margin-top:34px"><div style="font-weight:800;font-size:170px;color:var(--turquoise);'
                      f'line-height:1;letter-spacing:-5px">{html.escape(scene.value)}</div>'
                      f'<div style="font-weight:700;font-size:44px;margin-top:18px">{html.escape(scene.label)}</div></div>')
+        elif scene.kind == "calc" and scene.items:
+            rows = []
+            for line in scene.items:
+                op, rest = (line[0], line[1:].strip()) if line[:1] in "+−-×÷=" else ("", line)
+                res = op == "="
+                rows.append(f'<div style="display:flex;gap:22px;align-items:baseline;font-weight:800;'
+                            f'font-size:{88 if res else 64}px;padding:10px 0;{"border-top:5px solid var(--encre);margin-top:10px;padding-top:22px;" if res else ""}">'
+                            f'<span style="width:60px;text-align:center;color:var(--turquoise)">{html.escape(op)}</span>'
+                            f'<span style="{"color:var(--turquoise)" if res else ""}">{html.escape(_nb(rest))}</span></div>')
+            block = f'<div class="card" style="margin-top:34px">{"".join(rows)}</div>'
         elif scene.items:
             block = "".join(f'<div class="item"><div class="badge">{n}</div><div>{html.escape(it)}</div></div>'
                             for n, it in enumerate(scene.items, 1))

@@ -49,6 +49,15 @@
            font-weight: 800; font-size: 40px; display: flex; align-items: center; justify-content: center; }
   .badge svg { width: 40px; height: 40px; }
 
+  .calc .title { font-size: 60px; margin-bottom: 34px; }
+  .calc .card { padding: 44px 50px; }
+  .cl { display: flex; align-items: baseline; gap: 24px; font-weight: 800; font-size: 76px; line-height: 1.1;
+        letter-spacing: -1.5px; padding: 14px 0; opacity: 0; }
+  .cl .op { flex: 0 0 70px; color: var(--turquoise); text-align: center; }
+  .cl .txt small { font-size: 44px; font-weight: 700; color: var(--gris); letter-spacing: 0; }
+  .cl.res { border-top: 6px solid var(--encre); margin-top: 14px; padding-top: 28px; font-size: 104px; }
+  .cl.res .txt { color: var(--turquoise); }
+  .cl.on .txt { background: linear-gradient(transparent 62%, rgba(0,167,200,.22) 62%); }
   .qmark { width: 230px; height: 230px; border-radius: 50%; background: var(--turquoise); color: var(--blanc);
            font-weight: 800; font-size: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 56px; }
   .question .title { font-size: 80px; }
@@ -123,7 +132,7 @@ function titleHTML(title) {
 }
 
 function chipHTML(s) {
-  const text = s.chip || {tip: 'ASTUCE DE PRO', steps: 'MÉTHODE', list: "L'ESSENTIEL", example: 'EXEMPLE'}[s.kind] || '';
+  const text = s.chip || {calc: 'LE CALCUL', tip: 'ASTUCE DE PRO', steps: 'MÉTHODE', list: "L'ESSENTIEL", example: 'EXEMPLE'}[s.kind] || '';
   if (!text) return '';
   const icon = s.kind === 'tip' ? ICONS.bulb : s.kind === 'hook' ? ICONS.bolt : '';
   return `<div class="chip">${icon}${esc(text)}</div>`;
@@ -137,6 +146,17 @@ function build(scene, i) {
     inner = `${chipHTML(scene)}<div class="card"><div class="title">${titleHTML(scene.title)}</div>
              <div class="stat-value" data-value="${esc(scene.value)}">${esc(scene.value)}</div>
              <div class="stat-label">${esc(scene.label)}</div></div>`;
+  } else if (scene.kind === 'calc') {
+    const lines = (scene.items || []).map((line, n, all) => {
+      const m = String(line).trim().match(/^([+\-−×x÷\/=])\s*(.*)$/);
+      const op = m ? m[1].replace('x', '×').replace('/', '÷').replace('-', '−') : '';
+      const body = m ? m[2] : String(line).trim();
+      const num = body.match(/^([\d\s\u202f.,]+\s*(?:€|%|k€)?)(.*)$/);
+      const txt = num ? `${esc(num[1].trim())} <small>${esc(num[2].trim())}</small>` : esc(body);
+      const isRes = op === '=' || n === all.length - 1 && /^=/.test(line);
+      return `<div class="cl${isRes ? ' res' : ''}" data-digits="${esc(digitsOf(body))}"><span class="op">${esc(op)}</span><span class="txt">${txt}</span></div>`;
+    }).join('');
+    inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div><div class="card">${lines}</div>`;
   } else if (scene.kind === 'list' || scene.kind === 'steps') {
     const items = (scene.items || []).map((it, n) =>
       `<div class="item"><div class="badge">${scene.kind === 'steps' ? n + 1 : ICONS.check}</div><div>${esc(it)}</div></div>`).join('');
@@ -152,6 +172,36 @@ function build(scene, i) {
   el.innerHTML = inner;
   document.getElementById('stage').appendChild(el);
   return el;
+}
+
+function digitsOf(text) {
+  const m = String(text).match(/\d[\d\s\u202f]*(?:[.,]\d+)?/);
+  return m ? m[0].replace(/[\s\u202f]/g, '').replace(',', '.') : '';
+}
+
+// When does the voice say each number of a calculation? Look for it in the
+// scene's words (numbers like "5 000" arrive as two words) and reveal the line then.
+function calcTimes(scene, words, el) {
+  const lines = [...el.querySelectorAll('.cl')];
+  const ws = words.filter(w => w.start >= scene.start - 0.05 && w.start < scene.end);
+  const times = []; let from = 0;
+  lines.forEach((line, n) => {
+    const target = line.dataset.digits; let at = null;
+    for (let i = from; target && i < ws.length && at === null; i++) {
+      let acc = '';
+      for (let j = i; j < ws.length && j < i + 4; j++) {
+        const d = ws[j].text.replace(/[^\d,.]/g, '').replace(',', '.').replace(/\.$/, '');
+        if (!d) break;
+        acc += d;
+        if (acc === target || acc.replace(/\.0+$/, '') === target) { at = ws[i].start; from = j + 1; break; }
+      }
+    }
+    times.push(at);
+  });
+  const len = scene.end - scene.start;
+  return times.map((t, n) => t !== null ? t - scene.start - 0.1
+    : 0.5 + n * Math.max(0.6, (len - 1.5) / Math.max(lines.length, 1)))
+    .map((t, n, all) => n && t < all[n - 1] ? all[n - 1] + 0.4 : t);
 }
 
 function parseValue(v) {
@@ -177,7 +227,8 @@ window.setup = function (tl) {
   if (tl.series) document.querySelector('.brand span').textContent = tl.series;
   if (tl.layout && tl.layout !== 'none') { document.body.classList.add(tl.layout); window.Avatar.mount(document.getElementById('avatar')); }
   const els = tl.scenes.map(build);
-  STATE = {tl, els, chunks: chunkWords(tl.words), lastChunk: -1};
+  const calc = tl.scenes.map((s, i) => s.kind === 'calc' ? calcTimes(s, tl.words, els[i]) : null);
+  STATE = {tl, els, calc, chunks: chunkWords(tl.words), lastChunk: -1};
 };
 
 window.seek = function (t) {
@@ -206,6 +257,27 @@ window.seek = function (t) {
       const p = ease((local - at) / 0.35);
       it.style.opacity = p; it.style.transform = `translateX(${(1 - p) * 80}px)`;
     });
+    if (STATE.calc[i]) {
+      el.querySelectorAll('.cl').forEach((line, n) => {
+        const at = STATE.calc[i][n], p = ease((local - at) / 0.35);
+        line.style.opacity = p; line.style.transform = `translateX(${(1 - p) * 60}px)`;
+        const next = STATE.calc[i][n + 1];
+        line.classList.toggle('on', local >= at && (next === undefined || local < next));
+        const txt = line.querySelector('.txt');
+        if (line.classList.contains('res') && !txt.dataset.full) txt.dataset.full = txt.innerHTML;
+        if (line.classList.contains('res')) {
+          const num = txt.dataset.full.match(/^([\d\s\u202f.,]+)/);
+          const pv = num && parseValue(num[1].replace(/[\s\u202f]/g, ''));
+          if (pv) {
+            const q = ease((local - at) / 0.9);
+            let v = (pv.num * q).toFixed(pv.decimals);
+            if (pv.sep === ',') v = v.replace('.', ',');
+            v = v.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            txt.innerHTML = txt.dataset.full.replace(num[1].trim(), v);
+          }
+        }
+      });
+    }
     const sv = el.querySelector('.stat-value');
     if (sv) {
       const pv = parseValue(sv.dataset.value);

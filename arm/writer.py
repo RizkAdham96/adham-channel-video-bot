@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from arm.series import Episode
 from content.gem_script import ScriptRejected, groq_chat
 
-SCENE_KINDS = ("hook", "concept", "stat", "list", "steps", "tip", "example", "question")
+SCENE_KINDS = ("hook", "concept", "stat", "calc", "list", "steps", "tip", "example", "question")
 MIN_WORDS, MAX_WORDS = 140, 215  # about 60-90 seconds in Adham's voice
 MIN_SCENES, MAX_SCENES = 5, 8
 FORBIDDEN = re.compile(
@@ -114,6 +114,13 @@ def _writer_messages(ep: Episode, problems: list[str], feedback: str) -> list[di
             "- Ensuite, enseigne les points clés dans l'ordre logique, avec leurs chiffres et leurs exemples. "
             "Utilise \"concept\" pour expliquer, \"stat\" pour un chiffre fort, \"steps\" ou \"list\" pour une méthode, "
             "\"example\" pour l'exemple restaurant ou rénovation, \"tip\" pour l'astuce de pro.\n"
+            "- CALCULS : dès que le contenu contient un calcul (division, multiplication, marge, coût par client, "
+            "ROAS…), montre-le avec une scène \"calc\" au lieu d'un simple chiffre : le spectateur voit le calcul "
+            "se construire pendant que vous le dites. items = les lignes du calcul dans l'ordre où vous les dites, "
+            "2 à 4 lignes, chacune = un opérateur (sauf la première) + un nombre + 2 à 4 mots, et la dernière "
+            "commence par « = ». Exemple : [\"3 000 € de budget\", \"÷ 25 devis\", \"= 120 € par devis\"]. "
+            "Dans spoken, dites chaque nombre dans le même ordre (« 3 000 euros de budget, divisé par 25 devis, "
+            "égale 120 euros par devis »).\n"
             f"{teaser}"
             "- N'ajoute AUCUN fait, chiffre, outil ou affirmation absent du contenu ci-dessus. Tu peux "
             "reformuler, raccourcir et choisir les points les plus forts, jamais inventer ni généraliser.\n"
@@ -191,11 +198,19 @@ def _parse_script(data: dict, ep: Episode) -> VideoScript:
         scenes[0].chip = ep.label.upper()
         for scene in scenes[1:]:
             scene.chip = ep.chip if scene.kind in {"concept", "steps", "list"} else ""
+            if scene.kind == "calc":  # symbols stay on screen; the voice says them in words
+                scene.items = [re.sub(r"^\s*[*xX]\s", "× ", re.sub(r"^\s*/\s", "÷ ", it)) for it in scene.items]
     return VideoScript(
         topic_id=ep.topic_id, title=f"{ep.series_name} — {ep.label} : {ep.title}", scenes=scenes,
         caption=str(data.get("caption", "")).strip(), source_name=ep.series_name, source_url="",
         series_name=ep.series_name, episode_label=ep.label,
     )
+
+
+def _digits(text: str) -> set[str]:
+    """Numbers in a text, with "5 000" and "5000" or "2,5" and "2.5" treated alike."""
+    joined = re.sub(r"(?<=\d)[\s\u202f\u00a0](?=\d{3}\b)", "", text)
+    return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", joined)}
 
 
 def validate(script: VideoScript, reference: str) -> list[str]:
@@ -220,6 +235,18 @@ def validate(script: VideoScript, reference: str) -> list[str]:
             problems.append(f"scène {i} : il faut 2 à 4 items")
         if any(len(item.split()) > 8 for item in scene.items):
             problems.append(f"scène {i} : un item est trop long")
+        if scene.kind == "calc":
+            if not 2 <= len(scene.items) <= 4:
+                problems.append(f"scène {i} : un calcul a 2 à 4 lignes")
+            elif not scene.items[-1].lstrip().startswith("="):
+                problems.append(f"scène {i} : la dernière ligne du calcul commence par « = »")
+            spoken_digits = _digits(scene.spoken)
+            for line in scene.items:
+                for d in _digits(line):
+                    if d not in _digits(reference):
+                        problems.append(f"scène {i} : le chiffre {d} n'est pas dans le contenu de l'épisode")
+                    elif d not in spoken_digits:
+                        problems.append(f"scène {i} : dites le chiffre {d} à voix haute dans spoken")
         if scene.kind == "stat":
             digits = re.findall(r"\d+(?:[.,]\d+)?", scene.value)
             if not digits:
