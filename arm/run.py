@@ -15,7 +15,7 @@ from pathlib import Path
 from arm.cards import carousel_caption, render_carousel, render_cover
 from arm.freshness import check_episode
 from arm.igtoken import refresh_if_due
-from arm.render import build_timeline, render_video, save_timeline
+from arm.render import build_timeline, pick_music, render_video, save_timeline
 from arm.review import LABEL_PENDING, GitHub, issue_body, publish_due_carousels, publisher_from_env, scheduled_asset_ids
 from arm.series import next_episode
 from arm.state import ArmLog
@@ -78,7 +78,9 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
 
     timeline = build_timeline(script, spans, words, duration)
     save_timeline(timeline, output_dir / "timeline.json")
-    video = render_video(timeline, voice, output_dir / f"arm-{script.topic_id}.mp4")
+    music = pick_music(script.topic_id)
+    log(f"music: {music.name if music else 'none'}")
+    video = render_video(timeline, voice, output_dir / f"arm-{script.topic_id}.mp4", music=music)
     thumb = render_video(timeline, voice, output_dir / f"arm-{script.topic_id}.jpg", only_frame=min(2.5, spans[0][1] - 0.2))
     final = probe_duration(video)
     log(f"rendered {video} ({final:.1f}s)")

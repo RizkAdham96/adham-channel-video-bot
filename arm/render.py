@@ -37,7 +37,39 @@ def build_timeline(script: VideoScript, spans: list[tuple[float, float]], words:
     }
 
 
-def render_video(timeline: dict, audio: Path, output: Path, *, fps: int = FPS, only_frame: float | None = None) -> Path:
+MUSIC_DIR = Path(__file__).resolve().parent.parent / "assets" / "music"
+
+
+def pick_music(key: str, music_dir: Path = MUSIC_DIR) -> Path | None:
+    """Same episode -> same track; consecutive episodes rotate through the library."""
+    import os
+    import zlib
+    if os.getenv("ARM_MUSIC", "on").lower() in {"off", "0", "false", "no"}:
+        return None
+    tracks = sorted(music_dir.glob("*.mp3"))
+    if not tracks:
+        return None
+    return tracks[zlib.crc32(key.encode()) % len(tracks)]
+
+
+def audio_args(audio: Path, music: Path | None, duration: float) -> list[str]:
+    """ffmpeg inputs + filters: the voice, and the music looped, low, faded and ducked under the voice."""
+    import os
+    voice = f"loudnorm=I=-15:TP=-1.5,apad=pad_dur={END_HOLD_SECONDS}"
+    if music is None:
+        return ["-i", str(audio), "-af", voice, "-map", "0:v", "-map", "1:a"]
+    volume = float(os.getenv("ARM_MUSIC_VOLUME", "0.16"))
+    fade_out = max(0.0, duration - 2.0)
+    graph = (f"[1:a]{voice},asplit=2[v][key];"
+             f"[2:a]aresample=48000,volume={volume},afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=2[m0];"
+             f"[m0][key]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350[m];"
+             f"[v][m]amix=inputs=2:duration=first:normalize=0[a]")
+    return ["-i", str(audio), "-stream_loop", "-1", "-i", str(music),
+            "-filter_complex", graph, "-map", "0:v", "-map", "[a]"]
+
+
+def render_video(timeline: dict, audio: Path, output: Path, *, fps: int = FPS, only_frame: float | None = None,
+                 music: Path | None = None) -> Path:
     from playwright.sync_api import sync_playwright
 
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -71,8 +103,7 @@ def render_video(timeline: dict, audio: Path, output: Path, *, fps: int = FPS, o
         browser.close()
 
     subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(audio),
-         "-af", f"loudnorm=I=-15:TP=-1.5,apad=pad_dur={END_HOLD_SECONDS}",
+        ["ffmpeg", "-y", "-v", "error", "-i", str(silent), *audio_args(audio, music, timeline["duration"]),
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
          "-movflags", "+faststart", str(output)],
         check=True,
