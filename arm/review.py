@@ -222,6 +222,23 @@ def post_to_youtube(payload: dict, caption: str, uploader=None) -> str:
         return f"\n\n⚠️ YouTube Shorts a échoué : `{str(exc)[:200]}`"
 
 
+def post_to_linkedin(payload: dict, caption: str, poster=None) -> str:
+    """Post the approved video on Adham's LinkedIn profile. Returns a line for the comment."""
+    from arm import linkedin
+    if poster is None and not linkedin.configured():
+        return ""
+    try:
+        from arm import youtube
+        video = youtube.download(payload["video_url"])
+        title = payload.get("yt_title") or caption.splitlines()[0]
+        links = (poster or linkedin.publish)(video, caption, title)
+        return "".join(f"\n\n💼 LinkedIn : {link or 'publié'}" for link in links)
+    except linkedin.ExpiredToken:
+        return "\n\n⚠️ " + linkedin.expired_message()
+    except Exception as exc:  # LinkedIn must never block the Instagram post
+        return f"\n\n⚠️ LinkedIn a échoué : `{str(exc)[:200]}`"
+
+
 def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory, uploader=None) -> str:
     issue = event.get("issue") or {}
     comment = event.get("comment") or {}
@@ -263,6 +280,7 @@ def handle_event(event: dict, gh: GitHub, log: ArmLog, publisher_factory, upload
     except Exception:
         pass
     youtube_note = post_to_youtube(payload, caption, uploader)
+    youtube_note += post_to_linkedin(payload, caption)
     for asset_id in payload.get("asset_ids", []):
         gh.delete_asset(int(asset_id))
     log.add(payload["topic_id"], "published", issue=number, media_id=media_id, permalink=permalink)

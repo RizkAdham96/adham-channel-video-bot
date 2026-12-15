@@ -16,6 +16,7 @@ jobs:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ARM_INSTAGRAM_ACCESS_TOKEN: ${{ secrets.ARM_INSTAGRAM_ACCESS_TOKEN }}
+      LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -48,3 +49,8 @@ jobs:
             -d refresh_token="$YT_REFRESH_TOKEN" -d grant_type=refresh_token | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("access_token") or "ERR:"+d.get("error","")+" "+d.get("error_description",""))')
           case "$tok" in ERR:*) echo "YOUTUBE: token refresh failed -> $tok"; exit 0;; esac
           echo "YOUTUBE: token ok, scope $(curl -s "https://oauth2.googleapis.com/tokeninfo?access_token=$tok" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("scope"))')"
+      - name: LinkedIn
+        run: |
+          curl -s -o /tmp/li.json -w "%{http_code}" -H "Authorization: Bearer $LINKEDIN_ACCESS_TOKEN" https://api.linkedin.com/v2/userinfo > /tmp/code
+          echo "LINKEDIN: $(cat /tmp/code) $(python3 -c 'import json;d=json.load(open("/tmp/li.json"));print(d.get("name") or d)')"
+          curl -s -o /dev/null -w "LINKEDIN_VERSION: %{http_code}\n" -H "Authorization: Bearer $LINKEDIN_ACCESS_TOKEN" -H "LinkedIn-Version: 202611" -H "X-Restli-Protocol-Version: 2.0.0" "https://api.linkedin.com/rest/posts?q=author&author=urn%3Ali%3Aperson%3Ax&count=1"

@@ -400,3 +400,13 @@ def test_learning_loop(tmp_path, monkeypatch):
     assert "Accroche 3" in best[0] and "Accroche 2" in worst[0]
     ctx = learning.writer_context()
     assert "plus d'exemples restaurant" in ctx and "Accroche 3" in ctx and "chiffre N" in ctx
+
+
+def test_linkedin_caption_and_escape():
+    from arm.linkedin import caption_for_linkedin, escape
+    cap = "📚 Meta Ads — Épisode 1\nVotre coût (max) : 30 €\n\n#metaads #pme #marketing #restaurant"
+    out = caption_for_linkedin(cap)
+    assert out.endswith("#PME #MarketingDigital #metaads")
+    assert "#restaurant" not in out
+    esc = escape("Coût (max) #PME")
+    assert "\\(max\\)" in esc and "{hashtag|\\#|PME}" in esc

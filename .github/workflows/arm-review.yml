@@ -39,6 +39,8 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+      LINKEDIN_ORG_ID: ${{ vars.LINKEDIN_ORG_ID }}
       ARM_ISSUE: ${{ inputs.issue }}
       ARM_COMMAND: ${{ inputs.command }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
