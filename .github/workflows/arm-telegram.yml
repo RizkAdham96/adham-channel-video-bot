@@ -1,0 +1,53 @@
+name: Adham Rizk Marketing — Telegram
+
+# Listens to Adham's Telegram bot and forwards Publier / Refuser to the
+# approval workflow. Each run long-polls for ~9 minutes and a new run starts
+# every 10, so replies are near-instant. Free on a public repository.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: arm-telegram
+  cancel-in-progress: false
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.TELEGRAM_BOT_TOKEN != ''
+
+      - uses: actions/setup-python@v7
+        if: env.TELEGRAM_BOT_TOKEN != ''
+        with:
+          python-version: "3.12"
+
+      - name: Listen
+        if: env.TELEGRAM_BOT_TOKEN != ''
+        run: python -m arm.telegram --listen 530
+
+      - name: Save the owner chat
+        if: env.TELEGRAM_BOT_TOKEN != ''
+        run: |
+          git status --porcelain state/arm_tg.json | grep -q . || exit 0
+          cp state/arm_tg.json "$RUNNER_TEMP/"
+          git config user.name "arm-video-bot[bot]"
+          git config user.email "arm-video-bot[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/arm_tg.json" state/arm_tg.json
+            git add state/arm_tg.json && git commit -qm "chore: telegram owner" && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

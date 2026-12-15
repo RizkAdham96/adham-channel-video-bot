@@ -107,6 +107,8 @@ class GitHub:
             self.call("POST", "/labels", {"name": name, "color": color})
 
     def comment(self, number: int, text: str) -> None:
+        if getattr(self, "notify", None):
+            self.notify(text)
         self.call("POST", f"/issues/{number}/comments", {"body": text})
 
     def close(self, number: int, label: str) -> None:
@@ -344,9 +346,21 @@ def publisher_from_env():
     )
 
 
+def dispatch_event(gh: GitHub, issue_number: int, command: str) -> dict:
+    """Build an issue_comment-like event for a command sent from Telegram."""
+    issue = gh.call("GET", f"/issues/{issue_number}")
+    owner = gh.repository.split("/")[0]
+    return {"issue": issue, "comment": {"user": {"login": owner}, "body": command}}
+
+
 def main() -> int:
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    from arm import telegram
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
+    gh.notify = telegram.notify
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        event = dispatch_event(gh, int(os.environ["ARM_ISSUE"]), os.environ.get("ARM_COMMAND", ""))
+    else:
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
 
     def factory():
         return publisher_from_env()

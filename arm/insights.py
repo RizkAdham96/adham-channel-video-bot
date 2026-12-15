@@ -139,6 +139,8 @@ def run(state_path: Path = Path("state/arm_log.json"), now: datetime | None = No
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
     issue = gh.call("POST", "/issues", {"title": f"📊 Rapport de la semaine — {now:%d/%m/%Y}", "body": body})
     print(f"report: {issue['html_url']}", file=sys.stderr)  # type: ignore[index]
+    from arm import telegram
+    telegram.notify(f"📊 Rapport de la semaine\n\n{body[:3300]}\n\n{issue['html_url']}")  # type: ignore[index]
     return 0
 
 

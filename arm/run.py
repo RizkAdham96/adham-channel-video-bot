@@ -36,6 +36,8 @@ def housekeeping(state: ArmLog) -> None:
     if not os.getenv("GITHUB_TOKEN") or not os.getenv("ARM_INSTAGRAM_ACCESS_TOKEN"):
         return
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
+    from arm import telegram
+    gh.notify = telegram.notify
     try:
         posted = publish_due_carousels(state, gh, publisher_from_env)
         if posted:
@@ -121,6 +123,9 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
     issue = gh.call("POST", "/issues", {"title": f"🎬 À valider : {script.title}", "body": body, "labels": [LABEL_PENDING]})
     state.add(script.topic_id, "proposed", issue=issue["number"], title=script.title)  # type: ignore[index]
     log(f"review issue opened: {issue['html_url']}")  # type: ignore[index]
+    from arm import telegram
+    telegram.send_episode(video, issue=issue["number"], title=script.title,  # type: ignore[index]
+                          caption=script.caption, issue_url=issue["html_url"])  # type: ignore[index]
     return 0
 
 

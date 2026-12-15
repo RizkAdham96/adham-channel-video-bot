@@ -3,6 +3,15 @@ name: Adham Rizk Marketing — approve video
 on:
   issue_comment:
     types: [created]
+  # Commands sent from Telegram (arm/telegram.py) arrive this way.
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Review issue number"
+        required: true
+      command:
+        description: "/publier or /refuser (+ text)"
+        required: true
 
 permissions:
   contents: write
@@ -16,9 +25,10 @@ jobs:
   approve:
     # Only pending videos, only comments that start with a command, only the owner.
     if: >-
+      github.event_name == 'workflow_dispatch' || (
       contains(github.event.issue.labels.*.name, 'arm-a-valider') &&
       startsWith(github.event.comment.body, '/') &&
-      github.event.comment.user.login == github.repository_owner
+      github.event.comment.user.login == github.repository_owner)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -28,6 +38,9 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      ARM_ISSUE: ${{ inputs.issue }}
+      ARM_COMMAND: ${{ inputs.command }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
       ARM_META_API_VERSION: ${{ vars.ARM_META_API_VERSION || 'v26.0' }}
     steps:

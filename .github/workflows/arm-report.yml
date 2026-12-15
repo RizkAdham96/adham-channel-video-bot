@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 10
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       ARM_INSTAGRAM_ACCESS_TOKEN: ${{ secrets.ARM_INSTAGRAM_ACCESS_TOKEN }}
       ARM_META_API_VERSION: ${{ vars.ARM_META_API_VERSION || 'v26.0' }}
     steps:

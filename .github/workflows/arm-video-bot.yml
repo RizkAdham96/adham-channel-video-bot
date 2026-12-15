@@ -35,6 +35,7 @@ jobs:
       ARM_VOICE_ID: ${{ vars.ARM_VOICE_ID || 'YwdEeBHMGyB3VmersTge' }}
       ARM_VOICE_MODEL: ${{ vars.ARM_VOICE_MODEL || 'eleven_v4' }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v7
