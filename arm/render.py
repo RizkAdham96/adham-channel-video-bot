@@ -58,7 +58,7 @@ def audio_args(audio: Path, music: Path | None, duration: float) -> list[str]:
     voice = f"loudnorm=I=-15:TP=-1.5,apad=pad_dur={END_HOLD_SECONDS}"
     if music is None:
         return ["-i", str(audio), "-af", voice, "-map", "0:v", "-map", "1:a"]
-    volume = float(os.getenv("ARM_MUSIC_VOLUME", "0.16"))
+    volume = float(os.getenv("ARM_MUSIC_VOLUME", "0.10"))
     fade_out = max(0.0, duration - 2.0)
     graph = (f"[1:a]{voice},asplit=2[v][key];"
              f"[2:a]aresample=48000,volume={volume},afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=2[m0];"
