@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      seconds:
+        description: "How long to listen"
+        default: "530"
 
 permissions:
   contents: write
@@ -35,7 +39,7 @@ jobs:
 
       - name: Listen
         if: env.TELEGRAM_BOT_TOKEN != ''
-        run: python -m arm.telegram --listen 530
+        run: python -m arm.telegram --listen "${{ inputs.seconds || 530 }}"
 
       - name: Save the owner chat
         if: env.TELEGRAM_BOT_TOKEN != ''
