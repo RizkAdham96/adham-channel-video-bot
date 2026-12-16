@@ -167,8 +167,10 @@ def _checker_messages(ep: Episode, script: VideoScript) -> list[dict]:
     return [
         {"role": "system", "content": "Tu es un relecteur exigeant. Réponds uniquement en JSON."},
         {"role": "user", "content": (
-            f"Contenu de référence de l'épisode :\n{ep.outline_text()}\n\n"
-            f"Script de la vidéo :\n" + "\n".join(lines) + f"\n\nLégende : {script.caption}\n\n"
+            f"Contenu de référence de l'épisode :\n{ep.outline_text()}\n"
+            + (f"Titre de l'épisode précédent (son rappel est autorisé tel quel) : « {ep.previous_title} »\n" if ep.previous_title else "")
+            + (f"Titre de l'épisode suivant (son annonce est autorisée) : « {ep.next_title} »\n" if ep.next_title else "")
+            + f"\nScript de la vidéo :\n" + "\n".join(lines) + f"\n\nLégende : {script.caption}\n\n"
             "Vérifie trois choses :\n"
             "1. Chaque fait, chiffre, outil et affirmation du script vient du contenu de référence, sans "
             "déformation ni généralisation. Le rappel de l'épisode précédent, l'annonce du suivant et la "
