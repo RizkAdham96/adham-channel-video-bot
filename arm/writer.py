@@ -176,6 +176,9 @@ def _checker_messages(ep: Episode, script: VideoScript) -> list[dict]:
             "2. Les calculs et chiffres sont exacts et cohérents avec le contenu.\n"
             "3. Le script reste concret et utile : signale toute phrase creuse ou générique "
             "(« le marketing est important », « soyez créatif »).\n"
+            "N'est PAS un problème : un point du contenu de référence qui n'est pas mentionné. Une vidéo de "
+            "60 secondes ne peut pas tout couvrir ; ne signale que ce qui est faux, déformé, inventé, mal "
+            "calculé ou creux.\n"
             'Réponds : {"ok": true|false, "problemes": ["<problème précis>", ...]}'
         )},
     ]

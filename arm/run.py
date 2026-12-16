@@ -82,6 +82,12 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
     except ScriptRejected as exc:
         log(f"script rejected: {exc}")
         log("Nothing proposed this time; the same episode will be tried again next run.")
+        try:
+            from arm import telegram
+            telegram.notify(f"⚠️ Pas de vidéo aujourd'hui : le relecteur a refusé le script de « {episode.title} » "
+                            f"après 3 essais.\nRaison : {str(exc)[:400]}\nLe même épisode sera retenté au prochain passage.")
+        except Exception:  # noqa: BLE001
+            pass
         return 0
 
     output_dir.mkdir(parents=True, exist_ok=True)
