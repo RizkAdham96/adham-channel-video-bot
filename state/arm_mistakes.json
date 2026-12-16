@@ -1,9 +1,10 @@
 {
- "chiffre faux": 6,
+ "chiffre faux": 7,
+ "le texte parlé fait N mots, il en faut N à N": 3,
  "Scène N introduit le concept de « coût client maximum » (« Avant de dépenser N € ») qui n’est pas présent dans le contenu de référence et constitue une affirmat": 1,
- "le texte parlé fait N mots, il en faut N à N": 1,
  "Le script omet de mentionner la nécessité de tester chaque événement avec l’outil de test du Gestionnaire d’événements avant de lancer les campagnes, comme indi": 1,
  "La phrase d’introduction « … » n’est pas présente dans le contenu de référence et constitue une affirmation non‑documentée.": 1,
  "le chiffre N n'est pas dans le contenu de l'épisode": 1,
- "La phrase d'introduction « … » n'est pas tirée du contenu de référence et constitue une affirmation non supportée.": 1
+ "La phrase d'introduction « … » n'est pas tirée du contenu de référence et constitue une affirmation non supportée.": 1,
+ "il faut N à N items": 1
 }

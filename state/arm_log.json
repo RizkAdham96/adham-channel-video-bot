@@ -63,5 +63,13 @@
     "issue": 35,
     "media_id": "17960576238277561",
     "permalink": "https://www.instagram.com/reel/Dg9yJOPOYwV/"
+  },
+  {
+    "topic_id": "meta-ads-02",
+    "status": "proposed",
+    "at": "2026-12-16T08:54:31+00:00",
+    "issue": 36,
+    "title": "Meta Ads de A à Z — Épisode 2/10 : Les fondations : compte, Pixel et API Conversions",
+    "hook": "Avant de dépenser 1 € : votre coût client maximum. Dans cet épisode, nous installons les bases indispensables : compte publicitaire, Pixel et API Conversions."
   }
 ]
