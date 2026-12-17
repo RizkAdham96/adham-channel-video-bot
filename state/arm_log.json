@@ -71,5 +71,39 @@
     "issue": 36,
     "title": "Meta Ads de A à Z — Épisode 2/10 : Les fondations : compte, Pixel et API Conversions",
     "hook": "Avant de dépenser 1 € : votre coût client maximum. Dans cet épisode, nous installons les bases indispensables : compte publicitaire, Pixel et API Conversions."
+  },
+  {
+    "topic_id": "meta-ads-02",
+    "status": "published",
+    "at": "2026-12-17T15:08:43+00:00",
+    "issue": 36,
+    "media_id": "18437912446149963",
+    "permalink": "https://www.instagram.com/reel/DhDdqmfpht8/"
+  },
+  {
+    "topic_id": "meta-ads-02#carousel",
+    "status": "carousel_scheduled",
+    "at": "2026-12-17T15:08:43+00:00",
+    "issue": 36,
+    "due_at": "2026-12-19T15:08:43+00:00",
+    "urls": [
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-02-01-1797411263.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-02-02-1797411264.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-02-03-1797411265.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-02-04-1797411266.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-02-05-1797411267.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-02-06-1797411268.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-02-07-1797411270.jpg"
+    ],
+    "asset_ids": [
+      889555082,
+      889555173,
+      889555233,
+      889555319,
+      889555401,
+      889555477,
+      889555557
+    ],
+    "caption": "📚 (carrousel) Meta Ads de A à Z — Épisode 2/10\nLes fondations : compte, Pixel et API Conversions\n\nVous apprenez à protéger votre compte publicitaire, à combiner Pixel et API Conversions pour ne perdre aucune conversion, à choisir des événements réellement rentables et à les tester avant de lancer vos campagnes. Ces bases évitent les mauvaises surprises et maximisent le suivi de vos résultats.\n\n➡️ Prochain épisode : Choisir le bon objectif de campagne\n\n🎬 La version vidéo de cet épisode est sur le profil.\n\n#MetaAds #FacebookAds #InstagramAds #PublicitéFacebook #MarketingPME #AdhamRizkMarketing"
   }
 ]
