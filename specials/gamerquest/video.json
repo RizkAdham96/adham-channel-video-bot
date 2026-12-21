@@ -76,5 +76,11 @@
    "title": "Quelle tâche *automatiseriez-vous* ?",
    "spoken": "GamerQuest est aujourd'hui terminé, mais ce projet m'a appris à construire des automatisations qui tiennent la route. Et vous, quelle tâche de votre marketing aimeriez-vous automatiser ?"
   }
- ]
+ ],
+ "outro": {
+  "chip": "VOTRE PROJET",
+  "title": "Un projet comme celui-ci ? *Contactez-moi*",
+  "label": "adhamrizk.com · @adhamrizkmarketing",
+  "spoken": "Si vous aimeriez construire quelque chose comme ça, contactez-moi."
+ }
 }

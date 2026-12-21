@@ -165,6 +165,8 @@ function build(scene, i) {
     const items = (scene.items || []).map((it, n) =>
       `<div class="item"><div class="badge">${scene.kind === 'steps' ? n + 1 : ICONS.check}</div><div>${esc(it)}</div></div>`).join('');
     inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div>${items}`;
+  } else if (scene.kind === 'contact') {
+    inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div><div class="comment">${esc(scene.label)}</div>`;
   } else if (scene.kind === 'shot') {
     inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div><div class="shot-img"><img src="${scene.value}"></div>`;
   } else if (scene.kind === 'example') {
@@ -239,7 +241,7 @@ window.setup = function (tl) {
 
 window.seek = function (t) {
   const {tl, els, chunks} = STATE;
-  document.querySelector('#progress i').style.width = `${clamp(t / tl.duration) * 100}%`;
+  document.querySelector('#progress i').style.width = `${clamp(((tl.pstart || 0) + t) / (tl.ptotal || tl.duration)) * 100}%`;
   document.getElementById('blob1').style.transform = `translate(${Math.sin(t * 0.4) * 30}px, ${Math.cos(t * 0.3) * 40}px)`;
   document.getElementById('blob2').style.transform = `translate(${Math.cos(t * 0.35) * 30}px, ${Math.sin(t * 0.45) * 30}px)`;
 

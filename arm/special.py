@@ -59,10 +59,63 @@ def trim(source_url: str, cut: float, output: Path) -> Path:
     return output
 
 
+def _ff(*args: str) -> None:
+    import subprocess
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *args], check=True)
+
+
+def with_outro(source_url: str, cut: float, outro: dict, output_dir: Path, topic_id: str, series: str) -> Path:
+    """First `cut` seconds of a rendered video + a new short closing scene in the same style.
+    Only the closing sentence is voiced (a few dozen characters), and the music
+    carries on from where the first part stopped."""
+    import urllib.request
+    from arm.render import MUSIC_DIR
+    src = output_dir / "source.mp4"
+    urllib.request.urlretrieve(source_url, src)
+    head = output_dir / "head.mp4"
+    _ff("-i", str(src), "-t", f"{cut}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(head))
+    total_before = probe_duration(src)
+    scene = Scene(kind="contact", spoken=speakable(outro["spoken"]), title=outro["title"],
+                  label=outro.get("label", ""), chip=outro.get("chip", ""))
+    script = VideoScript(topic_id=topic_id, title="outro", scenes=[scene], caption="", source_name=series,
+                         source_url="", series_name=series)
+    parts = synthesize_scenes([scene.spoken], output_dir / "outro-voice")
+    voice = output_dir / "outro-voice.wav"
+    spans, words = join_scenes(parts, voice)
+    timeline = build_timeline(script, spans, words, probe_duration(voice))
+    timeline["pstart"], timeline["ptotal"] = cut, cut + timeline["duration"]
+    del total_before
+    plain = render_video(timeline, voice, output_dir / "outro-plain.mp4", music=None)
+    tail = output_dir / "outro.mp4"
+    music = pick_music(topic_id)
+    if music is not None:
+        import os
+        length = probe_duration(music)
+        offset = cut % length if length else 0
+        volume = float(os.getenv("ARM_MUSIC_VOLUME", "0.12"))
+        dur = probe_duration(plain)
+        graph = (f"[1:a]aresample=48000,highpass=f=60,equalizer=f=1000:t=q:w=0.6:g=-9,equalizer=f=3000:t=q:w=1:g=-6,"
+                 f"volume={volume},afade=t=out:st={max(0.0, dur - 2):.2f}:d=2[m];"
+                 f"[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=false[a]")
+        _ff("-i", str(plain), "-stream_loop", "-1", "-ss", f"{offset:.3f}", "-i", str(music), "-filter_complex", graph,
+            "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(tail))
+    else:
+        tail = plain
+    final = output_dir / f"arm-{topic_id}.mp4"
+    _ff("-i", str(head), "-i", str(tail), "-filter_complex", "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]",
+        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final))
+    return final
+
+
 def make(spec_path: Path, output_dir: Path, state_path: Path, dry_run: bool,
          source_url: str = "", cut: float = 0.0) -> int:
     script, spec = load(spec_path)
     output_dir.mkdir(parents=True, exist_ok=True)
+    if source_url and spec.get("outro"):
+        video = with_outro(source_url, cut, spec["outro"], output_dir, script.topic_id, script.series_name)
+        return send(script, spec, video, output_dir, state_path, dry_run, 2.5)
     if source_url:
         return send(script, spec, trim(source_url, cut, output_dir / f"arm-{script.topic_id}.mp4"),
                     output_dir, state_path, dry_run, cut)
