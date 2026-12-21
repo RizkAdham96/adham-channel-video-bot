@@ -111,5 +111,12 @@
     "status": "carousel_published",
     "at": "2026-12-20T13:46:01+00:00",
     "media_id": "17964007971015069"
+  },
+  {
+    "topic_id": "special-gamerquest-projet",
+    "status": "proposed",
+    "at": "2026-12-21T11:23:52+00:00",
+    "issue": 37,
+    "title": "Projet GamerQuest : un média qui tourne tout seul"
   }
 ]
