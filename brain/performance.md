@@ -5,3 +5,4 @@ Score = (2 × enregistrements + 2 × partages + commentaires) pour 1 000 vues.
 | Épisode | Accroche | Vues | Enreg. | Partages | Temps moyen (s) | Score |
 |---|---|---|---|---|---|---|
 | meta-ads-01 | Meta Ads de A à Z — Épisode 1/10 : Avant de dépenser 1 € : votre coût  | 179 | 2 | 1 | 5.5 | 33.5 |
+| meta-ads-02 | Avant de dépenser 1 € : votre coût client maximum. Dans cet épisode, n | 614 | 0 | 2 | 4.7 | 13.0 |
