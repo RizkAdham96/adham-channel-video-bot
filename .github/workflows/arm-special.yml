@@ -15,6 +15,10 @@ on:
         description: "Seconds to keep when trimming"
         required: false
         default: "0"
+      resend:
+        description: "Optional: only send this review issue number to Telegram again"
+        required: false
+        default: "0"
       dry_run:
         description: "Render only (no review issue)"
         required: false
@@ -81,7 +85,9 @@ jobs:
 
       - name: Make the video and send it for approval
         run: |
-          if [ "$DRY_RUN" = "true" ]; then
+          if [ "${{ inputs.resend }}" != "0" ]; then
+            python -m arm.special "${{ inputs.spec }}" --resend "${{ inputs.resend }}"
+          elif [ "$DRY_RUN" = "true" ]; then
             python -m arm.special "${{ inputs.spec }}" --output-dir output --from-url "${{ inputs.from_url }}" --cut "${{ inputs.cut }}" --dry-run
           else
             python -m arm.special "${{ inputs.spec }}" --output-dir output --from-url "${{ inputs.from_url }}" --cut "${{ inputs.cut }}"

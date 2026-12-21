@@ -167,6 +167,23 @@ def send(script: VideoScript, spec: dict, video: Path, output_dir: Path, state_p
     return 0
 
 
+def resend(issue_number: int, output_dir: Path) -> int:
+    """Send a pending review video to Telegram again (e.g. after a network error)."""
+    import urllib.request
+    from arm import telegram
+    from arm.review import decode_payload
+    gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
+    issue = gh.call("GET", f"/issues/{issue_number}")
+    payload = decode_payload(issue["body"])
+    output_dir.mkdir(parents=True, exist_ok=True)
+    video = output_dir / "resend.mp4"
+    urllib.request.urlretrieve(payload["video_url"], video)
+    title = issue["title"].replace("🎬 À valider : ", "")
+    telegram.send_episode(video, issue=issue_number, title=title, caption=payload["caption"], issue_url=issue["html_url"])
+    log(f"sent issue #{issue_number} to Telegram again")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
@@ -175,7 +192,10 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--from-url", default="", help="trim an already rendered video instead of making a new one")
     ap.add_argument("--cut", type=float, default=0.0, help="seconds to keep with --from-url")
+    ap.add_argument("--resend", type=int, default=0, help="send this review issue to Telegram again")
     a = ap.parse_args()
+    if a.resend:
+        return resend(a.resend, Path(a.output_dir))
     return make(Path(a.spec), Path(a.output_dir), Path(a.state), a.dry_run, a.from_url, a.cut)
 
 
