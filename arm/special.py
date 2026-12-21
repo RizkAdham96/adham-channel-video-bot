@@ -41,9 +41,31 @@ def load(spec_path: Path) -> tuple[VideoScript, dict]:
     return script, spec
 
 
-def make(spec_path: Path, output_dir: Path, state_path: Path, dry_run: bool) -> int:
+def trim(source_url: str, cut: float, output: Path) -> Path:
+    """Keep the first `cut` seconds of an already rendered video, hold the last frame, fade out."""
+    import subprocess
+    import urllib.request
+    src = output.with_name("source.mp4")
+    urllib.request.urlretrieve(source_url, src)
+    hold = 1.0
+    end = cut + hold
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex",
+                    f"[0:v]trim=0:{cut},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold},"
+                    f"fade=t=out:st={end - 0.6}:d=0.6[v];"
+                    f"[0:a]atrim=0:{cut},asetpts=PTS-STARTPTS,apad=pad_dur={hold},afade=t=out:st={cut - 0.8}:d={hold + 0.8}[a]",
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(output)],
+                   check=True)
+    return output
+
+
+def make(spec_path: Path, output_dir: Path, state_path: Path, dry_run: bool,
+         source_url: str = "", cut: float = 0.0) -> int:
     script, spec = load(spec_path)
     output_dir.mkdir(parents=True, exist_ok=True)
+    if source_url:
+        return send(script, spec, trim(source_url, cut, output_dir / f"arm-{script.topic_id}.mp4"),
+                    output_dir, state_path, dry_run, cut)
     parts = synthesize_scenes([s.spoken for s in script.scenes], output_dir / "voice")
     voice = output_dir / "voice.wav"
     spans, words = join_scenes(parts, voice)
@@ -54,9 +76,18 @@ def make(spec_path: Path, output_dir: Path, state_path: Path, dry_run: bool) -> 
     save_timeline(timeline, output_dir / "timeline.json")
     music = pick_music(script.topic_id)
     video = render_video(timeline, voice, output_dir / f"arm-{script.topic_id}.mp4", music=music)
-    thumb = render_video(timeline, voice, output_dir / f"arm-{script.topic_id}.jpg", only_frame=min(2.5, spans[0][1] - 0.2))
+    log(f"rendered {video}, music {music.name if music else 'none'}")
+    return send(script, spec, video, output_dir, state_path, dry_run, min(2.5, spans[0][1] - 0.2))
+
+
+def send(script: VideoScript, spec: dict, video: Path, output_dir: Path, state_path: Path, dry_run: bool,
+         thumb_at: float = 2.5) -> int:
+    import subprocess
     final = probe_duration(video)
-    log(f"rendered {video} ({final:.1f}s), music {music.name if music else 'none'}")
+    thumb = output_dir / f"arm-{script.topic_id}.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(min(2.5, thumb_at)), "-i", str(video),
+                    "-frames:v", "1", "-q:v", "3", str(thumb)], check=True)
+    log(f"video ready: {video} ({final:.1f}s)")
     if dry_run:
         return 0
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
@@ -89,8 +120,10 @@ def main() -> int:
     ap.add_argument("--output-dir", default="output")
     ap.add_argument("--state", default="state/arm_log.json")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--from-url", default="", help="trim an already rendered video instead of making a new one")
+    ap.add_argument("--cut", type=float, default=0.0, help="seconds to keep with --from-url")
     a = ap.parse_args()
-    return make(Path(a.spec), Path(a.output_dir), Path(a.state), a.dry_run)
+    return make(Path(a.spec), Path(a.output_dir), Path(a.state), a.dry_run, a.from_url, a.cut)
 
 
 if __name__ == "__main__":

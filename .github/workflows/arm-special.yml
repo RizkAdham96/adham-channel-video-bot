@@ -7,6 +7,14 @@ on:
         description: "Path to the special video JSON"
         required: true
         default: specials/gamerquest/video.json
+      from_url:
+        description: "Optional: trim this already rendered video instead of making a new one"
+        required: false
+        default: ""
+      cut:
+        description: "Seconds to keep when trimming"
+        required: false
+        default: "0"
       dry_run:
         description: "Render only (no review issue)"
         required: false
@@ -74,9 +82,9 @@ jobs:
       - name: Make the video and send it for approval
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            python -m arm.special "${{ inputs.spec }}" --output-dir output --dry-run
+            python -m arm.special "${{ inputs.spec }}" --output-dir output --from-url "${{ inputs.from_url }}" --cut "${{ inputs.cut }}" --dry-run
           else
-            python -m arm.special "${{ inputs.spec }}" --output-dir output
+            python -m arm.special "${{ inputs.spec }}" --output-dir output --from-url "${{ inputs.from_url }}" --cut "${{ inputs.cut }}"
           fi
 
       - name: Keep the output for 14 days
