@@ -1,30 +1,80 @@
 {
-  "topic_id": "special-gamerquest-projet",
-  "title": "Projet GamerQuest : un média qui tourne tout seul",
-  "series": "Projet · GamerQuest FR",
-  "yt_title": "J'ai automatisé un média entier avec l'IA, à 0 € | Projet GamerQuest",
-  "caption": "J'ai construit un média gaming qui tournait tout seul : GamerQuest FR.\n\n334 articles en 4 mois, des carrousels Instagram, aucune équipe et 0 € de coût par mois.\n\nCe que j'en retiens :\n→ l'IA est excellente pour industrialiser ce qui repose sur des données : prix, avis, chiffres\n→ le volume seul ne crée pas d'audience\n→ le travail le plus rentable, c'est le système de contrôle autour de l'IA\n\nLe projet complet, avec les captures et l'architecture : adhamrizk.com/projets\n\n#IA #AutomatisationMarketing #MarketingDigital",
-  "scenes": [
-    {"kind": "hook", "chip": "PROJET", "title": "Un média qui tourne *tout seul*",
-     "spoken": "J'ai construit un média qui tournait tout seul. Trois cent trente-quatre articles en quatre mois, sans équipe, et pour zéro euro par mois."},
-    {"kind": "shot", "chip": "GAMERQUEST FR", "title": "Un vrai site, *zéro rédacteur*", "image": "gq-accueil.jpg",
-     "spoken": "Il s'appelait GamerQuest. Un vrai site gaming, une vraie marque, des réseaux sociaux. Mais personne n'écrivait les articles : un système d'intelligence artificielle s'occupait de tout."},
-    {"kind": "steps", "chip": "LA MÉTHODE", "title": "Le système en *4 étapes*",
-     "items": ["Collecter les sources", "Noter chaque sujet", "Rédiger sous contrôle", "Publier partout"],
-     "spoken": "Le principe tient en quatre étapes. Collecter les sources. Noter chaque sujet. Faire rédiger l'IA sous contrôle. Puis publier sur le site et sur Instagram."},
-    {"kind": "shot", "chip": "LES BONS PLANS", "title": "Uniquement des *prix réels*", "image": "gq-bons-plans.jpg",
-     "spoken": "Les bons plans venaient directement des prix publiés par Steam et l'Epic Games Store, six fois par jour. Aucun chiffre inventé."},
-    {"kind": "shot", "chip": "INSTAGRAM", "title": "Des carrousels *notés* avant publication", "image": "gq-carrousel-instagram.jpg",
-     "spoken": "Pour Instagram, l'IA proposait plusieurs idées, chacune notée sur six critères. La meilleure devenait un carrousel, avec le texte posé par du code, pour éviter les fautes."},
-    {"kind": "shot", "chip": "LE FEED", "title": "181 publications, *zéro montage*", "image": "gq-instagram-feed.jpg",
-     "spoken": "Résultat : cent quatre-vingt-une publications sur Instagram, sans un seul montage à la main."},
-    {"kind": "stat", "chip": "LE BUDGET", "title": "Coût de fonctionnement", "value": "0 €", "label": "par mois, avec des garde-fous sur chaque quota",
-     "spoken": "Tout tournait sur des outils gratuits, avec des garde-fous qui arrêtaient le système avant de dépasser les quotas."},
-    {"kind": "tip", "chip": "CE QUI N'A PAS MARCHÉ", "title": "Le volume ne crée *pas d'audience*",
-     "spoken": "Mais soyons honnêtes : le volume ne crée pas d'audience. Un média sans point de vue n'a aucune raison d'être préféré à un humain."},
-    {"kind": "tip", "chip": "LA LEÇON", "title": "Construire *le contrôle* autour de l'IA",
-     "spoken": "La vraie leçon : l'IA est excellente pour industrialiser ce qui repose sur des données. Le travail le plus rentable, c'est le système de contrôle autour d'elle."},
-    {"kind": "question", "title": "Quelle tâche *automatiseriez-vous* ?",
-     "spoken": "Aujourd'hui, ces briques font tourner mon propre marketing. Et vous, quelle tâche de votre marketing aimeriez-vous automatiser ?"}
-  ]
+ "topic_id": "special-gamerquest-projet",
+ "title": "Projet GamerQuest : un média qui tourne tout seul",
+ "series": "Projet · GamerQuest FR",
+ "yt_title": "J'ai automatisé un média entier avec l'IA, à 0 € | Projet GamerQuest",
+ "caption": "J'ai construit un média gaming qui tournait tout seul : GamerQuest FR.\n\n334 articles en 4 mois, des Reels et des carrousels Instagram, aucune équipe et 0 € de coût par mois. Le projet est aujourd'hui terminé.\n\nCe que j'en retiens :\n→ l'IA est excellente pour industrialiser ce qui repose sur des données : prix, avis, chiffres\n→ le volume seul ne crée pas d'audience\n→ le travail le plus rentable, c'est le système de contrôle autour de l'IA\n\nLe projet complet, avec les captures et l'architecture : adhamrizk.com/projets\n\n#IA #AutomatisationMarketing #MarketingDigital",
+ "scenes": [
+  {
+   "kind": "hook",
+   "chip": "PROJET",
+   "title": "Un média qui tourne *tout seul*",
+   "spoken": "J'ai construit un média qui tournait tout seul. Trois cent trente-quatre articles en quatre mois, sans équipe, et pour zéro euro par mois."
+  },
+  {
+   "kind": "shot",
+   "chip": "GAMERQUEST FR",
+   "title": "Un vrai site, *zéro rédacteur*",
+   "image": "gq-accueil.jpg",
+   "spoken": "Il s'appelait GamerQuest. Un vrai site gaming, une vraie marque, des réseaux sociaux. Mais personne n'écrivait les articles : un système d'intelligence artificielle s'occupait de tout."
+  },
+  {
+   "kind": "steps",
+   "chip": "LA MÉTHODE",
+   "title": "Le système en *4 étapes*",
+   "items": [
+    "Collecter les sources",
+    "Noter chaque sujet",
+    "Rédiger sous contrôle",
+    "Publier partout"
+   ],
+   "spoken": "Le principe tient en quatre étapes. Collecter les sources. Noter chaque sujet. Faire rédiger l'IA sous contrôle. Puis publier sur le site et sur Instagram."
+  },
+  {
+   "kind": "shot",
+   "chip": "LES BONS PLANS",
+   "title": "Uniquement des *prix réels*",
+   "image": "gq-bons-plans.jpg",
+   "spoken": "Les bons plans venaient directement des prix publiés par Steam et l'Epic Games Store, six fois par jour. Aucun chiffre inventé."
+  },
+  {
+   "kind": "shot",
+   "chip": "INSTAGRAM",
+   "title": "Des carrousels *notés* avant publication",
+   "image": "gq-carrousel-instagram.jpg",
+   "spoken": "Pour Instagram, l'IA proposait plusieurs idées, chacune notée sur six critères. La meilleure devenait un carrousel, avec le texte posé par du code, pour éviter les fautes."
+  },
+  {
+   "kind": "shot",
+   "chip": "LES REELS",
+   "title": "Des *Reels* montés automatiquement",
+   "image": "gq-instagram-feed.jpg",
+   "spoken": "Et des Reels : le système montait lui-même des vidéos à partir d'extraits de jeux, avec le texte à l'écran. Au total, cent quatre-vingt-une publications sur Instagram, sans un seul montage à la main."
+  },
+  {
+   "kind": "stat",
+   "chip": "LE BUDGET",
+   "title": "Coût de fonctionnement",
+   "value": "0 €",
+   "label": "par mois, avec des garde-fous sur chaque quota",
+   "spoken": "Tout tournait sur des outils gratuits, avec des garde-fous qui arrêtaient le système avant de dépasser les quotas."
+  },
+  {
+   "kind": "tip",
+   "chip": "CE QUI N'A PAS MARCHÉ",
+   "title": "Le volume ne crée *pas d'audience*",
+   "spoken": "Mais soyons honnêtes : le volume ne crée pas d'audience. Un média sans point de vue n'a aucune raison d'être préféré à un humain."
+  },
+  {
+   "kind": "tip",
+   "chip": "LA LEÇON",
+   "title": "Construire *le contrôle* autour de l'IA",
+   "spoken": "La vraie leçon : l'IA est excellente pour industrialiser ce qui repose sur des données. Le travail le plus rentable, c'est le système de contrôle autour d'elle."
+  },
+  {
+   "kind": "question",
+   "title": "Quelle tâche *automatiseriez-vous* ?",
+   "spoken": "GamerQuest est aujourd'hui terminé, mais ce projet m'a appris à construire des automatisations qui tiennent la route. Et vous, quelle tâche de votre marketing aimeriez-vous automatiser ?"
+  }
+ ]
 }
