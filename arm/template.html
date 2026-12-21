@@ -58,6 +58,10 @@
   .cl.res { border-top: 6px solid var(--encre); margin-top: 14px; padding-top: 28px; font-size: 104px; }
   .cl.res .txt { color: var(--turquoise); }
   .cl.on .txt { background: linear-gradient(transparent 62%, rgba(0,167,200,.22) 62%); }
+  .shot .title { font-size: 64px; margin-bottom: 36px; letter-spacing: -1.5px; }
+  .shot-img { border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(17,17,17,.22); border: 4px solid var(--encre);
+              align-self: center; max-width: 100%; background: var(--encre); }
+  .shot-img img { display: block; max-width: 912px; max-height: 600px; transform-origin: 50% 40%; }
   .qmark { width: 230px; height: 230px; border-radius: 50%; background: var(--turquoise); color: var(--blanc);
            font-weight: 800; font-size: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 56px; }
   .question .title { font-size: 80px; }
@@ -161,6 +165,8 @@ function build(scene, i) {
     const items = (scene.items || []).map((it, n) =>
       `<div class="item"><div class="badge">${scene.kind === 'steps' ? n + 1 : ICONS.check}</div><div>${esc(it)}</div></div>`).join('');
     inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div>${items}`;
+  } else if (scene.kind === 'shot') {
+    inner = `${chipHTML(scene)}<div class="title">${titleHTML(scene.title)}</div><div class="shot-img"><img src="${scene.value}"></div>`;
   } else if (scene.kind === 'example') {
     inner = `${chipHTML(scene)}<div class="card"><div class="title ex">${titleHTML(scene.title)}</div></div>`;
   } else if (scene.kind === 'question') {
@@ -287,6 +293,12 @@ window.seek = function (t) {
         if (pv.sep === ',') n = n.replace('.', ',');
         sv.textContent = `${pv.prefix}${n}${pv.suffix}`;
       }
+    }
+    const shot = el.querySelector('.shot-img');
+    if (shot) {
+      const p = ease((local - 0.25) / 0.6);
+      shot.style.opacity = p; shot.style.transform = `translateY(${(1 - p) * 50}px)`;
+      shot.querySelector('img').style.transform = `scale(${1 + 0.06 * clamp(local / Math.max(len, 1))})`;
     }
     const q = el.querySelector('.qmark');
     if (q) q.style.transform = `scale(${0.6 + 0.4 * ease(local / 0.5) + Math.sin(local * 3) * 0.03})`;
