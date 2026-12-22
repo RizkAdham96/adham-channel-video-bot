@@ -1,12 +1,13 @@
 {
- "chiffre faux": 20,
- "le chiffre N n'est pas dans le contenu de l'épisode": 13,
- "le texte parlé fait N mots, il en faut N à N": 11,
- "dites le chiffre N à voix haute dans spoken": 8,
- "dites le chiffre N.N à voix haute dans spoken": 8,
+ "chiffre faux": 21,
+ "le chiffre N n'est pas dans le contenu de l'épisode": 16,
+ "le texte parlé fait N mots, il en faut N à N": 12,
+ "dites le chiffre N à voix haute dans spoken": 9,
+ "dites le chiffre N.N à voix haute dans spoken": 9,
  "Scène N introduit le concept de « coût client maximum » (« Avant de dépenser N € ») qui n’est pas présent dans le contenu de référence et constitue une affirmat": 1,
  "Le script omet de mentionner la nécessité de tester chaque événement avec l’outil de test du Gestionnaire d’événements avant de lancer les campagnes, comme indi": 1,
  "La phrase d’introduction « … » n’est pas présente dans le contenu de référence et constitue une affirmation non‑documentée.": 1,
  "La phrase d'introduction « … » n'est pas tirée du contenu de référence et constitue une affirmation non supportée.": 1,
- "il faut N à N items": 1
+ "il faut N à N items": 1,
+ "un item est trop long": 1
 }
