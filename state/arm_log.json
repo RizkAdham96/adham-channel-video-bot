@@ -139,5 +139,13 @@
     "at": "2026-12-21T12:48:46+00:00",
     "issue": 40,
     "title": "Projet GamerQuest : un média qui tourne tout seul"
+  },
+  {
+    "topic_id": "meta-ads-03",
+    "status": "proposed",
+    "at": "2026-12-24T19:56:39+00:00",
+    "issue": 42,
+    "title": "Meta Ads de A à Z — Épisode 3/10 : Choisir le bon objectif de campagne",
+    "hook": "Les fondations : compte, Pixel et API Conversions. Passons à l’objectif de campagne : choisissez‑le bien, sinon Meta optimise le mauvais résultat."
   }
 ]
