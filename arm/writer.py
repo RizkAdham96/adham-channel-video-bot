@@ -17,7 +17,7 @@ from arm.series import Episode
 from content.gem_script import ScriptRejected, groq_chat
 
 SCENE_KINDS = ("hook", "concept", "stat", "calc", "list", "steps", "tip", "example", "question")
-MIN_WORDS, MAX_WORDS = 140, 215  # about 60-90 seconds in Adham's voice
+MIN_WORDS, MAX_WORDS = 140, 225  # about 60-92 seconds in Adham's voice
 MIN_SCENES, MAX_SCENES = 5, 8
 FORBIDDEN = re.compile(
     r"abonne[zr-]|abonne-toi|lien en bio|link in bio|\btu\b|\bton\b|\bta\b|\btes\b|\btoi\b|"
@@ -235,6 +235,25 @@ def _digits(text: str) -> set[str]:
     return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", joined)}
 
 
+def _fmt(x: float) -> str:
+    return (f"{x:.2f}".rstrip("0").rstrip(".")) if abs(x - round(x)) > 1e-9 else str(int(round(x)))
+
+
+def _computed(numbers: list[str]) -> set[str]:
+    """Results a calculation can reach from its own numbers: 2 000 × 0,10 = 200 is allowed
+    even though 200 is not written in the episode content."""
+    vals = [float(n) for n in numbers]
+    out: set[str] = set()
+    for a in vals:
+        if 0 < a < 1:
+            out.add(_fmt(a * 100))  # 0,10 written as 10 %
+        for b in vals:
+            for r in (a * b, a + b, a - b, a / b if b else None, a * b / 100):
+                if r is not None and r >= 0:
+                    out.add(_fmt(r))
+    return out
+
+
 def validate(script: VideoScript, reference: str) -> list[str]:
     problems: list[str] = []
     if not MIN_SCENES <= len(script.scenes) <= MAX_SCENES:
@@ -262,13 +281,17 @@ def validate(script: VideoScript, reference: str) -> list[str]:
                 problems.append(f"scène {i} : un calcul a 2 à 4 lignes")
             elif not scene.items[-1].lstrip().startswith("="):
                 problems.append(f"scène {i} : la dernière ligne du calcul commence par « = »")
-            spoken_digits = _digits(scene.spoken)
+            # Numbers must come from the episode content, or be computed from it on the
+            # previous lines. The voice may say them in words: the lines then appear on a
+            # steady rhythm instead of on the word, so that is not a reason to reject.
+            known = {_fmt(float(d)) for d in _digits(reference)}
+            seen: list[str] = []
             for line in scene.items:
                 for d in _digits(line):
-                    if d not in _digits(reference):
+                    n = _fmt(float(d))
+                    if n not in known and n not in _computed(seen):
                         problems.append(f"scène {i} : le chiffre {d} n'est pas dans le contenu de l'épisode")
-                    elif d not in spoken_digits:
-                        problems.append(f"scène {i} : dites le chiffre {d} à voix haute dans spoken")
+                    seen.append(n)
         if scene.kind == "stat":
             digits = re.findall(r"\d+(?:[.,]\d+)?", scene.value)
             if not digits:
