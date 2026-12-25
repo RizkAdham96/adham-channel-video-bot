@@ -154,5 +154,13 @@
     "at": "2026-12-25T22:02:32+00:00",
     "issue": 42,
     "title": "replaced by manual script"
+  },
+  {
+    "topic_id": "meta-ads-03",
+    "status": "proposed",
+    "at": "2026-12-25T22:06:35+00:00",
+    "issue": 43,
+    "title": "Meta Ads de A à Z — Épisode 3/10 : Choisir le bon objectif de campagne",
+    "hook": "Meta ne devine pas ce que vous voulez. Il optimise exactement l'action que vous lui demandez. Choisissez le mauvais objectif, et vous payez pour le mauvais résultat."
   }
 ]
