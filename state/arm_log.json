@@ -147,5 +147,12 @@
     "issue": 42,
     "title": "Meta Ads de A à Z — Épisode 3/10 : Choisir le bon objectif de campagne",
     "hook": "Les fondations : compte, Pixel et API Conversions. Passons à l’objectif de campagne : choisissez‑le bien, sinon Meta optimise le mauvais résultat."
+  },
+  {
+    "topic_id": "meta-ads-03",
+    "status": "refused",
+    "at": "2026-12-25T22:02:32+00:00",
+    "issue": 42,
+    "title": "replaced by manual script"
   }
 ]

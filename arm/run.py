@@ -64,7 +64,21 @@ def housekeeping(state: ArmLog) -> None:
         log(f"carousel publishing failed, will retry next run: {exc}")
 
 
-def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
+def load_manual_script(path: Path, episode) -> "VideoScript":
+    """A script written by hand (and fact-checked) for this episode, used instead of the AI writer."""
+    from arm.writer import _parse_script, build_caption, validate
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("topic_id") != episode.topic_id:
+        raise ScriptRejected(f"manual script is for {data.get('topic_id')}, next episode is {episode.topic_id}")
+    script = _parse_script(data, episode)
+    problems = validate(script, episode.outline_text())
+    if problems:
+        raise ScriptRejected("manual script: " + "; ".join(problems))
+    script.caption = build_caption(episode, script.caption)
+    return script
+
+
+def run(output_dir: Path, state_path: Path, dry_run: bool, manual: Path | None = None) -> int:
     state = ArmLog(state_path)
     if not dry_run:
         housekeeping(state)
@@ -78,7 +92,7 @@ def run(output_dir: Path, state_path: Path, dry_run: bool) -> int:
     freshness = check_episode(episode)
     log(f"freshness: {'checked' if freshness.checked else 'skipped'}, {len(freshness.flags)} flag(s) {freshness.note}")
     try:
-        script = write_episode(episode, feedback=feedback)
+        script = load_manual_script(manual, episode) if manual else write_episode(episode, feedback=feedback)
     except ScriptRejected as exc:
         log(f"script rejected: {exc}")
         log("Nothing proposed this time; the same episode will be tried again next run.")
@@ -161,8 +175,9 @@ def main() -> int:
     parser.add_argument("--output-dir", default="output")
     parser.add_argument("--state", default="state/arm_log.json")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--script", default="", help="hand-written script JSON for the next episode")
     args = parser.parse_args()
-    return run(Path(args.output_dir), Path(args.state), args.dry_run)
+    return run(Path(args.output_dir), Path(args.state), args.dry_run, Path(args.script) if args.script else None)
 
 
 if __name__ == "__main__":

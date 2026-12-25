@@ -3,6 +3,10 @@ name: Adham Rizk Marketing — video bot
 on:
   workflow_dispatch:
     inputs:
+      script:
+        description: "Optional: hand-written script JSON for the next episode (e.g. scripts_manual/meta-ads-03.json)"
+        required: false
+        default: ""
       dry_run:
         description: "Render only (no review issue)"
         required: false
@@ -75,9 +79,9 @@ jobs:
       - name: Make the video and send it for approval
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            python -m arm.run --output-dir output --dry-run
+            python -m arm.run --output-dir output --dry-run ${{ inputs.script && format('--script {0}', inputs.script) || '' }}
           else
-            python -m arm.run --output-dir output
+            python -m arm.run --output-dir output ${{ inputs.script && format('--script {0}', inputs.script) || '' }}
           fi
 
       - name: Keep the output for 14 days
