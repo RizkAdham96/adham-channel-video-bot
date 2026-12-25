@@ -1,23 +1,54 @@
 {
  "topic_id": "meta-ads-03",
- "note": "Script écrit à la main et vérifié (25/12/2026) : objectifs Meta (Notoriété, Trafic, Interactions, Prospects, Promotion de l'application, Ventes), seuil d'apprentissage d'environ 50 résultats en 7 jours (aide Meta), formulaire à intention plus élevée (écran de vérification avant envoi).",
+ "note": "Script écrit à la main et vérifié (25/12/2026) : objectifs Meta (Notoriété, Trafic, Interactions, Prospects, Promotion de l'application, Ventes), seuil d'apprentissage d'environ 50 résultats en 7 jours (aide Meta), formulaire à intention plus élevée (écran de vérification avant envoi). Termes anglais de l'interface Meta ajoutés à l'écran entre parenthèses (Traffic, Sales, Awareness, Leads, Higher intent, Learning phase, ad set).",
  "caption": "Meta optimise exactement l'action que vous lui demandez : l'objectif Trafic apporte des clics, pas des clients. Voici le bon choix pour un restaurant et pour un artisan, et le seuil d'environ 50 résultats en 7 jours pour sortir de la phase d'apprentissage.\n\nPartagez ce Reel avec un collègue qui veut plus de clients, et commentez « audit » pour recevoir un audit gratuit.",
  "scenes": [
-  {"kind": "hook", "title": "Meta optimise *exactement* ce que vous demandez",
-   "spoken": "Meta ne devine pas ce que vous voulez. Il optimise exactement l'action que vous lui demandez. Choisissez le mauvais objectif, et vous payez pour le mauvais résultat."},
-  {"kind": "concept", "title": "Trafic : des *clics*, pas des clients",
-   "spoken": "Avec l'objectif Trafic, Meta vous trouve les personnes qui cliquent le plus. Pas celles qui réservent, ni celles qui achètent."},
-  {"kind": "calc", "title": "Le *piège* de l'objectif Trafic", "items": ["2 000 clics", "× 0,10 €", "= 200 €"],
-   "spoken": "Exemple : un restaurant en objectif Trafic obtient 2 000 clics à 0,10 euro. 200 euros dépensés, et pas une réservation de plus."},
-  {"kind": "example", "title": "Restaurant : *réservation* ou portée",
-   "spoken": "Pour un restaurant : si vos clients réservent en ligne, choisissez l'objectif Ventes ou Prospects, optimisé sur la réservation suivie par votre Pixel. S'ils viennent sans réserver, une campagne de notoriété optimisée pour la portée, sur un petit rayon autour du restaurant, peut suffire à remplir les jours creux."},
-  {"kind": "example", "title": "Rénovation : des contacts *qualifiés*",
-   "spoken": "Pour un artisan : l'objectif Prospects avec un formulaire Meta donne beaucoup de contacts, souvent peu qualifiés. Choisissez le type de formulaire à intention plus élevée : il ajoute un écran de vérification avant l'envoi."},
-  {"kind": "stat", "title": "Le seuil d'apprentissage", "value": "50", "label": "résultats en 7 jours, par ensemble de publicités",
-   "spoken": "L'algorithme a besoin d'environ 50 résultats en 7 jours, par ensemble de publicités, pour sortir de la phase d'apprentissage."},
-  {"kind": "tip", "title": "Pas assez de volume ? *Visez* plus fréquent",
-   "spoken": "Si votre budget ne permet pas d'atteindre ce volume, optimisez sur une action plus fréquente et proche de la vente."},
-  {"kind": "question", "title": "Quel *objectif* utilisez-vous ?",
-   "spoken": "Et vous, quel objectif utilisez-vous aujourd'hui ? Partagez ce Reel avec un collègue qui veut plus de clients, et commentez « audit » pour recevoir un audit gratuit."}
+  {
+   "kind": "hook",
+   "title": "Meta optimise *exactement* ce que vous demandez",
+   "spoken": "Meta ne devine pas ce que vous voulez. Il optimise exactement l'action que vous lui demandez. Choisissez le mauvais objectif, et vous payez pour le mauvais résultat."
+  },
+  {
+   "kind": "concept",
+   "title": "Trafic (Traffic) : des *clics*, pas des clients",
+   "spoken": "Avec l'objectif Trafic, Meta vous trouve les personnes qui cliquent le plus. Pas celles qui réservent."
+  },
+  {
+   "kind": "calc",
+   "title": "Le *piège* de l'objectif Trafic (Traffic)",
+   "items": [
+    "2 000 clics",
+    "× 0,10 €",
+    "= 200 €"
+   ],
+   "spoken": "Exemple : un restaurant en objectif Trafic obtient 2 000 clics à 0,10 euro. 200 euros dépensés, et pas une réservation de plus."
+  },
+  {
+   "kind": "example",
+   "title": "Restaurant : *Ventes* (Sales) ou *Notoriété* (Awareness)",
+   "spoken": "Pour un restaurant qui prend les réservations en ligne : objectif Ventes ou Prospects, optimisé sur la réservation suivie par votre Pixel. Si vos clients viennent sans réserver : objectif Notoriété, optimisé pour la portée. Meta montre alors votre pub au maximum de personnes à 2 ou 3 kilomètres du restaurant. Idéal pour remplir les jours creux."
+  },
+  {
+   "kind": "example",
+   "title": "Artisan : *Prospects* (Leads), formulaire Higher intent",
+   "spoken": "Pour un artisan : l'objectif Prospects avec un formulaire Meta donne beaucoup de contacts, souvent peu qualifiés. Choisissez le formulaire à intention plus élevée : il ajoute un écran de vérification avant l'envoi."
+  },
+  {
+   "kind": "stat",
+   "title": "Phase d'apprentissage (Learning phase)",
+   "value": "50",
+   "label": "résultats en 7 jours, par ensemble de publicités (ad set)",
+   "spoken": "L'algorithme a besoin d'environ 50 résultats en 7 jours, par ensemble de publicités, pour sortir de la phase d'apprentissage."
+  },
+  {
+   "kind": "tip",
+   "title": "Pas assez de volume ? *Visez* plus fréquent",
+   "spoken": "Si votre budget ne permet pas ce volume, optimisez sur une action plus fréquente et proche de la vente."
+  },
+  {
+   "kind": "question",
+   "title": "Quel *objectif* utilisez-vous ?",
+   "spoken": "Et vous, quel objectif utilisez-vous aujourd'hui ? Partagez ce Reel avec un collègue qui veut plus de clients, et commentez « audit » pour recevoir un audit gratuit."
+  }
  ]
 }
