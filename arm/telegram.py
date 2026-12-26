@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import uuid
@@ -198,6 +199,39 @@ class Router:
                   else "C'est noté dans la mémoire de l'équipe. À vous de faire ce changement sur Instagram.")
         self.send(chat_id, f"✅ Appliqué : {title}\n{follow}")
 
+    def review_choice(self, chat_id, query: dict) -> None:
+        """✅ n / ❌ n under the twice-weekly review: one message, several numbered improvements."""
+        _, choice, day, number = (query["data"].split(":") + ["", "", ""])[:4]
+        message = query.get("message") or {}
+        block = re.search(rf"(?ms)^{re.escape(number)}\. (.+?)(?=^\d\. |\Z)", message.get("text") or "")
+        if not number.isdigit() or not block:
+            self.send(chat_id, "Je ne retrouve pas cette amélioration dans le message.")
+            return
+        head, *rest = block.group(1).strip().splitlines()
+        icon, _, title = head.partition(" ")
+        action = next((line.split(":", 1)[1].strip() for line in rest if line.startswith("Action :")), "")
+        target = {"🎬": "bot vidéo", "👤": "profil", "🌐": "site", "🤖": "avec Claude"}.get(icon, "manuel")
+        rows = (message.get("reply_markup") or {}).get("inline_keyboard") or []
+        left = [r for r in rows if not any(b.get("callback_data", "").endswith(f":{day}:{number}") for b in r)]
+        try:
+            api("editMessageReplyMarkup", {"chat_id": chat_id, "message_id": message.get("message_id"),
+                                            "reply_markup": {"inline_keyboard": left}})
+        except Exception:  # noqa: BLE001
+            pass
+        BRAIN_PATH.parent.mkdir(parents=True, exist_ok=True)
+        current = BRAIN_PATH.read_text(encoding="utf-8") if BRAIN_PATH.exists() else BRAIN_HEADER
+        line = f"- {day} [{target}] {title} : {action}" if choice == "a" else f"- {day} [ignoré] {title}"
+        if line not in current:
+            BRAIN_PATH.write_text(current.rstrip("\n") + "\n" + line + "\n", encoding="utf-8")
+            self.changed = True
+        if choice != "a":
+            self.send(chat_id, f"❌ Ignoré : {title}")
+            return
+        follow = {"bot vidéo": "Le bot vidéo en tient compte dès le prochain épisode.",
+                  "avec Claude": "C'est noté. Demandez à Claude de faire ce changement."}.get(
+                      target, "C'est noté. À vous de faire ce changement ; la prochaine revue vérifiera le résultat.")
+        self.send(chat_id, f"✅ Accepté : {title}\n{follow}")
+
     def handle(self, update: dict) -> None:
         if "callback_query" in update:
             query = update["callback_query"]
@@ -207,6 +241,9 @@ class Router:
             except Exception:  # noqa: BLE001
                 pass
             if chat_id != self.owner:
+                return
+            if (query.get("data") or "").startswith("rev:"):
+                self.review_choice(chat_id, query)
                 return
             if (query.get("data") or "").startswith("mon:"):
                 self.monitor_choice(chat_id, query)
