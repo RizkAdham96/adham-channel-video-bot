@@ -177,5 +177,41 @@
     "issue": 44,
     "title": "Meta Ads de A à Z — Épisode 3/10 : Choisir le bon objectif de campagne",
     "hook": "Meta ne devine pas ce que vous voulez. Il optimise exactement l'action que vous lui demandez. Choisissez le mauvais objectif, et vous payez pour le mauvais résultat."
+  },
+  {
+    "topic_id": "meta-ads-03",
+    "status": "published",
+    "at": "2026-12-26T14:16:56+00:00",
+    "issue": 44,
+    "media_id": "17887481469630259",
+    "permalink": "https://www.instagram.com/reel/DhaiyvhMYXa/"
+  },
+  {
+    "topic_id": "meta-ads-03#carousel",
+    "status": "carousel_scheduled",
+    "at": "2026-12-26T14:16:56+00:00",
+    "issue": 44,
+    "due_at": "2026-12-28T14:16:56+00:00",
+    "urls": [
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-01-1798237202.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-02-1798237203.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-03-1798237204.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-04-1798237206.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-05-1798237206.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-06-1798237207.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-07-1798237209.jpg",
+      "https://github.com/RizkAdham96/adham-channel-video-bot/releases/download/arm-review/carousel-meta-ads-03-08-1798237210.jpg"
+    ],
+    "asset_ids": [
+      943051767,
+      943051815,
+      943051882,
+      943051923,
+      943051987,
+      943052034,
+      943052102,
+      943052164
+    ],
+    "caption": "📚 (carrousel) Meta Ads de A à Z — Épisode 3/10\nChoisir le bon objectif de campagne\n\nMeta optimise exactement l'action que vous lui demandez : l'objectif Trafic apporte des clics, pas des clients. Voici le bon choix pour un restaurant et pour un artisan, et le seuil d'environ 50 résultats en 7 jours pour sortir de la phase d'apprentissage.\n\nPartagez ce Reel avec un collègue qui veut plus de clients, et commentez « audit » pour recevoir un audit gratuit.\n\n➡️ Prochain épisode : Le ciblage en 2026 : votre créa fait le ciblage\n\n🎬 La version vidéo de cet épisode est sur le profil.\n\n#MetaAds #FacebookAds #InstagramAds #PublicitéFacebook #MarketingPME #AdhamRizkMarketing"
   }
 ]
