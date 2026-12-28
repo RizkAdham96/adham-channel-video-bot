@@ -134,7 +134,7 @@ def publish(video: Path, caption: str, title: str) -> list[str]:
 def expired_message() -> str:
     return ("🔑 LinkedIn : la connexion a expiré (elle dure 60 jours). Pour la renouveler : ouvrez "
             f"{TOKEN_TOOL} → cochez openid, profile, w_member_social → Request access token → copiez le jeton, "
-            "puis remplacez le secret LINKEDIN_ACCESS_TOKEN sur GitHub (dépôt adham-channel-video-bot).")
+            "puis remplacez le secret LINKEDIN_ACCESS_TOKEN sur GitHub (dépôt adham-rizk-marketing-videos).")
 
 
 def check_expiry(now=None, path: Path = STATE, warn_after_days: int = 53) -> str:

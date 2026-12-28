@@ -1,4 +1,4 @@
-# Adham Channel Video Bot
+# Adham Rizk Marketing — Videos
 
 **Adham Rizk Marketing Bot** — the private automation behind Adham Rizk's daily marketing course videos for French SMEs (restaurants, renovation): Meta Ads, Google Ads, marketing analytics and content creation, from A to Z.
 
