@@ -1,0 +1,23 @@
+name: Adham Rizk Marketing — make YouTube Shorts public (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "YouTube video ids, separated by spaces"
+        required: true
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m arm.youtube ${{ inputs.ids }}

@@ -215,8 +215,8 @@ def post_to_youtube(payload: dict, caption: str, uploader=None) -> str:
         title = payload.get("yt_title") or caption.splitlines()[0]
         tags = re.findall(r"#(\w+)", caption)
         video_id = (uploader or youtube.upload_short)(video, title, caption, tags)
-        privacy = os.getenv("YT_PRIVACY", "").strip() or "private"
-        suffix = "" if privacy == "public" else " (privée en attendant l'audit Google : rendez-la publique dans YouTube Studio)"
+        privacy = os.getenv("YT_PRIVACY", "").strip() or "public"
+        suffix = "" if privacy == "public" else " (privée : réglage YT_PRIVACY)"
         return f"\n\n▶️ YouTube Shorts : https://youtube.com/shorts/{video_id}{suffix}"
     except Exception as exc:  # YouTube must never block the Instagram post
         return f"\n\n⚠️ YouTube Shorts a échoué : `{str(exc)[:200]}`"

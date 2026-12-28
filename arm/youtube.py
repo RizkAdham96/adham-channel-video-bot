@@ -7,7 +7,7 @@ declared as synthetic media (status.containsSyntheticMedia), YouTube's own
 disclosure, like the AI label on Instagram.
 
 Until Google audits the API project, YouTube keeps API uploads private; set
-the repository variable YT_PRIVACY to "public" once the audit is approved.
+uploads are public (Google confirmed on 2026-12-21 that no audit is needed); set the repository variable YT_PRIVACY to "private" to change that.
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ def metadata(title: str, description: str, tags: list[str]) -> dict:
             "defaultAudioLanguage": "fr",
         },
         "status": {
-            "privacyStatus": os.getenv("YT_PRIVACY", "").strip() or "private",
+            "privacyStatus": os.getenv("YT_PRIVACY", "").strip() or "public",
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": True,
         },
@@ -80,3 +80,24 @@ def upload_short(video_bytes: bytes, title: str, description: str, tags: list[st
 def download(url: str, opener=urlopen) -> bytes:
     with opener(Request(url, headers={"User-Agent": "arm-video-bot"}), timeout=300) as response:
         return response.read()
+
+
+def set_public(video_ids: list[str], opener=urlopen) -> None:
+    """Switch already uploaded videos to public (videos.update, status part)."""
+    token = access_token(opener)
+    for vid in video_ids:
+        body = json.dumps({"id": vid, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                                                  "containsSyntheticMedia": True}}).encode()
+        req = Request("https://www.googleapis.com/youtube/v3/videos?part=status", data=body, method="PUT",
+                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        try:
+            with opener(req, timeout=60) as response:
+                print(vid, json.loads(response.read().decode())["status"]["privacyStatus"])
+        except Exception as exc:  # noqa: BLE001
+            detail = getattr(exc, "read", lambda: b"")().decode()[:300]
+            print(vid, "FAILED", exc, detail)
+
+
+if __name__ == "__main__":
+    import sys
+    set_public(sys.argv[1:])

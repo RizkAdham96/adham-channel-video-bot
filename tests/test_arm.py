@@ -350,7 +350,7 @@ def test_youtube_metadata_and_publish_note(monkeypatch):
     from arm.youtube import metadata
     m = metadata("Votre coût client maximum | Meta Ads de A à Z ép. 1", "desc", ["#MetaAds"])
     assert m["snippet"]["title"].endswith("#Shorts") and m["status"]["containsSyntheticMedia"] is True
-    assert m["snippet"]["tags"] == ["MetaAds"] and m["status"]["privacyStatus"] == "private"
+    assert m["snippet"]["tags"] == ["MetaAds"] and m["status"]["privacyStatus"] == "public"
     from arm.review import post_to_youtube
     import arm.youtube as yt
     monkeypatch.setattr(yt, "download", lambda url: b"mp4")

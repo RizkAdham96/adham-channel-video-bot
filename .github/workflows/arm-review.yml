@@ -43,7 +43,7 @@ jobs:
       LINKEDIN_ORG_ID: ${{ vars.LINKEDIN_ORG_ID }}
       ARM_ISSUE: ${{ inputs.issue }}
       ARM_COMMAND: ${{ inputs.command }}
-      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
       ARM_META_API_VERSION: ${{ vars.ARM_META_API_VERSION || 'v26.0' }}
     steps:
       - uses: actions/checkout@v7
